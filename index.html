@@ -1,0 +1,2407 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hành trình B2 cho học sinh THCS · Ngữ pháp & Từ vựng</title>
+<style>
+  :root{
+    --bg1:#0f172a; --bg2:#1e1b4b;
+    --card:rgba(255,255,255,.92); --ink:#1e1b4b; --muted:#475569;
+    --purple:#7c3aed; --blue:#0ea5e9; --green:#10b981; --orange:#f97316; --pink:#ec4899; --gold:#facc15;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);line-height:1.65;
+    background:radial-gradient(1200px 600px at 10% -10%,#c4b5fd 0%,transparent 60%),
+               radial-gradient(900px 500px at 110% 10%,#7dd3fc 0%,transparent 55%),
+               radial-gradient(900px 600px at 50% 120%,#86efac 0%,transparent 60%),
+               #f5f3ff;
+    min-height:100vh}
+  body.dark{--card:rgba(30,27,75,.85);--ink:#e0e7ff;--muted:#a5b4fc;color:var(--ink);
+    background:radial-gradient(1000px 500px at 10% -10%,#4c1d95 0%,transparent 60%),#0b1020}
+  /* Header */
+  header{position:relative;overflow:hidden;color:#fff;padding:34px 18px 26px;text-align:center;
+    background:linear-gradient(120deg,#7c3aed 0%,#2563eb 45%,#0ea5e9 70%,#10b981 100%);
+    box-shadow:0 10px 30px rgba(37,99,235,.35)}
+  header::before,header::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12)}
+  header::before{width:280px;height:280px;left:-80px;top:-120px}
+  header::after{width:200px;height:200px;right:-60px;bottom:-100px}
+  header .tag{display:inline-block;background:rgba(255,255,255,.2);padding:4px 14px;border-radius:999px;font-size:.85rem;letter-spacing:.5px}
+  header h1{margin:10px 0 4px;font-size:2rem;font-weight:800;position:relative}
+  header p{margin:0;opacity:.95;position:relative}
+  .toolbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;max-width:1000px;margin:0 auto;padding:14px 16px 0}
+  .progress-wrap{flex:1;min-width:220px}
+  .progress-label{font-size:.9rem;font-weight:700;color:var(--muted);margin-bottom:6px}
+  .progress{height:12px;border-radius:999px;background:rgba(124,58,237,.15);overflow:hidden}
+  .progress>div{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--purple),var(--blue),var(--green));transition:width .6s}
+  .switch{border:none;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;background:var(--ink);color:var(--card)}
+  nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 16px;position:sticky;top:0;z-index:5;
+    backdrop-filter:blur(10px);background:rgba(255,255,255,.55)}
+  body.dark nav{background:rgba(11,16,32,.6)}
+  nav button{border:none;border-radius:14px;padding:9px 14px;font-weight:700;cursor:pointer;background:var(--card);color:var(--ink);
+    box-shadow:0 3px 10px rgba(0,0,0,.08);transition:transform .15s,box-shadow .15s;font-size:.92rem}
+  nav button:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(0,0,0,.12)}
+  nav button.active{background:linear-gradient(90deg,var(--purple),var(--blue));color:#fff}
+  nav button .badge{margin-left:6px}
+  main{max-width:1000px;margin:0 auto;padding:10px 16px 60px}
+  .unit{display:none;animation:rise .45s ease}
+  .unit.show{display:block}
+  @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .hero{border-radius:22px;padding:22px 24px;color:#fff;margin:6px 0 18px;background:linear-gradient(120deg,var(--c1),var(--c2));
+    box-shadow:0 10px 24px rgba(0,0,0,.15);position:relative;overflow:hidden}
+  .hero .k{font-size:.85rem;opacity:.9;letter-spacing:.8px;text-transform:uppercase;font-weight:700}
+  .hero h2{margin:4px 0 6px;font-size:1.6rem}
+  .hero .icons{font-size:2.2rem;letter-spacing:6px;margin-top:6px}
+  .hero .done{position:absolute;right:18px;top:16px;background:rgba(255,255,255,.25);padding:4px 12px;border-radius:999px;font-weight:700;display:none}
+  .hero .done.show{display:block}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 16px}
+  .pill{padding:6px 12px;border-radius:999px;color:#fff;font-size:.85rem;font-weight:700;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .card{background:var(--card);border-radius:20px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 22px rgba(30,27,75,.08);
+    border:1px solid rgba(255,255,255,.6);position:relative;overflow:hidden}
+  .card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,var(--purple))}
+  .card h3{margin:0 0 10px 6px;color:var(--c,var(--purple));font-size:1.2rem}
+  .card ul{margin:6px 0 6px 6px;padding-left:20px}
+  .card li{margin:6px 0}
+  .formula{margin:6px 0 10px 6px;padding:12px 14px;border-radius:14px;font-family:Consolas,"Courier New",monospace;font-size:.95rem;
+    background:linear-gradient(90deg,rgba(124,58,237,.10),rgba(14,165,233,.10));color:var(--ink);border:1px dashed var(--c,var(--purple))}
+  .tip{margin:10px 0 0 6px;padding:12px 14px;border-radius:14px;background:rgba(16,185,129,.13);border-left:4px solid var(--green)}
+  .warn{margin:10px 0 0 6px;padding:12px 14px;border-radius:14px;background:rgba(249,115,22,.13);border-left:4px solid var(--orange)}
+  .sp{border:none;background:linear-gradient(135deg,#dbeafe,#e0e7ff);color:#1d4ed8;border-radius:10px;padding:2px 9px;cursor:pointer;font-size:.95rem;margin-left:4px;transition:transform .12s}
+  .sp:hover{transform:scale(1.12)}
+  .tbl-wrap{overflow-x:auto;border-radius:18px;box-shadow:0 8px 22px rgba(30,27,75,.08);margin-bottom:12px;background:var(--card)}
+  table{width:100%;border-collapse:collapse}
+  th{background:linear-gradient(90deg,var(--c,var(--purple)),var(--c2,var(--blue)));color:#fff;text-align:left;padding:12px;font-size:.92rem;white-space:nowrap}
+  td{padding:10px 12px;border-bottom:1px solid rgba(124,58,237,.12);vertical-align:top;font-size:.94rem}
+  tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:rgba(124,58,237,.06)}
+  td.w{font-weight:800;color:var(--c,var(--purple));min-width:150px}
+  td.ic{text-align:center;width:90px;font-size:1.6rem}
+  td.ic .sp{margin:2px 0}
+  .vgroup{margin-bottom:24px}
+  .vgroup h3{color:var(--c,var(--purple));margin:16px 0 8px;font-size:1.15rem}
+  .quiz-head{margin:22px 0 8px;color:var(--c,var(--purple));font-size:1.35rem}
+  .q{background:var(--card);border-radius:18px;padding:16px 18px;margin-bottom:12px;box-shadow:0 6px 16px rgba(30,27,75,.07);border:2px solid transparent;transition:border-color .2s}
+  .q.good{border-color:var(--green)}
+  .q.badq{border-color:#f43f5e}
+  .q p{margin:0 0 8px}
+  .q .qn{display:inline-block;background:var(--c,var(--purple));color:#fff;border-radius:999px;padding:1px 10px;font-weight:800;margin-right:6px;font-size:.85rem}
+  .opt{display:block;padding:9px 14px;border-radius:12px;border:2px solid rgba(124,58,237,.2);margin:6px 0;cursor:pointer;background:rgba(255,255,255,.6);transition:all .15s}
+  body.dark .opt{background:rgba(255,255,255,.04)}
+  .opt:hover{border-color:var(--blue);transform:translateX(3px)}
+  .opt input{margin-right:8px;accent-color:var(--purple)}
+  .txt{width:100%;max-width:440px;padding:10px 14px;border-radius:12px;border:2px solid rgba(124,58,237,.25);font-size:1rem;background:rgba(255,255,255,.8);color:var(--ink)}
+  .txt:focus{outline:none;border-color:var(--green);box-shadow:0 0 0 4px rgba(16,185,129,.2)}
+  .fb{margin-top:10px;padding:12px 14px;border-radius:14px;display:none;line-height:1.6}
+  .fb.ok{display:block;background:#dcfce7;color:#14532d}
+  .fb.bad{display:block;background:#ffe4e6;color:#881337}
+  .fb.warn2{display:block;background:#fef9c3;color:#713f12}
+  body.dark .fb.ok{background:#14532d;color:#dcfce7}
+  body.dark .fb.bad{background:#881337;color:#ffe4e6}
+  body.dark .fb.warn2{background:#713f12;color:#fef9c3}
+  .btn{border:none;border-radius:14px;padding:12px 22px;font-weight:800;color:#fff;cursor:pointer;font-size:1rem;margin:6px 6px 0 0;
+    background:linear-gradient(90deg,var(--orange),var(--pink));box-shadow:0 6px 14px rgba(236,72,153,.3);transition:transform .15s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn.ghost{background:var(--card);color:var(--ink);box-shadow:none;border:2px solid rgba(124,58,237,.3)}
+  .result{margin:16px 0;padding:20px;border-radius:20px;background:var(--card);font-size:1.1rem;font-weight:700;display:none;text-align:center;
+    box-shadow:0 10px 26px rgba(30,27,75,.12)}
+  .result.show{display:block}
+  .result .big{font-size:2.2rem;color:var(--c,var(--purple))}
+  .stars{font-size:2rem;letter-spacing:6px;margin:6px 0}
+  .confetti{position:fixed;inset:0;pointer-events:none;z-index:50}
+  .footer-note{text-align:center;color:var(--muted);font-size:.9rem;margin:30px 0 0}
+  /* Ba thanh: Từ vựng · Ngữ pháp · Bài tập */
+  .stabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 18px;padding:6px;border-radius:18px;background:var(--card);box-shadow:0 6px 16px rgba(30,27,75,.08);position:sticky;top:70px;z-index:4}
+  .stab{flex:1;min-width:130px;border:none;border-radius:14px;padding:12px 14px;font-weight:800;font-size:1rem;cursor:pointer;background:transparent;color:var(--ink);transition:all .2s}
+  .stab:hover{background:rgba(124,58,237,.08)}
+  .stab.on{background:linear-gradient(90deg,var(--c,#7c3aed),var(--c2,#2563eb));color:#fff;box-shadow:0 6px 14px rgba(0,0,0,.15)}
+  .spanel{display:none;animation:rise .35s ease}
+  .spanel.on{display:block}
+  .empty{padding:18px;border-radius:16px;background:var(--card);text-align:center;color:var(--muted);font-weight:600}
+  @media (max-width:640px){ td.ic{display:none} th,td{font-size:.85rem} header h1{font-size:1.5rem} .stab{min-width:100px;font-size:.9rem} }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="tag">📘 Destination B2 · Dành cho học sinh THCS</span>
+  <h1>Hành trình Ngữ pháp & Từ vựng</h1>
+  <p>Nghe giọng Anh–Mỹ · Làm bài · Nhận góp ý ngay · Tích luỹ huy hiệu 🏅</p>
+</header>
+
+<div class="toolbar">
+  <div class="progress-wrap">
+    <div class="progress-label" id="plabel">Tiến độ: 0/4 unit hoàn thành</div>
+    <div class="progress"><div id="pbar"></div></div>
+  </div>
+  <button class="switch" id="themeBtn">🌙 Chế độ tối</button>
+</div>
+
+<nav id="nav"></nav>
+
+<main id="main"></main>
+
+<div class="footer-note">Chúc em học vui và tiến bộ mỗi ngày! 🌟</div>
+
+<script>
+/* ============ AUDIO (giọng Anh–Mỹ) ============ */
+let usVoice = null;
+function pickVoice(){
+  if(!('speechSynthesis' in window)) return;
+  const vs = speechSynthesis.getVoices();
+  usVoice = vs.find(v => v.lang === 'en-US' && /Google|Samantha|Aria|Jenny|Zira|Natural/i.test(v.name))
+         || vs.find(v => v.lang === 'en-US') || null;
+}
+if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(text, slow){
+  if(!('speechSynthesis' in window)){ alert('Trình duyệt này chưa hỗ trợ đọc. Em thử Chrome hoặc Edge nhé!'); return; }
+  speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(text);
+  u.lang = 'en-US';
+  u.rate = slow ? 0.6 : 0.95;
+  if(usVoice) u.voice = usVoice;
+  speechSynthesis.speak(u);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-say]');
+  if(b) speak(b.dataset.say, b.dataset.slow === '1');
+});
+const esc = t => t.replace(/&/g,'&amp;').replace(/"/g,'&quot;');
+function sp(t){ return `<button class="sp" data-say="${esc(t)}" title="Nghe giọng Anh–Mỹ">🔊</button>`; }
+function spw(t){ return `<button class="sp" data-say="${esc(t)}" title="Nghe giọng Anh–Mỹ">🔊</button><button class="sp" data-slow="1" data-say="${esc(t)}" title="Nghe chậm">🐢</button>`; }
+function cleanForSpeech(s){ return s.replace(/ \/ /g, ', ').replace(/ → /g, ', ').replace(/ \(.*?\)/g,''); }
+
+/* ============ TỪ VỰNG UNIT 2 ============ */
+const VOCAB_U2 = [
+ {title:'A. Từ dễ nhầm trong chủ đề du lịch', c:'#0ea5e9', rows:[
+  ['journey / trip / voyage / excursion','journey: hành trình đường dài, nhấn mạnh quá trình đi; trip: chuyến đi (thường đi rồi về); voyage: chuyến đi biển hoặc đường dài; excursion: chuyến tham quan ngắn','The river journey through the jungle felt endless. My cousin booked a trip to Phu Quoc for the holidays.','🧳'],
+  ['view / sight','view: cảnh nhìn thấy từ một vị trí; sight: danh lam, cảnh đáng xem (thường số nhiều)','The balcony offers a stunning view of the lake. We visited many sights in Hanoi.','🏞️'],
+  ['world / earth','world: thế giới của con người; earth: Trái Đất, hành tinh','Students from around the world joined the camp. Scientists study how the earth changes over time.','🌍'],
+  ['area / territory','area: khu vực, vùng (không nói về chủ quyền); territory: lãnh thổ thuộc quyền quản lý của một nước','This area is quiet at night. The desert is part of the country\'s territory.','🗺️'],
+  ['season / period','season: mùa trong năm; period: khoảng thời gian','The dry season starts in November. The shop was closed for a short period.','🍂'],
+  ['fare / ticket / fee','fare: tiền vé đi phương tiện; ticket: tấm vé; fee: phí dịch vụ (phí học, phí làm thủ tục)','The taxi fare was higher than I expected. The school fee is paid each term.','🎫'],
+  ['miss / lose','miss: lỡ chuyến xe, cơ hội, hoặc nhớ ai; lose: làm mất, thua','Hurry up or we will miss the train! I lost my glasses on the bus.','😟'],
+  ['take / bring / go','take: mang đi từ nơi này đến nơi khác; bring: mang đến chỗ người nói; go: đi','Please take these books to the library. Could you bring me a notebook from the bag?','🎒'],
+  ['book / keep','book: đặt trước (vé, phòng); keep: giữ lại','Have you booked a table for dinner? Keep the ticket until you get off the plane.','📘'],
+  ['arrive / reach','arrive: đến (đi với in hoặc at); reach: đến được, với tới (không cần giới từ)','The bus arrived in Da Nang at dawn. We reached the top of the hill before noon.','🛬'],
+  ['live / stay','live: sống lâu dài; stay: ở tạm thời, lưu trú','My parents live in Hai Phong. We stayed with friends during the festival.','🏨'],
+  ['border / edge / line','border: biên giới; edge: mép, rìa; line: đường kẻ, vạch','The two countries share a long border. Don\'t stand too close to the edge of the platform.','🚧'],
+  ['length / distance','length: chiều dài của vật; distance: khoảng cách giữa hai điểm','What is the length of this river? The distance to the airport is about 20 kilometres.','📏'],
+  ['guide / lead','guide: hướng dẫn, dẫn đường cho khách; lead: dẫn đầu, dẫn dắt','Our local guide knew every hidden alley. The captain leads the team to the camp.','🧭'],
+  ['native / home','native: bản địa, bản xứ; home: nhà, quê hương','Many natives of this island speak a unique dialect. My grandparents still call the village their home.','🏡']
+ ]},
+ {title:'B. Cụm động từ (phrasal verbs)', c:'#10b981', rows:[
+  ['catch up with','đuổi kịp, gặp lại ai sau một thời gian','I\'ll catch up with you after the lecture.','🏃'],
+  ['check in / check out','làm thủ tục nhận phòng / lên máy bay; trả phòng, rời khách sạn','You can check in from two o\'clock. Please check out before eleven.','🛎️'],
+  ['drop off','thả ai xuống xe','The driver dropped the children off near the gate.','🚗'],
+  ['pick up','đón ai bằng xe','Mum will pick you up after the match.','🚙'],
+  ['see off','tiễn ai ở sân bay, bến xe','We went to the airport to see our uncle off.','👋'],
+  ['take off','cất cánh (máy bay); bắt đầu thành công','The plane took off into the cloudy sky.','🛫'],
+  ['set off / set out','khởi hành','They set out early to avoid the traffic.','🌅'],
+  ['keep up with','theo kịp, đi nhanh bằng ai','It was hard to keep up with the fast runners.','🏃‍♂️'],
+  ['run over','cán, đâm phải bằng xe','The bike was almost run over by a delivery van.','🐈']
+ ]},
+ {title:'C. Cụm từ kết hợp (collocations)', c:'#f97316', rows:[
+  ['have an accident','gặp tai nạn','Nobody was hurt when the car had an accident last week.','🩹'],
+  ['go sightseeing / go on a tour','đi tham quan, đi tour','We went sightseeing around the lake all afternoon.','🏛️'],
+  ['lose your way / find your way','bị lạc đường / tìm được đường','I lost my way in the narrow streets of the old quarter.','🗺️'],
+  ['in advance','trước, đặt trước','Please reserve your seats in advance.','⏰'],
+  ['go on holiday / take a holiday','đi nghỉ','The whole family is going on holiday to the mountains.','🏖️'],
+  ['the speed limit','giới hạn tốc độ','Keep within the speed limit when you drive in the city.','🚦'],
+  ['go straight ahead','đi thẳng về phía trước','Go straight ahead until you see the stadium.','➡️'],
+  ['on the left / on the right','ở bên trái / bên phải','The bakery is on the right, next to the bank.','⬅️']
+ ]},
+ {title:'D. Cấu tạo từ (word formation)', c:'#ec4899', rows:[
+  ['arrive → arrival','đến → sự đến, chuyến đến','The arrivals hall was crowded with families.','🛬'],
+  ['differ → different / difference','khác → khác nhau / sự khác biệt','Our opinions differ on this issue. Can you spot the difference?','🔀'],
+  ['tour → tourism / tourist','tour → ngành du lịch / khách du lịch','Tourism has grown quickly in this province. Tourists love the night market.','👣'],
+  ['world → worldwide','thế giới → trên toàn thế giới','The brand is known worldwide.','🌏'],
+  ['culture → cultural','văn hoá → thuộc về văn hoá','The city hosts many cultural events each spring.','🎭'],
+  ['photograph → photographer','ảnh, chụp ảnh → nhiếp ảnh gia','A professional photographer captured the wedding.','📷']
+ ]}
+];
+
+/* ============ TỪ VỰNG UNIT 4 ============ */
+const VOCAB_U4 = [
+ {title:'A. Từ dễ nhầm trong thể thao & trò chơi', c:'#10b981', rows:[
+  ['pitch / track / court / course / ring / rink','pitch: sân bóng đá; track: đường chạy điền kinh, đua xe; court: sân tennis, cầu lông, bóng rổ; course: sân golf, đường đua; ring: võ đài; rink: sân trượt băng','The sprinters lined up on the track. The skaters glided across the rink.','🏟️'],
+  ['win / beat / score','win: thắng (trận, giải); beat: đánh bại đối thủ; score: ghi bàn, ghi điểm','We won the cup after we beat the defending champions. She scored in the last minute.','🥇'],
+  ['play / game','play: sự chơi, cách chơi, vở kịch; game: trò chơi, trận đấu','The coach praised the team\'s smart play. The game was postponed because of the storm.','🎮'],
+  ['spectator / viewer','spectator: khán giả đến trực tiếp sân; viewer: người xem qua TV hoặc màn hình','The spectators cheered loudly in the stands. Millions of viewers tuned in online.','📺'],
+  ['umpire / referee','umpire: trọng tài tennis, cricket, bóng chày; referee: trọng tài bóng đá, bóng rổ, võ','The umpire called the serve out. The referee awarded a penalty kick.','🏁'],
+  ['final / finale / end / ending','final: trận chung kết; finale: phần kết hoành tráng của buổi diễn; end: điểm kết thúc; ending: kết cục của câu chuyện','We watched the final from the front row. The finale of the show had dazzling lights.','🏆'],
+  ['bat / stick / rod / racket','bat: gậy bóng chày, cricket; stick: gậy khúc côn cầu; rod: cần câu; racket: vợt tennis, cầu lông','The batter swung the bat and the ball flew over the fence. He bought a new fishing rod.','🏏'],
+  ['amateur / professional','amateur: người nghiệp dư, không lấy lương từ thể thao; professional: người chuyên nghiệp, được trả công','Some amateur players dream of becoming professionals.','🎖️'],
+  ['sport / athletics','sport: thể thao nói chung; athletics: điền kinh (chạy, nhảy, ném)','Badminton is a popular sport in Vietnam. Athletics events include the high jump and the shot put.','🏃'],
+  ['interval / half-time','interval: giờ nghỉ giữa các màn biểu diễn; half-time: giờ nghỉ giữa hai hiệp','The band played a short set before the interval. The fans bought snacks at half-time.','⏱️'],
+  ['draw / equal','draw: hoà; equal: bằng (kỷ lục, điểm số)','The two teams played to a draw. The sprinter equalled the national record.','🤝'],
+  ['competitor / opponent','competitor: người tham gia cạnh tranh; opponent: đối thủ đối đầu trực tiếp','Every competitor in the marathon wore a number. Our opponent in the semi-final was very quick.','🥊']
+ ]},
+ {title:'B. Cụm động từ (phrasal verbs)', c:'#0ea5e9', rows:[
+  ['bring forward','chuyển sự kiện lên sớm hơn','The concert was brought forward by a week.','⏩'],
+  ['carry on','tiếp tục','Despite the rain, the players carried on running.','🔁'],
+  ['get round to','cuối cùng cũng có thời gian làm việc gì','I finally got round to cleaning my running shoes.','🔧'],
+  ['get up to','làm việc gì, thường là nghịch ngợm','What have the kids been getting up to in the garden?','😜'],
+  ['go in for','tham gia, thích một hoạt động','My brother goes in for triathlons every year.','🏅'],
+  ['go off','không còn thích nữa; hỏng, ôi (đồ ăn)','I have gone off jogging in the cold weather.','🙅']
+ ]}
+];
+
+/* ============ TỪ VỰNG RIÊNG CHO CÁC UNIT NGỮ PHÁP ============ */
+const EXTRA_VOCAB = {
+ u1:[
+  ['commute','đi lại hằng ngày (đi làm, đi học)','My dad commutes by motorbike every day.','🛵'],
+  ['routine','thói quen, lịch sinh hoạt','My morning routine starts at six.','⏰'],
+  ['fall asleep','ngủ thiếp đi','I always fall asleep while reading in bed.','😴'],
+  ['chore','việc vặt trong nhà','Washing the dishes is my weekly chore.','🧹'],
+  ['bake','nướng (bánh, bánh mì)','She bakes bread every weekend.','🥖'],
+  ['stroll','đi dạo thong thả','We stroll along the beach after dinner.','🌅'],
+  ['recharge','nạp lại năng lượng','A short nap helps me recharge.','🔋']
+ ],
+ u3:[
+  ['ancient','cổ xưa','We visited an ancient temple in the mountains.','🏯'],
+  ['abandon','bỏ lại, từ bỏ','The family abandoned their old farm.','🏚️'],
+  ['nostalgic','hoài niệm','The old photos made him feel nostalgic.','📷'],
+  ['recall','nhớ lại','I cannot recall her phone number.','🧠'],
+  ['pioneer','người tiên phong','She was a pioneer in solar energy.','🚀'],
+  ['legend','truyền thuyết','The legend says the lake was once a city.','📜'],
+  ['heritage','di sản','The old town is a world heritage site.','🏛️']
+ ],
+ u5:[
+  ['deadline','hạn chót','The deadline for the project is Friday.','⏳'],
+  ['postpone','hoãn lại','We postponed the picnic because of the rain.','📅'],
+  ['schedule','lịch trình','My schedule is full this week.','🗓️'],
+  ['forecast','dự báo','The forecast says it will be sunny.','🌤️'],
+  ['prospect','triển vọng','Good job prospects attract many students.','📈'],
+  ['in the near future','trong tương lai gần','We will launch the app in the near future.','🔜'],
+  ['upcoming','sắp tới','The upcoming festival starts next month.','📣']
+ ],
+ u7:[
+  ['luggage','hành lý (không đếm được)','Our luggage was heavy after the shopping trip.','🧳'],
+  ['furniture','đồ nội thất (không đếm được)','We bought new furniture for the living room.','🛋️'],
+  ['equipment','thiết bị (không đếm được)','The lab equipment is very expensive.','🔬'],
+  ['information','thông tin (không đếm được)','The information on the poster is useful.','ℹ️'],
+  ['knowledge','kiến thức (không đếm được)','Knowledge grows through practice.','📚'],
+  ['homework','bài tập về nhà (không đếm được)','I have a lot of homework tonight.','📝'],
+  ['a piece of','một mẩu, một miếng','Give me a piece of paper, please.','📄'],
+  ['a pair of','một đôi','She bought a pair of running shoes.','👟']
+ ],
+ u9:[
+  ['promise','hứa','I promise to call you tomorrow.','🤞'],
+  ['consequence','hậu quả','Every choice has a consequence.','⚖️'],
+  ['opportunity','cơ hội','This is a great opportunity to learn.','🌟'],
+  ['regret','hối tiếc','I regret not studying harder last year.','😔'],
+  ['risk','rủi ro','Swimming in a storm is a big risk.','⚠️'],
+  ['achieve','đạt được','With hard work, you can achieve your goals.','🏅'],
+  ['pay off','mang lại kết quả tốt','Your effort will pay off in the end.','💰']
+ ],
+ u11:[
+  ['cheap / expensive','rẻ / đắt','This jacket is cheaper than that one.','💲'],
+  ['crowded','đông đúc','The market is more crowded in the evening.','👥'],
+  ['quiet','yên tĩnh','The countryside is quieter than the city.','🌿'],
+  ['convenient','tiện lợi','The metro is more convenient than the bus.','🚇'],
+  ['comfortable','thoải mái','This sofa is the most comfortable one.','🛋️'],
+  ['efficient','hiệu quả','Electric cars are often more efficient.','🔋'],
+  ['spacious','rộng rãi','Our new flat is spacious and bright.','🏠']
+ ],
+ u13:[
+  ['permission','sự cho phép','You need permission to enter the lab.','🔑'],
+  ['advice','lời khuyên (không đếm được)','Thank you for your advice.','💬'],
+  ['obligation','nghĩa vụ','Voting is a civic obligation for adults.','🗳️'],
+  ['necessary','cần thiết','Is it necessary to bring a passport?','📘'],
+  ['certain','chắc chắn','I am certain she is right.','✅'],
+  ['allowed','được phép','Pets are not allowed in the shop.','🐾'],
+  ['suggest','gợi ý','I suggest taking the earlier train.','💡']
+ ],
+ u15:[
+  ['produce','sản xuất','This factory produces toys for export.','🏭'],
+  ['deliver','giao hàng','The parcel was delivered this morning.','📦'],
+  ['construct','xây dựng','The bridge was constructed in 1990.','🌉'],
+  ['invite','mời','We were invited to the wedding.','💌'],
+  ['repair','sửa chữa','My laptop was repaired yesterday.','🛠️'],
+  ['award','trao giải','She was awarded a prize for her poem.','🥇'],
+  ['translate','dịch','This novel has been translated into five languages.','🌐']
+ ],
+ u17:[
+  ['agree','đồng ý','They agreed to share the costs.','🤝'],
+  ['avoid','tránh','Try to avoid eating late at night.','🚫'],
+  ['consider','cân nhắc','Have you considered studying abroad?','🤔'],
+  ['manage','xoay xở, làm được','I managed to finish the task on time.','✅'],
+  ['hope','hi vọng','I hope to visit Japan one day.','🌸'],
+  ['refuse','từ chối','He refused to answer the question.','🙅'],
+  ['keep on','tiếp tục','Keep on practising your speaking every day.','🔁']
+ ],
+ u19:[
+  ['available','có sẵn, rảnh','Is the teacher available now?','🟢'],
+  ['wonder','tự hỏi','I wonder what time the bus leaves.','🤔'],
+  ['explain','giải thích','Could you explain the rule again?','📖'],
+  ['confirm','xác nhận','Please confirm your booking by email.','✔️'],
+  ['describe','mô tả','Describe your favourite place in three sentences.','🖼️'],
+  ['figure out','tìm ra, hiểu ra','I cannot figure out this puzzle.','🧩'],
+  ['directions','chỉ đường','Could you give me directions to the museum?','🗺️']
+ ]
+};
+function vg(u){
+  if(u.groups) return u.groups;
+  if(EXTRA_VOCAB[u.id]) return [{title:'Từ vựng của unit', c:u.c, rows:EXTRA_VOCAB[u.id]}];
+  return [];
+}
+
+/* ============ NỘI DUNG CÁC UNIT ============ */
+const UNITS = [
+{
+ id:'u1', tab:'Unit 1 · Hiện tại', c:'#7c3aed', c2:'#2563eb', icons:'⏰ 🔄 ✅ 🎬',
+ kind:'Ngữ pháp', title:'Các thì hiện tại',
+ html:`
+<div class="pills">
+  <span class="pill" style="background:#7c3aed">Hiện tại đơn</span>
+  <span class="pill" style="background:#0ea5e9">Hiện tại tiếp diễn</span>
+  <span class="pill" style="background:#10b981">Hiện tại hoàn thành</span>
+  <span class="pill" style="background:#f97316">HTHT tiếp diễn</span>
+  <span class="pill" style="background:#ec4899">Động từ trạng thái</span>
+</div>
+
+<div class="card" style="--c:#7c3aed">
+  <h3>1. Hiện tại đơn (Present simple)</h3>
+  <div class="formula">I / you / we / they + V &nbsp;·&nbsp; he / she / it + V-s/es<br>Phủ định: do / does + not + V &nbsp;·&nbsp; Nghi vấn: Do / Does + S + V?</div>
+  <ul>
+    <li><b>Dùng khi:</b> thói quen, lịch trình cố định, sự thật hiển nhiên, trạng thái lâu dài.</li>
+    <li>My sister plays tennis every Sunday. (Chị tôi chơi tennis mỗi Chủ nhật.) ${sp("My sister plays tennis every Sunday.")}</li>
+    <li>The sun rises in the east. (Mặt trời mọc ở hướng đông.) ${sp("The sun rises in the east.")}</li>
+    <li>Does your bus leave at seven? (Xe buýt của bạn có khởi hành lúc 7 giờ không?) ${sp("Does your bus leave at seven?")}</li>
+  </ul>
+  <div class="tip">💡 <b>Mẹo thêm -s / -es:</b> watch → watches · study → studies (đổi y thành i rồi thêm -es) · go → goes.</div>
+  <div class="warn">⚠️ Để <b>nhấn mạnh</b>, dùng do / does + động từ nguyên mẫu: <i>I do enjoy your company!</i> (Mình thật sự rất thích được ở cạnh bạn!) ${sp("I do enjoy your company!")}</div>
+</div>
+
+<div class="card" style="--c:#0ea5e9">
+  <h3>2. Hiện tại tiếp diễn (Present continuous)</h3>
+  <div class="formula">S + am / is / are + V-ing &nbsp;·&nbsp; Phủ định: thêm not sau am / is / are &nbsp;·&nbsp; Nghi vấn: Am / Is / Are + S + V-ing?</div>
+  <ul>
+    <li><b>Dùng khi:</b> hành động đang diễn ra lúc nói; việc tạm thời; sự thay đổi đang diễn ra; thói quen gây khó chịu (đi với always).</li>
+    <li>Listen! The kettle is whistling. (Nghe kìa! Ấm nước đang kêu.) ${sp("Listen! The kettle is whistling.")}</li>
+    <li>I am living with my aunt this semester. (Học kỳ này tôi đang ở với dì.) ${sp("I am living with my aunt this semester.")}</li>
+    <li>Fuel costs are climbing again. (Giá nhiên liệu lại đang tăng.) ${sp("Fuel costs are climbing again.")}</li>
+    <li>You are always forgetting your homework! (Bạn lúc nào cũng quên bài tập!) ${sp("You are always forgetting your homework!")}</li>
+  </ul>
+  <div class="tip">💡 So sánh: <i>She works in Hue</i> (công việc ổn định) với <i>She is working in Hue this month</i> (tạm thời trong tháng này).</div>
+</div>
+
+<div class="card" style="--c:#10b981">
+  <h3>3. Hiện tại hoàn thành đơn (Present perfect simple)</h3>
+  <div class="formula">S + have / has + V3 &nbsp;·&nbsp; Phủ định: have / has + not + V3 &nbsp;·&nbsp; Nghi vấn: Have / Has + S + V3?</div>
+  <ul>
+    <li><b>Dùng khi:</b> trải nghiệm (đã từng làm gì, không nói rõ thời điểm); việc vừa xong; việc bắt đầu quá khứ và còn kéo tới bây giờ; việc đã xong nhưng có kết quả hiện tại.</li>
+    <li>We have tasted three kinds of noodles today. (Hôm nay chúng tôi đã nếm ba loại mì.) ${sp("We have tasted three kinds of noodles today.")}</li>
+    <li>The bus has just pulled out of the station. (Xe buýt vừa mới rời bến.) ${sp("The bus has just pulled out of the station.")}</li>
+    <li>Have you ever climbed a mountain? (Bạn đã từng leo núi lần nào chưa?) ${sp("Have you ever climbed a mountain?")}</li>
+    <li>She has worked at this bakery since 2019. (Cô ấy làm ở tiệm bánh này từ năm 2019.) ${sp("She has worked at this bakery since 2019.")}</li>
+  </ul>
+  <div class="tip">💡 Dấu hiệu thường gặp: <b>for</b> + khoảng thời gian · <b>since</b> + mốc thời gian · <b>just, already, yet, ever, never</b>. Cấu trúc <i>It is the first time + S + have/has + V3</i> cũng dùng thì này.</div>
+  <div class="warn">⚠️ Không dùng thì này khi có mốc thời gian đã kết thúc. Sai: <s>I have seen him yesterday.</s> → Đúng: <b>I saw him yesterday.</b></div>
+</div>
+
+<div class="card" style="--c:#f97316">
+  <h3>4. Hiện tại hoàn thành tiếp diễn (Present perfect continuous)</h3>
+  <div class="formula">S + have / has been + V-ing &nbsp;·&nbsp; Phủ định: haven't / hasn't been + V-ing &nbsp;·&nbsp; Nghi vấn: Have / Has + S + been + V-ing?</div>
+  <ul>
+    <li><b>Dùng khi:</b> hành động kéo dài tới hiện tại và có thể vẫn tiếp diễn; hoặc vừa dừng nhưng để lại dấu vết.</li>
+    <li>I have been queuing for half an hour. (Tôi đã xếp hàng nửa tiếng rồi.) ${sp("I have been queuing for half an hour.")}</li>
+    <li>Your hands are covered in paint. Have you been painting the fence? (Tay bạn đầy sơn. Bạn vừa sơn hàng rào à?) ${sp("Your hands are covered in paint. Have you been painting the fence?")}</li>
+  </ul>
+  <div class="tip">💡 So sánh: <i>I have finished this novel.</i> (đã đọc xong) với <i>I have been reading this novel.</i> (đang đọc, chưa xong).</div>
+  <div class="warn">⚠️ Không dùng với <b>ever</b> và <b>never</b>. Hãy nói: <i>Have you ever flown in a helicopter?</i></div>
+</div>
+
+<div class="card" style="--c:#ec4899">
+  <h3>5. Động từ trạng thái (Stative verbs)</h3>
+  <p>Động từ mô tả <b>trạng thái</b> thường <b>không dùng ở thì tiếp diễn</b>: <i>I see what you mean.</i> ✅ &nbsp; <s>I am seeing what you mean.</s> ❌</p>
+  <div class="tbl-wrap"><table>
+    <tr><th>Nhóm</th><th>Ví dụ</th></tr>
+    <tr><td>Suy nghĩ, hiểu biết</td><td>know, believe, understand, mean, imagine</td></tr>
+    <tr><td>Cảm xúc, mong muốn</td><td>like, love, hate, need, prefer, want</td></tr>
+    <tr><td>Giác quan</td><td>see, hear, smell, sound, seem</td></tr>
+    <tr><td>Sở hữu, quan hệ</td><td>own, belong to, consist of, include</td></tr>
+  </table></div>
+  <div class="warn">⚠️ Một số động từ đổi nghĩa khi đổi dạng:
+    <ul>
+      <li><b>think</b>: <i>I think it is useful.</i> (cho rằng) — <i>I am thinking about your offer.</i> (đang cân nhắc)</li>
+      <li><b>have</b>: <i>She has a new car.</i> (sở hữu) — <i>She is having lunch.</i> (đang ăn trưa)</li>
+      <li><b>taste</b>: <i>The soup tastes salty.</i> (có vị) — <i>The chef is tasting it.</i> (đang nếm thử)</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" style="--c:#0ea5e9">
+  <h3>🇺🇸 Khác biệt Anh–Mỹ (US vs UK)</h3>
+  <ul>
+    <li>Người Mỹ thường dùng <b>quá khứ đơn</b> với <i>already, just, yet</i>: <i>US: I already ate.</i> · <i>UK: I've already eaten.</i></li>
+    <li>Người Mỹ dùng <b>gotten</b> làm quá khứ phân từ của <i>get</i> (nghĩa là có được, trở nên); người Anh dùng <b>got</b>: <i>US: We've gotten new bikes.</i> · <i>UK: We've got new bikes.</i></li>
+  </ul>
+</div>
+`,
+ quiz:[
+  {q:'My grandmother ____ tea every morning.', opts:['drinks','is drinking','has drunk'], a:0, exp:'Thói quen hằng ngày dùng hiện tại đơn. Chủ ngữ "my grandmother" là ngôi thứ ba số ít nên động từ thêm -s: drinks.'},
+  {q:'Shh! The children ____ in the next room.', opts:['sleep','are sleeping','have slept'], a:1, exp:'"Shh!" cho thấy hành động đang diễn ra ngay lúc nói → hiện tại tiếp diễn: are sleeping.'},
+  {q:'We ____ in this house since 2018.', opts:['live','are living','have lived'], a:2, exp:'"since + mốc thời gian" và việc sống ở đây vẫn tiếp tục → hiện tại hoàn thành. Vì "live" là động từ trạng thái nên đáp án là have lived.'},
+  {q:'I ____ this song. It is my favourite!', opts:['am loving','love','have loved'], a:1, exp:'"love" là động từ chỉ cảm xúc (động từ trạng thái) nên KHÔNG dùng dạng -ing. Đúng là: I love this song.'},
+  {q:'____ you ever ____ to Japan?', opts:['Did / go','Have / been','Are / going'], a:1, exp:'"ever" (đã từng) đi với hiện tại hoàn thành: Have you ever been to Japan? "Did" không dùng vì không có mốc thời gian đã kết thúc.'},
+  {q:'She has ____ finished her report, so she can go out now.', opts:['just','yet','ever'], a:0, exp:'"just" (vừa mới) đứng giữa has và V3: has just finished. "yet" thường đứng cuối câu phủ định hoặc nghi vấn.'},
+  {q:'He ____ for two hours and now he is very tired.', opts:['has been studying','has studied','is studying'], a:0, exp:'Hành động kéo dài (for two hours) và để lại kết quả (tired) → hiện tại hoàn thành tiếp diễn: has been studying.'},
+  {q:'Which sentence is correct?', opts:['I believe you.','I am believing you.','I have been believing you.'], a:0, exp:'"believe" là động từ trạng thái nên không dùng ở thì tiếp diễn. Đáp án đúng: I believe you.'},
+  {q:'Choose the correct question: "____ she ____ English every day?"', opts:['Does / speak','Is / speaking','Has / spoken'], a:0, exp:'Câu hỏi hiện tại đơn có dạng Do/Does + S + V nguyên mẫu. Với "she" dùng Does và giữ động từ nguyên mẫu: Does she speak English every day?'},
+  {q:'Tom loves music, but he ____ to a concert right now.', opts:['goes','is going','has gone'], a:1, exp:'"right now" (ngay bây giờ) cho thấy hành động đang diễn ra → hiện tại tiếp diễn: is going.'},
+  {q:'I don\'t understand. What ____ you ____?', a:'do you mean', alts:['do you mean?'], exp:'"mean" là động từ trạng thái nên dùng hiện tại đơn ở câu hỏi: What do you mean? (Ý bạn là gì?)'},
+  {q:'Water ____ at 100 degrees Celsius. (boil)', a:'boils', alts:[], exp:'Sự thật hiển nhiên → hiện tại đơn. Chủ ngữ "water" là số ít nên thêm -s: boils.'},
+  {q:'I ____ durian before. It is my first time! (never / eat)', a:'have never eaten', alts:['never have eaten'], exp:'"never" (chưa bao giờ) đi với hiện tại hoàn thành: have never eaten. Không dùng "never" với hiện tại hoàn thành tiếp diễn.'}
+ ]
+},
+{
+ id:'u2', tab:'Unit 2 · Du lịch', c:'#0ea5e9', c2:'#10b981', icons:'🧳 ✈️ 🚆 🗺️',
+ kind:'Từ vựng', title:'Du lịch & giao thông',
+ html:`
+<div class="card" style="--c:#0ea5e9">
+  <h3>Cách học bài này</h3>
+  <p>Bài gồm bốn phần: <b>A. Từ dễ nhầm</b> · <b>B. Cụm động từ</b> · <b>C. Cụm kết hợp từ</b> · <b>D. Cấu tạo từ</b>. Bấm 🔊 để nghe giọng Anh–Mỹ, 🐢 để nghe chậm. Nghe xong thì đọc to theo nhé!</p>
+</div>`,
+ groups: VOCAB_U2,
+ quiz:[
+  {q:'We went on a short ____ to the lake and came back the same day.', opts:['journey','trip','voyage'], a:1, exp:'"trip" là chuyến đi (thường đi rồi về). "journey" nhấn mạnh quá trình đường dài; "voyage" là chuyến đi biển dài ngày.'},
+  {q:'From the top of the tower, we had a wonderful ____ of the city.', opts:['sight','view','area'], a:1, exp:'"view" là cảnh nhìn thấy từ một vị trí cụ thể. "sight" là danh lam, cảnh đáng xem nói chung.'},
+  {q:'I ____ my bus this morning because I woke up late.', opts:['missed','lost','took'], a:0, exp:'"miss" (lỡ) dùng cho chuyến xe, chuyến bay, cơ hội. "lose" là làm mất, không dùng cho chuyến xe.'},
+  {q:'Can you ____ me a glass of water, please?', opts:['take','bring','go'], a:1, exp:'"bring" là mang đến chỗ người nói. Người nói đang ở đây nên dùng bring.'},
+  {q:'The bus ____ at the station at nine o\'clock.', opts:['arrived at','reached at','arrived to'], a:0, exp:'"arrive" luôn đi với giới từ at (địa điểm nhỏ) hoặc in (thành phố, nước). Không nói "arrived to".'},
+  {q:'The ____ on this bus is only 7,000 dong. (Điền một từ có nghĩa "tiền vé đi xe")', a:'fare', alts:[], exp:'"fare" là tiền vé đi phương tiện. "ticket" là tấm vé, không phải số tiền.'},
+  {q:'Our ____ showed us the best places in the old town.', opts:['guide','native','border'], a:0, exp:'"guide" là hướng dẫn viên du lịch. "native" là người bản địa; "border" là biên giới.'},
+  {q:'Can you ____ me up at the station after school?', opts:['pick','take','check'], a:0, exp:'"pick up" = đón ai bằng xe. Cụm đúng là pick me up.'},
+  {q:'The plane ____ on time this morning. (Cụm động từ nghĩa là cất cánh)', a:'took off', alts:['take off'], exp:'"take off" nghĩa là cất cánh. Với quá khứ dùng "took off".'},
+  {q:'Many ____ visit Hoi An every year.', opts:['tourism','tourists','tour'], a:1, exp:'Ở đây cần danh từ chỉ người: tourists (khách du lịch). "tourism" là ngành du lịch.'},
+  {q:'This festival is famous ____. (Điền một từ có nghĩa "trên toàn thế giới")', a:'worldwide', alts:[], exp:'"worldwide" (trên toàn thế giới) được tạo từ "world".'}
+ ]
+},
+{
+ id:'u3', tab:'Unit 3 · Quá khứ', c:'#f97316', c2:'#ec4899', icons:'📜 🕰️ 📻 🚲',
+ kind:'Ngữ pháp', title:'Các thì quá khứ',
+ html:`
+<div class="pills">
+  <span class="pill" style="background:#f97316">Quá khứ đơn</span>
+  <span class="pill" style="background:#ec4899">Quá khứ tiếp diễn</span>
+  <span class="pill" style="background:#7c3aed">Quá khứ hoàn thành</span>
+  <span class="pill" style="background:#10b981">QKHT tiếp diễn</span>
+  <span class="pill" style="background:#0ea5e9">would / used to</span>
+</div>
+
+<div class="card" style="--c:#f97316">
+  <h3>1. Quá khứ đơn (Past simple)</h3>
+  <div class="formula">S + V2 / V-ed &nbsp;·&nbsp; Phủ định: did not (didn't) + V &nbsp;·&nbsp; Nghi vấn: Did + S + V?<br>To be: was / were · wasn't / weren't</div>
+  <ul>
+    <li><b>Dùng khi:</b> hành động đã kết thúc hẳn trong quá khứ; thói quen hoặc trạng thái trong quá khứ; chuỗi sự kiện liên tiếp.</li>
+    <li>Dấu hiệu: yesterday, last week, in 2020, two days ago.</li>
+    <li>We planted rice in the field and waited for the rain. (Chúng tôi cấy lúa rồi chờ mưa.) ${sp("We planted rice in the field and waited for the rain.")}</li>
+    <li>Did you finish the puzzle last night? (Tối qua bạn có ghép xong bức tranh xếp hình không?) ${sp("Did you finish the puzzle last night?")}</li>
+  </ul>
+  <div class="tip">💡 Muốn nhấn mạnh việc đã thật sự xảy ra, dùng <b>did + V</b>: <i>I did finish the report on time.</i> (Tôi thật sự đã nộp báo cáo đúng hạn.)</div>
+</div>
+
+<div class="card" style="--c:#ec4899">
+  <h3>2. Quá khứ tiếp diễn (Past continuous)</h3>
+  <div class="formula">S + was / were + V-ing &nbsp;·&nbsp; Phủ định: wasn't / weren't + V-ing &nbsp;·&nbsp; Nghi vấn: Was / Were + S + V-ing?</div>
+  <ul>
+    <li><b>Dùng khi:</b> hành động đang diễn ra tại một thời điểm quá khứ; làm nền cho câu chuyện; hai hành động song song.</li>
+    <li>At eight o'clock, I was practising the violin. (Lúc tám giờ, tôi đang luyện đàn violin.) ${sp("At eight o'clock, I was practising the violin.")}</li>
+    <li>I was watering the plants when the power went out. (Tôi đang tưới cây thì mất điện.) ${sp("I was watering the plants when the power went out.")}</li>
+  </ul>
+  <div class="tip">💡 Cặp thường gặp: <b>past continuous + when</b> (hành động dài bị hành động ngắn xen vào) và <b>past continuous + while</b> (hai hành động song song). Thói quen đơn thuần vẫn dùng quá khứ đơn: <i>We played chess every Sunday.</i></div>
+</div>
+
+<div class="card" style="--c:#7c3aed">
+  <h3>3. Quá khứ hoàn thành (Past perfect simple)</h3>
+  <div class="formula">S + had + V3 &nbsp;·&nbsp; Phủ định: hadn't + V3 &nbsp;·&nbsp; Nghi vấn: Had + S + V3?</div>
+  <ul>
+    <li><b>Dùng khi:</b> một hành động xảy ra <b>trước</b> một hành động khác trong quá khứ. Hành động xảy ra trước dùng quá khứ hoàn thành.</li>
+    <li>The shop had already closed when we got there. (Cửa hàng đã đóng cửa khi chúng tôi tới nơi.) ${sp("The shop had already closed when we got there.")}</li>
+    <li>It was the first time I had ridden a horse. (Đó là lần đầu tiên tôi cưỡi ngựa.) ${sp("It was the first time I had ridden a horse.")}</li>
+  </ul>
+  <div class="tip">💡 Nếu thứ tự đã rõ ràng nhờ <i>before / after</i>, đôi khi quá khứ đơn cũng đủ.</div>
+</div>
+
+<div class="card" style="--c:#10b981">
+  <h3>4. Quá khứ hoàn thành tiếp diễn (Past perfect continuous)</h3>
+  <div class="formula">S + had been + V-ing &nbsp;·&nbsp; Phủ định: hadn't been + V-ing &nbsp;·&nbsp; Nghi vấn: Had + S + been + V-ing?</div>
+  <ul>
+    <li><b>Dùng khi:</b> một hành động kéo dài trước một mốc quá khứ; nhấn mạnh thời lượng hoặc nguyên nhân dẫn tới kết quả lúc đó.</li>
+    <li>The road was muddy because it had been raining all week. (Con đường lầy lội vì mưa suốt cả tuần.) ${sp("The road was muddy because it had been raining all week.")}</li>
+  </ul>
+  <div class="tip">💡 So sánh: <i>They had painted the room.</i> (đã sơn xong) với <i>They had been painting the room.</i> (nhấn mạnh quá trình sơn). Với động từ trạng thái, dùng <i>had known</i>, không dùng <i>had been knowing</i>.</div>
+</div>
+
+<div class="card" style="--c:#0ea5e9">
+  <h3>5. Would và used to (thói quen trong quá khứ)</h3>
+  <ul>
+    <li><b>would + V</b>: thói quen lặp lại trong quá khứ, chỉ dùng với hành động, không dùng với trạng thái. <i>On Sundays, my father would cook a big pot of soup.</i> ${sp("On Sundays, my father would cook a big pot of soup.")}</li>
+    <li><b>used to + V</b>: thói quen hoặc trạng thái đã thay đổi. Phủ định: <i>didn't use to</i>; nghi vấn: <i>Did + S + use to?</i> ${sp("We used to live near the sea.")}</li>
+  </ul>
+  <div class="warn">⚠️ Không nói <s>I would have a bike</s> (đây là trạng thái). Hãy nói: <b>I used to have a bike.</b> (Trước đây tôi từng có một chiếc xe đạp.)</div>
+</div>
+
+<div class="card" style="--c:#f97316">
+  <h3>6. Be used to và get used to</h3>
+  <ul>
+    <li><b>be used to + N / V-ing</b> = đã quen với: <i>I am used to waking up early.</i> ${sp("I am used to waking up early.")}</li>
+    <li><b>get used to + N / V-ing</b> = đang dần quen với: <i>She is getting used to the new school.</i> ${sp("She is getting used to the new school.")}</li>
+  </ul>
+  <div class="tip">💡 <b>to</b> ở đây là <b>giới từ</b> nên theo sau là danh từ hoặc V-ing, không phải động từ nguyên mẫu. Sai: <s>I am used to get up early.</s></div>
+</div>
+
+<div class="card" style="--c:#ec4899">
+  <h3>7. Lỗi thường gặp cần tránh</h3>
+  <ul>
+    <li>Sai: <s>I didn't went</s> → Đúng: <b>I didn't go</b> (sau didn't luôn là động từ nguyên mẫu).</li>
+    <li>Sai: <s>She had went</s> → Đúng: <b>She had gone</b> (sau had là V3).</li>
+    <li>Một sự việc đơn lẻ đã kết thúc thường dùng quá khứ đơn, không dùng <i>used to</i>.</li>
+  </ul>
+</div>
+`,
+ quiz:[
+  {q:'When I ____ home, my brother ____ dinner.', opts:['got / was cooking','get / cooks','had got / cooked'], a:0, exp:'Hành động đang diễn ra (was cooking) bị hành động ngắn (got) xen vào → quá khứ tiếp diễn và quá khứ đơn. "When" đi với quá khứ đơn.'},
+  {q:'She ____ in Hanoi, but now she lives in Hue.', opts:['used to live','would live','is used to living'], a:0, exp:'"live" là động từ trạng thái nên không dùng "would". "used to" diễn tả việc đã thay đổi. "is used to living" nghĩa là đã quen sống, không hợp nghĩa câu này.'},
+  {q:'Tom ____ football when he broke his leg.', opts:['was playing','played','had played'], a:0, exp:'Hành động đang diễn ra (was playing) thì bị "broke" xen vào → quá khứ tiếp diễn.'},
+  {q:'The train ____ before we reached the station.', opts:['left','had left','was leaving'], a:1, exp:'Tàu rời đi TRƯỚC khi chúng tôi đến ga, tức là hành động xảy ra trước một mốc quá khứ → quá khứ hoàn thành: had left.'},
+  {q:'I didn\'t ____ to the party because I was sick.', opts:['went','gone','go'], a:2, exp:'Sau didn\'t luôn là động từ nguyên mẫu không "to": didn\'t go.'},
+  {q:'I\'m not used to ____ up so early.', opts:['get','getting','got'], a:1, exp:'"be used to" đi với V-ing hoặc danh từ: not used to getting up.'},
+  {q:'They ____ for an hour when the bus finally came. (wait)', a:'had been waiting', alts:[], exp:'Hành động kéo dài (for an hour) trước một mốc quá khứ (when the bus came) → quá khứ hoàn thành tiếp diễn: had been waiting.'},
+  {q:'We ____ to the sea every summer when we were young. (Dùng would hoặc used to)', a:'would go', alts:['used to go'], exp:'Đây là thói quen lặp lại trong quá khứ với hành động "go": would go hoặc used to go đều đúng.'}
+ ]
+},
+{
+ id:'u4', tab:'Unit 4 · Thể thao', c:'#10b981', c2:'#0ea5e9', icons:'⚽ 🏸 🎾 🏆',
+ kind:'Từ vựng', title:'Thể thao, sở thích & trò chơi',
+ html:`
+<div class="card" style="--c:#10b981">
+  <h3>Cách học bài này</h3>
+  <p>Bài gồm <b>A. Từ dễ nhầm</b> và <b>B. Cụm động từ</b>. Hãy chú ý cặp từ gần nghĩa, ví dụ <i>referee</i> (trọng tài bóng đá) khác <i>umpire</i> (trọng tài tennis, cricket). Bấm 🔊 để nghe giọng Anh–Mỹ.</p>
+</div>`,
+ groups: VOCAB_U4,
+ quiz:[
+  {q:'The ____ stopped the match and showed the player a red card.', opts:['referee','viewer','opponent'], a:0, exp:'Trong bóng đá, trọng tài là "referee". "viewer" là người xem qua TV, "opponent" là đối thủ.'},
+  {q:'Our team ____ the other team 3–1.', opts:['beat','played','drew'], a:0, exp:'"beat" là đánh bại đối thủ. "drew" nghĩa là hoà, không hợp vì tỉ số 3–1 có người thắng.'},
+  {q:'The match ended in a ____. (Điền một từ có nghĩa "hoà")', a:'draw', alts:['a draw'], exp:'"draw" là hoà, không ai thắng. Ví dụ: The match ended in a draw.'},
+  {q:'She ____ in for long-distance races because she loves running.', opts:['goes','gets','takes'], a:0, exp:'"go in for" nghĩa là tham gia, thích một hoạt động. Cụm đúng là goes in for.'},
+  {q:'Millions of ____ watched the final on television.', opts:['spectators','viewers','umpires'], a:1, exp:'"viewers" là người xem qua TV. "spectators" là khán giả đến trực tiếp sân.'},
+  {q:'He is a ____ tennis player; he earns money from tournaments.', opts:['amateur','professional','competitor'], a:1, exp:'"professional" là chuyên nghiệp, được trả công. "amateur" là nghiệp dư.'},
+  {q:'The ____ of the concert was spectacular, with fireworks. (Điền từ chỉ phần kết hoành tráng)', a:'finale', alts:[], exp:'"finale" là phần kết hoành tráng của buổi diễn. "ending" chỉ kết cục của câu chuyện hoặc phim.'},
+  {q:'Can we ____ the meeting to Monday?', opts:['bring forward','carry on','get up to'], a:0, exp:'"bring forward" là chuyển sự kiện lên sớm hơn, đúng với ý chuyển cuộc họp sang sớm hơn.'},
+  {q:'I still haven\'t ____ fixing my bike. (get round to)', a:'got round to', alts:['gotten round to'], exp:'"get round to" nghĩa là cuối cùng cũng có thời gian làm việc gì. Với "haven\'t", dùng "got round to" (Anh) hoặc "gotten round to" (Mỹ).'}
+ ]
+},
+{
+ id:'u5', tab:'Unit 5 · Tương lai', c:'#6366f1', c2:'#06b6d4', icons:'🔮 🗓️ ⏳ 📍',
+ kind:'Ngữ pháp', title:'Tương lai, mệnh đề thời gian & giới từ',
+ html:`
+<div class="pills">
+  <span class="pill" style="background:#6366f1">will</span>
+  <span class="pill" style="background:#06b6d4">be going to</span>
+  <span class="pill" style="background:#f59e0b">Hiện tại cho tương lai</span>
+  <span class="pill" style="background:#ec4899">Mệnh đề thời gian</span>
+  <span class="pill" style="background:#10b981">in / on / at</span>
+</div>
+
+<div class="card" style="--c:#6366f1">
+  <h3>1. Nói về tương lai: will, be going to, hiện tại tiếp diễn</h3>
+  <ul>
+    <li><b>will + V:</b> quyết định ngay lúc nói, dự đoán không có căn cứ rõ ràng, lời hứa, đề nghị. <i>I'll make some tea for you.</i> (Mình sẽ pha trà cho bạn.) ${sp("I'll make some tea for you.")}</li>
+    <li><b>be going to + V:</b> dự định đã có từ trước, hoặc dự đoán dựa trên dấu hiệu hiện tại. <i>Look at those clouds, it is going to rain.</i> (Nhìn mây kìa, trời sắp mưa.) ${sp("Look at those clouds, it is going to rain.")}</li>
+    <li><b>Hiện tại tiếp diễn:</b> kế hoạch đã sắp xếp cụ thể (có thời gian, địa điểm). <i>We are having a picnic on Sunday.</i> ${sp("We are having a picnic on Sunday.")}</li>
+    <li><b>Hiện tại đơn:</b> lịch trình cố định như tàu, xe, lớp học. <i>The next bus leaves at 7:15.</i> ${sp("The next bus leaves at 7:15.")}</li>
+  </ul>
+  <div class="formula">will: S + will + V &nbsp;·&nbsp; be going to: S + am/is/are + going to + V &nbsp;·&nbsp; Phủ định: won't / am not going to</div>
+</div>
+
+<div class="card" style="--c:#ec4899">
+  <h3>2. Mệnh đề thời gian (when, as soon as, until, before, after)</h3>
+  <p>Trong mệnh đề bắt đầu bằng <b>when, as soon as, until, before, after, once</b> chỉ thời điểm trong tương lai, ta dùng <b>hiện tại đơn</b>, không dùng will. Mệnh đề chính vẫn có thể dùng will.</p>
+  <ul>
+    <li>I'll message you as soon as I land. (Mình sẽ nhắn cho bạn ngay khi hạ cánh.) ${sp("I'll message you as soon as I land.")}</li>
+    <li>We'll wait here until the rain stops. (Chúng ta sẽ đợi ở đây cho đến khi mưa tạnh.) ${sp("We'll wait here until the rain stops.")}</li>
+  </ul>
+  <div class="warn">⚠️ Sai: <s>I'll message you as soon as I will land.</s> → Đúng: <b>as soon as I land</b>.</div>
+</div>
+
+<div class="card" style="--c:#10b981">
+  <h3>3. Giới từ chỉ thời gian và địa điểm: in, on, at</h3>
+  <table>
+    <tr><th>Giới từ</th><th>Thời gian</th><th>Địa điểm</th></tr>
+    <tr><td><b>in</b></td><td>in June, in 2030, in the morning</td><td>in the room, in Vietnam</td></tr>
+    <tr><td><b>on</b></td><td>on Monday, on 5 May, on Friday evening</td><td>on the table, on the second floor</td></tr>
+    <tr><td><b>at</b></td><td>at noon, at night, at 9 o'clock</td><td>at the station, at school</td></tr>
+  </table>
+  <div class="tip">🇺🇸 <b>Anh–Mỹ:</b> người Mỹ thường nói <i>on the weekend</i>, còn người Anh thường nói <i>at the weekend</i>. Cả hai đều đúng.</div>
+</div>
+`,
+ quiz:[
+  {q:'Look at those dark clouds! It ____ rain soon.', opts:['is going to','will to','is going'], a:0, exp:'Dấu hiệu hiện tại (mây đen) cho thấy điều sắp xảy ra → be going to + V: is going to rain.'},
+  {q:'I think people ____ travel to other planets one day.', opts:['will','are going','would'], a:0, exp:'Dự đoán chung về tương lai không dựa trên dấu hiệu cụ thể → will + V.'},
+  {q:'We ____ a barbecue this Saturday. Everything is already arranged.', opts:['are having','will have','have'], a:0, exp:'Kế hoạch đã được sắp xếp cụ thể (thứ Bảy này) → hiện tại tiếp diễn: are having.'},
+  {q:'I\'ll text you as soon as I ____ at the airport.', opts:['will arrive','arrive','am arriving'], a:1, exp:'Sau "as soon as" (mệnh đề thời gian) dùng hiện tại đơn, không dùng will: as soon as I arrive.'},
+  {q:'Please wait here until the teacher ____.', opts:['will come','comes','is coming'], a:1, exp:'Sau "until" chỉ thời điểm tương lai, dùng hiện tại đơn: until the teacher comes.'},
+  {q:'The concert starts ____ 8 p.m. ____ Friday.', opts:['at / on','in / at','on / in'], a:0, exp:'Giờ cụ thể dùng "at" (at 8 p.m.), còn thứ trong tuần dùng "on" (on Friday).'},
+  {q:'My birthday is ____ March.', opts:['in','on','at'], a:0, exp:'Tháng dùng giới từ "in" (in March).'},
+  {q:'The next train ____ at 7:15. (Điền đúng dạng động từ, lịch trình)', a:'leaves', alts:[], exp:'Lịch trình cố định của tàu xe dùng hiện tại đơn. Chủ ngữ "the next train" là số ít nên thêm -s: leaves.'},
+  {q:'I promise I ____ late again. (not be)', a:"won't be", alts:['will not be'], exp:'Lời hứa dùng will + V. Dạng rút gọn của will not là won\'t: I won\'t be late.'},
+  {q:'She is ____ the hospital now, visiting her friend.', opts:['at','in','on'], a:0, exp:'Với địa điểm như bệnh viện, trường học, dùng "at" khi nói về việc đến đó để làm việc gì (at the hospital).'}
+ ],
+ groups:[]
+},
+{
+ id:'u6', tab:'Unit 6 · Khoa học', c:'#14b8a6', c2:'#3b82f6', icons:'🔬 🧪 🤖 💡',
+ kind:'Từ vựng', title:'Khoa học & công nghệ',
+ html:`<div class="card" style="--c:#14b8a6"><h3>Cách học bài này</h3>
+ <p>Bài gồm từ dễ nhầm, cụm động từ và cụm kết hợp về khoa học và công nghệ. Bấm 🔊 để nghe giọng Anh–Mỹ, 🐢 để nghe chậm.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#14b8a6', rows:[
+   ['device / gadget','device: thiết bị có chức năng riêng; gadget: thiết bị nhỏ, tiện lợi, thường mới lạ','This device measures your heart rate. My brother collects gadgets for his desk.','📱'],
+   ['invent / discover','invent: phát minh ra thứ mới chưa từng có; discover: khám phá điều vốn đã tồn tại nhưng chưa ai biết','Edison invented a practical light bulb. Astronomers discovered a new moon.','💡'],
+   ['experiment / research','experiment: thí nghiệm có kiểm soát; research: nghiên cứu, quá trình tìm hiểu và thu thập thông tin','Our experiment showed that plants grow faster near music. Research into solar power is growing fast.','🧪'],
+   ['battery / charger','battery: pin; charger: bộ sạc','My phone battery is almost empty. Where is my charger?','🔋'],
+   ['download / upload','download: tải xuống thiết bị; upload: tải lên mạng','You can download the app for free. Please upload your photo to the class website.','⬇️'],
+   ['cure / treat','cure: chữa khỏi hẳn bệnh; treat: điều trị (không nhất thiết khỏi hẳn)','Scientists hope to cure this disease. The doctor will treat the infection with medicine.','💊'],
+   ['invention / discovery','danh từ tương ứng của invent và discover','The invention of the telephone changed daily life. Her discovery helped many patients.','🏅'],
+   ['sensor / screen','sensor: cảm biến; screen: màn hình','The sensor switches the light on when someone walks in. The screen on my tablet is cracked.','📟'],
+   ['data / information','data: số liệu thô; information: thông tin đã được xử lý và có ý nghĩa','The survey produced a huge amount of data. The information helped us choose a better route.','📊']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#3b82f6', rows:[
+   ['switch on / switch off','bật / tắt (thiết bị)','Please switch off the lights before you leave.','🔌'],
+   ['log in / log out','đăng nhập / đăng xuất','I couldn\'t log in because I forgot my password.','🔐'],
+   ['set up','thiết lập, cài đặt','We set up the new printer in ten minutes.','⚙️'],
+   ['plug in','cắm điện, cắm vào ổ','Plug in the charger before you go to sleep.','🔋'],
+   ['back up','sao lưu dữ liệu','Always back up your files every week.','💾'],
+   ['shut down','tắt hẳn (máy tính, hệ thống)','The computer shut down suddenly during the lesson.','⏻'],
+   ['work out','tìm ra cách giải quyết; tập thể dục','We finally worked out the answer. She works out at the gym.','🧠']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#f59e0b', rows:[
+   ['charge the battery','sạc pin','Charge the battery overnight for the best results.','⚡'],
+   ['carry out an experiment','tiến hành thí nghiệm','The students carried out an experiment on sound.','🧫'],
+   ['make a discovery','có một phát hiện mới','The team made a surprising discovery in the lab.','🔭'],
+   ['go online','kết nối mạng, lên mạng','Many people go online to check the news.','🌐'],
+   ['test a theory','kiểm tra một giả thuyết','We need to test this theory before we publish it.','🧠'],
+   ['launch a product','ra mắt sản phẩm','The company will launch a new robot next year.','🚀']
+  ]},
+  {title:'D. Cấu tạo từ', c:'#6366f1', rows:[
+   ['science → scientist → scientific','khoa học → nhà khoa học → thuộc về khoa học','Scientists use scientific methods to solve problems.','🧑‍🔬'],
+   ['technology → technological / technical','công nghệ → thuộc về công nghệ / kỹ thuật','Technological change is rapid. The technical problem took a day to fix.','🛠️'],
+   ['electricity → electric / electrical','điện → chạy bằng điện / liên quan đến điện','An electric car uses no petrol. Be careful with electrical wires.','⚡'],
+   ['use → useful / useless','dùng → hữu ích / vô dụng','This tool is very useful for repairs.','🧰']
+  ]}
+ ],
+ quiz:[
+  {q:'Please ____ the lights when you leave the room.', opts:['switch off','switch up','switch in'], a:0, exp:'"switch off" nghĩa là tắt thiết bị. Các cụm còn lại không đúng về nghĩa hoặc không có trong tiếng Anh thông dụng.'},
+  {q:'Who ____ the telephone?', opts:['discovered','invented','researched'], a:1, exp:'Điện thoại là thứ được tạo ra lần đầu, nên dùng "invent" (phát minh). "discover" dùng cho thứ đã tồn tại nhưng chưa ai biết.'},
+  {q:'My phone is dead, so I must ____ the battery now. (Điền một động từ)', a:'charge', alts:[], exp:'"charge" là sạc. Điện thoại hết pin thì cần sạc (charge the battery).'},
+  {q:'Scientists ____ an experiment to test the new medicine.', opts:['carried out','carried on','carried off'], a:0, exp:'"carry out" nghĩa là tiến hành (thí nghiệm, nghiên cứu). "carry on" là tiếp tục.'},
+  {q:'Please ____ your homework to the school website by Friday.', opts:['download','upload','discover'], a:1, exp:'Đưa bài lên mạng là "upload" (tải lên). "download" là tải về máy.'},
+  {q:'Doctors hope to ____ this disease in the next ten years.', opts:['cure','discover','charge'], a:0, exp:'"cure" là chữa khỏi hẳn bệnh, phù hợp với mục tiêu này.'},
+  {q:'The ____ of penicillin was a big breakthrough in medicine. (Điền danh từ của "discover")', a:'discovery', alts:[], exp:'Penicillin đã tồn tại trong tự nhiên, nên đó là "discovery" (khám phá), không phải "invention".'},
+  {q:'The computer keeps freezing. Let\'s ____ it ____ and start again.', a:'shut down', alts:['shut it down'], exp:'"shut down" là tắt hẳn hệ thống. Ví dụ: shut the computer down.'},
+  {q:'I forgot my password, so I couldn\'t ____ to my email.', opts:['log in','log off','set up'], a:0, exp:'"log in" là đăng nhập để vào tài khoản. "log off" là đăng xuất.'}
+ ]
+},
+{
+ id:'u7', tab:'Unit 7 · Mạo từ & số đếm', c:'#8b5cf6', c2:'#ec4899', icons:'🅰️ 🍎 💧 🧮',
+ kind:'Ngữ pháp', title:'Mạo từ, danh từ đếm được & không đếm được, từ chỉ lượng',
+ html:`
+<div class="card" style="--c:#8b5cf6">
+  <h3>1. Mạo từ a / an / the</h3>
+  <ul>
+    <li><b>a / an</b>: lần đầu nhắc đến, một trong nhiều thứ, nghề nghiệp. <i>She is a teacher.</i> ${sp("She is a teacher.")}</li>
+    <li><b>the</b>: người/vật đã xác định, duy nhất (the sun), đã nhắc trước đó, so sánh nhất. <i>The river flows through the city.</i> ${sp("The river flows through the city.")}</li>
+    <li><b>không mạo từ</b>: danh từ số nhiều hoặc không đếm được chung chung. <i>Cats like warm places.</i> ${sp("Cats like warm places.")}</li>
+  </ul>
+  <div class="tip">💡 Dùng mạo từ phù hợp với âm đầu, không phải chữ cái đầu: <b>an hour</b> (h câm), <b>a university</b> (âm /j/).</div>
+</div>
+<div class="card" style="--c:#ec4899">
+  <h3>2. Danh từ đếm được và không đếm được</h3>
+  <ul>
+    <li><b>Đếm được</b> có dạng số nhiều: a book / two books, a chair / three chairs.</li>
+    <li><b>Không đếm được</b> không có số nhiều, dùng với <i>some, much, a little</i>: <i>advice, information, furniture, luggage, news, progress, research, money</i>.</li>
+  </ul>
+  <div class="warn">⚠️ Sai: <s>I need an advice.</s> → Đúng: <b>I need some advice.</b> / <b>a piece of advice</b>.</div>
+</div>
+<div class="card" style="--c:#f59e0b">
+  <h3>3. Từ chỉ lượng (quantifiers)</h3>
+  <table>
+    <tr><th>Đếm được</th><th>Không đếm được</th><th>Cả hai</th></tr>
+    <tr><td>many, a few, few, fewer</td><td>much, a little, little</td><td>some, any, a lot of, plenty of, enough</td></tr>
+  </table>
+  <ul>
+    <li>We don't have much milk left. (Chúng ta không còn nhiều sữa.) ${sp("We don't have much milk left.")}</li>
+    <li>There are a few seats left. (Còn vài chỗ ngồi.) ${sp("There are a few seats left.")}</li>
+    <li>Do we have enough time to catch the bus? (Chúng ta có đủ thời gian bắt xe buýt không?) ${sp("Do we have enough time to catch the bus?")}</li>
+  </ul>
+  <div class="tip">💡 <b>a few / a little</b> (một ít, đủ dùng, mang nghĩa tích cực) khác với <b>few / little</b> (rất ít, mang nghĩa tiêu cực).</div>
+</div>
+`,
+ quiz:[
+  {q:'She bought ____ new bag yesterday.', opts:['a','an','the'], a:0, exp:'"new" bắt đầu bằng phụ âm /nj/ nên dùng "a": a new bag.'},
+  {q:'I\'d like ____ information about the course, please.', opts:['an','some','a'], a:1, exp:'"information" là danh từ không đếm được nên không dùng "a/an" và không có số nhiều. Dùng "some information".'},
+  {q:'____ sun rises in the east.', opts:['A','The','(không mạo từ)'], a:1, exp:'Chỉ có một Mặt Trời, là vật duy nhất, nên dùng "the": The sun rises in the east.'},
+  {q:'There are ____ people in the park today, so it is very peaceful.', a:'few', alts:[], exp:'"people" là danh từ đếm được số nhiều nên dùng "few" (rất ít). Vì câu có nghĩa tiêu cực là "ít người" nên dùng few.'},
+  {q:'We don\'t have ____ milk for breakfast.', opts:['many','much','few'], a:1, exp:'"milk" là danh từ không đếm được nên dùng "much" trong câu phủ định.'},
+  {q:'He gave me a useful ____ about studying.', opts:['advice','advices','advise'], a:0, exp:'"advice" là danh từ không đếm được, không có dạng số nhiều. "advise" là động từ (khuyên).'},
+  {q:'Are there ____ apples in the fridge?', opts:['any','a','an'], a:0, exp:'Trong câu hỏi với danh từ số nhiều, dùng "any" (có... nào không).'},
+  {q:'____ breakfast is the most important meal of the day.', opts:['Breakfast','The breakfast','A breakfast'], a:0, exp:'Khi nói về bữa ăn nói chung, không dùng mạo từ: Breakfast is important.'},
+  {q:'We have ____ time, so let\'s not rush.', opts:['enough','few','fewer'], a:0, exp:'"enough" (đủ) đi với danh từ không đếm được "time". "few" và "fewer" dùng cho danh từ đếm được.'}
+ ],
+ groups:[]
+},
+{
+ id:'u8', tab:'Unit 8 · Truyền thông', c:'#e11d48', c2:'#f97316', icons:'📰 📺 🎙️ 📢',
+ kind:'Từ vựng', title:'Truyền thông & tin tức',
+ html:`<div class="card" style="--c:#e11d48"><h3>Cách học bài này</h3>
+ <p>Chủ đề truyền thông có nhiều từ gần nghĩa. Hãy chú ý phân biệt <i>news, report, article</i> và <i>program / programme</i>. Bấm 🔊 để nghe giọng Anh–Mỹ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#e11d48', rows:[
+   ['news / report / story','news: tin tức nói chung (không đếm được); report: bản tin, bài tường thuật; story: bài báo, câu chuyện tin tức','The news about the storm spread quickly. The report describes the damage in detail.','📰'],
+   ['article / headline / column','article: bài báo; headline: tiêu đề nổi bật; column: chuyên mục do một người viết đều đặn','The headline caught my attention. Her weekly column is about cooking.','🗞️'],
+   ['journalist / reporter / editor','journalist: nhà báo; reporter: phóng viên đưa tin tại hiện trường; editor: biên tập viên','The reporter interviewed the witnesses at the scene. The editor checks every article before it is published.','✍️'],
+   ['broadcast / channel / program','broadcast: phát sóng; channel: kênh truyền hình; program (Mỹ) / programme (Anh): chương trình','The live broadcast starts at eight. Which program do you watch on Sunday?','📺'],
+   ['publish / print / release','publish: xuất bản; print: in ấn; release: phát hành (phim, nhạc, sản phẩm)','The magazine is published every month. The band will release a new album in June.','🖨️'],
+   ['review / critic','review: bài đánh giá; critic: nhà phê bình','The critic wrote a glowing review of the film.','⭐'],
+   ['advertise / advertisement / ad','advertise: quảng cáo (động từ); advertisement: quảng cáo (danh từ); ad: cách gọi thân mật','The shop advertises its sale on social media. I skipped the ad before the video.','📢'],
+   ['celebrity / star','celebrity: người nổi tiếng; star: ngôi sao (cũng dùng cho người nổi tiếng)','The celebrity was surrounded by fans at the airport.','🌟'],
+   ['source / reliable','source: nguồn tin; reliable: đáng tin cậy','Always check the source before you share a story online.','🔎']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#f97316', rows:[
+   ['look up','tra cứu (thông tin trên mạng, từ điển)','I looked up the meaning of the word in the dictionary.','🔍'],
+   ['find out','tìm hiểu, khám phá ra','We found out the truth from a reliable source.','🕵️'],
+   ['put out','công bố, phát hành (thông báo)','The government put out a statement this morning.','📣'],
+   ['cut off','làm gián đoạn, cắt ngang (đường truyền, lời nói)','The signal was cut off during the live report.','✂️']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#6366f1', rows:[
+   ['fake news','tin giả','Fake news can spread faster than the truth.','🚫'],
+   ['breaking news','tin nóng, tin mới nhất','We interrupted the show for breaking news.','🚨'],
+   ['a live report','bản tin trực tiếp','The reporter gave a live report from the flood zone.','🎥'],
+   ['make the headlines','lên trang nhất, gây chú ý lớn','Her new invention made the headlines last week.','🏷️'],
+   ['a TV series','phim truyền hình nhiều tập','My favourite TV series has a new season.','🎬']
+  ]}
+ ],
+ quiz:[
+  {q:'Let\'s ____ the new restaurant online before we go.', opts:['look up','look after','look for'], a:0, exp:'"look up" nghĩa là tra cứu thông tin. "look after" là chăm sóc, "look for" là tìm kiếm vật gì.'},
+  {q:'The ____ on the front page is about the election.', opts:['headline','channel','editor'], a:0, exp:'"headline" là tiêu đề nổi bật, nằm ở trang nhất của báo.'},
+  {q:'We heard the ____ on the radio at noon.', opts:['broadcast','publisher','column'], a:0, exp:'"broadcast" là chương trình phát sóng. "publisher" là nhà xuất bản, "column" là chuyên mục.'},
+  {q:'Before you believe a story, check its ____. (Điền từ chỉ nguồn tin)', a:'source', alts:['sources'], exp:'"source" là nguồn tin. Kiểm tra nguồn trước khi tin là cách tốt để tránh tin giả.'},
+  {q:'The film ____ gave the movie a bad ____.', opts:['critic / review','editor / headline','reporter / article'], a:0, exp:'Nhà phê bình (critic) viết bài đánh giá (review) về phim.'},
+  {q:'The company will ____ its new phone next month.', opts:['release','carry','find'], a:0, exp:'"release" là phát hành sản phẩm ra thị trường.'},
+  {q:'Be careful: ____ news spreads quickly online.', opts:['Fake','Fast','Fresh'], a:0, exp:'"fake news" là tin giả, cụm kết hợp từ thông dụng.'},
+  {q:'The ____ talked to the witnesses after the accident. (Điền một từ chỉ người viết tin tại hiện trường)', a:'reporter', alts:['journalist'], exp:'"reporter" là phóng viên đưa tin tại hiện trường. "journalist" là nhà báo nói chung cũng có thể chấp nhận.'},
+  {q:'The live report was ____ off because the signal was lost.', opts:['cut','put','found'], a:0, exp:'"cut off" nghĩa là bị gián đoạn, cắt ngang.'}
+ ]
+},
+{
+ id:'u9', tab:'Unit 9 · Điều kiện', c:'#7c3aed', c2:'#db2777', icons:'🔀 ❄️ 💰 🧭',
+ kind:'Ngữ pháp', title:'Câu điều kiện & các cấu trúc điều kiện',
+ html:`
+<div class="pills">
+  <span class="pill" style="background:#7c3aed">Loại 0</span>
+  <span class="pill" style="background:#0ea5e9">Loại 1</span>
+  <span class="pill" style="background:#10b981">Loại 2</span>
+  <span class="pill" style="background:#f97316">Loại 3</span>
+  <span class="pill" style="background:#db2777">Hỗn hợp & đảo ngữ</span>
+</div>
+<div class="card" style="--c:#7c3aed">
+  <h3>1. Bốn loại câu điều kiện chính</h3>
+  <table>
+    <tr><th>Loại</th><th>Cấu trúc</th><th>Dùng khi</th></tr>
+    <tr><td>Loại 0</td><td>If + hiện tại đơn, hiện tại đơn</td><td>Sự thật, quy luật tự nhiên</td></tr>
+    <tr><td>Loại 1</td><td>If + hiện tại đơn, will + V</td><td>Có thể xảy ra ở tương lai</td></tr>
+    <tr><td>Loại 2</td><td>If + quá khứ đơn, would + V</td><td>Giả định trái thực tế ở hiện tại</td></tr>
+    <tr><td>Loại 3</td><td>If + quá khứ hoàn thành, would have + V3</td><td>Giả định trái thực tế trong quá khứ</td></tr>
+  </table>
+  <ul>
+    <li>Loại 0: If you heat ice, it melts. (Nếu làm nóng đá, nó sẽ tan.) ${sp("If you heat ice, it melts.")}</li>
+    <li>Loại 1: If it rains tomorrow, we will stay indoors. (Nếu mai trời mưa, chúng tôi sẽ ở trong nhà.) ${sp("If it rains tomorrow, we will stay indoors.")}</li>
+    <li>Loại 2: If I were you, I would apologise. (Nếu là bạn, tôi sẽ xin lỗi.) ${sp("If I were you, I would apologise.")}</li>
+    <li>Loại 3: If she had woken up earlier, she would have caught the train. (Nếu cô ấy dậy sớm hơn, cô ấy đã kịp chuyến tàu.) ${sp("If she had woken up earlier, she would have caught the train.")}</li>
+  </ul>
+  <div class="tip">💡 Với loại 2, động từ <b>to be</b> thường dùng <b>were</b> cho mọi chủ ngữ: <i>If I were rich...</i></div>
+</div>
+<div class="card" style="--c:#db2777">
+  <h3>2. Hỗn hợp và đảo ngữ</h3>
+  <ul>
+    <li><b>Hỗn hợp</b> (quá khứ ở mệnh đề if, hiện tại ở mệnh đề chính): If I had studied medicine, I would be a doctor now. ${sp("If I had studied medicine, I would be a doctor now.")}</li>
+    <li><b>Đảo ngữ</b> (trang trọng hơn, bỏ if): Had I known about the traffic, I would have left earlier. ${sp("Had I known about the traffic, I would have left earlier.")}</li>
+  </ul>
+</div>
+<div class="card" style="--c:#10b981">
+  <h3>3. Từ và cụm từ thay thế if</h3>
+  <ul>
+    <li><b>unless</b> = if not: Unless you hurry, you will miss the bus. ${sp("Unless you hurry, you will miss the bus.")}</li>
+    <li><b>in case</b> = đề phòng khi: Take a jacket in case it gets cold. ${sp("Take a jacket in case it gets cold.")}</li>
+    <li><b>as long as / provided (that)</b> = miễn là: You can borrow my bike as long as you bring it back tonight. ${sp("You can borrow my bike as long as you bring it back tonight.")}</li>
+  </ul>
+  <div class="warn">⚠️ Không dùng <b>will</b> sau if trong mệnh đề điều kiện. Sai: <s>If it will rain...</s> → Đúng: <b>If it rains...</b></div>
+</div>
+`,
+ quiz:[
+  {q:'If water ____ 0°C, it freezes.', opts:['reaches','will reach','reached'], a:0, exp:'Đây là câu điều kiện loại 0 (sự thật): If + hiện tại đơn, hiện tại đơn. Vì vậy dùng "reaches".'},
+  {q:'If it ____ tomorrow, we will cancel the picnic.', opts:['rains','rained','would rain'], a:0, exp:'Điều kiện loại 1 (có thể xảy ra): mệnh đề if dùng hiện tại đơn, không dùng will. Đúng: If it rains.'},
+  {q:'If I ____ a millionaire, I would buy a big island.', opts:['am','was','were'], a:2, exp:'Loại 2 (giả định không có thật ở hiện tại) với động từ to be dùng "were" cho mọi chủ ngữ: If I were a millionaire.'},
+  {q:'If she had left earlier, she ____ the accident.', opts:['would avoid','would have avoided','avoided'], a:1, exp:'Loại 3 (giả định trong quá khứ): mệnh đề chính dùng would have + V3: would have avoided.'},
+  {q:'Unless you ____ (hurry), you will be late. (Điền dạng đúng của động từ)', a:'hurry', alts:[], exp:'"Unless" nghĩa là "if not", nên mệnh đề này dùng hiện tại đơn như các câu điều kiện loại 1.'},
+  {q:'Take a jacket in case it ____ cold this evening.', opts:['gets','will get','got'], a:0, exp:'Sau "in case" (đề phòng) dùng hiện tại đơn để chỉ tương lai, không dùng will.'},
+  {q:'Had I ____ the answer, I would have told you.', opts:['known','know','knew'], a:0, exp:'Đây là đảo ngữ loại 3: Had + S + V3, đúng là "known" (quá khứ phân từ).'},
+  {q:'You can use the car as long as you ____ it back before nine.', opts:['bring','will bring','brought'], a:0, exp:'"as long as" (miễn là) là dạng điều kiện, mệnh đề này dùng hiện tại đơn: as long as you bring it back.'},
+  {q:'If I had known you were ill, I ____ (visit) you. (Điền đúng dạng)', a:'would have visited', alts:['would have come'], exp:'Điều kiện loại 3 (hành động trong quá khứ không xảy ra): would have + V3. Chọn "visited" hoặc "come" đều hợp về nghĩa.'},
+  {q:'If I had studied medicine, I ____ a doctor now.', opts:['would be','would have been','am'], a:0, exp:'Đây là câu hỗn hợp: mệnh đề if quá khứ hoàn thành chỉ quá khứ, mệnh đề chính would + V chỉ kết quả ở hiện tại: would be.'}
+ ],
+ groups:[]
+},
+{
+ id:'u10', tab:'Unit 10 · Xã hội', c:'#059669', c2:'#84cc16', icons:'🤝 🏘️ 👨‍👩‍👧 💚',
+ kind:'Từ vựng', title:'Con người & xã hội',
+ html:`<div class="card" style="--c:#059669"><h3>Cách học bài này</h3>
+ <p>Chủ đề xã hội có nhiều từ gần nghĩa. Hãy đọc to theo nút 🔊 để làm quen với cách phát âm giọng Anh–Mỹ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#059669', rows:[
+   ['citizen / resident / inhabitant','citizen: công dân (có quốc tịch); resident: cư dân sống lâu dài ở một nơi; inhabitant: người dân sinh sống ở một khu vực','Every citizen has the right to vote. The residents of this street organised a clean-up day. The island has only two hundred inhabitants.','🧑‍🤝‍🧑'],
+   ['society / community','society: xã hội nói chung; community: cộng đồng nhỏ có chung mối liên kết','Society changes as technology grows. Our school community raised money for flood victims.','🏘️'],
+   ['population / public','population: số dân; public: công chúng, mọi người nói chung','The city\'s population has doubled since 1990. The park is open to the public.','👥'],
+   ['poverty / poor','poverty: sự nghèo đói (danh từ); poor: nghèo (tính từ)','Education is one way to reduce poverty. Many poor families received help last winter.','🤲'],
+   ['charity / volunteer','charity: tổ chức từ thiện, hoặc việc từ thiện; volunteer: tình nguyện viên, làm việc tình nguyện','The charity provides meals for the elderly. Dozens of students volunteer at the library.','💚'],
+   ['equal / equality','equal: bằng nhau, công bằng; equality: sự bình đẳng','All students should have equal access to books. Equality between men and women is an important goal.','⚖️'],
+   ['generation / era','generation: thế hệ người; era: kỷ nguyên, thời đại','My grandparents belong to a different generation. The internet began a new era of communication.','⏳'],
+   ['tradition / custom','tradition: truyền thống được giữ qua nhiều đời; custom: phong tục, thói quen của một nhóm người','The lunar new year is a special tradition. It is a custom to give red envelopes.','🎎'],
+   ['respect / admire','respect: tôn trọng; admire: ngưỡng mộ','We should respect our teachers. I admire people who never give up.','🙏']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#84cc16', rows:[
+   ['bring up','nuôi dạy con cái; đưa ra (vấn đề để thảo luận)','She was brought up by her grandparents.','👶'],
+   ['look after','chăm sóc, trông nom','Who looks after the neighbour\'s cat when they travel?','🐾'],
+   ['grow up','lớn lên, trưởng thành','I grew up in a small village by the river.','🌱'],
+   ['get on with','hoà thuận với ai','I get on with my new classmates very well.','😊'],
+   ['fall out with','cãi nhau, không còn thân với ai','They fell out with each other over a small argument.','💢'],
+   ['take after','giống ai (ngoại hình, tính cách)','He takes after his father; both love music.','🧬'],
+   ['look up to','ngưỡng mộ, kính trọng ai','Many young people look up to their coaches.','⭐']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#0ea5e9', rows:[
+   ['raise a family','nuôi dạy gia đình','They raised a family of four in the countryside.','👨‍👩‍👧‍👦'],
+   ['take part in','tham gia vào','Students took part in the tree-planting event.','🌳'],
+   ['make a difference','tạo ra thay đổi tích cực','Small acts of kindness can make a difference.','✨'],
+   ['live on your own','sống một mình','After university, she decided to live on her own.','🏠'],
+   ['be in need','đang cần sự giúp đỡ','The earthquake left many families in need.','🆘'],
+   ['support a cause','ủng hộ một mục đích','The club supports a cause that helps stray animals.','🐶']
+  ]},
+  {title:'D. Cấu tạo từ', c:'#f59e0b', rows:[
+   ['tradition → traditional','truyền thống → thuộc về truyền thống','Traditional music is played at the festival.','🎶'],
+   ['poor → poverty','nghèo → sự nghèo đói','Poverty rates have fallen in recent years.','📉'],
+   ['volunteer → volunteering','tình nguyện → hoạt động tình nguyện','Volunteering teaches teamwork and patience.','🤝'],
+   ['society → social','xã hội → thuộc về xã hội','Social media changes how we talk to friends.','📱']
+  ]}
+ ],
+ quiz:[
+  {q:'The island has only two hundred ____. (Điền một từ chỉ người sống trên một khu vực)', opts:['citizens','inhabitants','volunteers'], a:1, exp:'"inhabitant" là người sinh sống ở một khu vực cụ thể. "citizen" là công dân có quốc tịch.'},
+  {q:'Many ____ families received help after the flood.', opts:['poverty','poor','charity'], a:1, exp:'Cần tính từ "poor" (nghèo) để bổ nghĩa cho danh từ "families". "poverty" là danh từ.'},
+  {q:'All students should have ____ access to books.', opts:['equal','equality','equally'], a:0, exp:'Cần tính từ "equal" đứng trước danh từ "access". "equality" là danh từ, "equally" là trạng từ.'},
+  {q:'She was ____ by her grandparents after her parents moved abroad.', opts:['brought up','grown up','looked up'], a:0, exp:'"bring up" nghĩa là nuôi dạy con cái. Dạng bị động: was brought up.'},
+  {q:'I ____ my cousin. We both love painting and we look alike.', opts:['take after','get on with','fall out with'], a:0, exp:'"take after" nghĩa là giống ai đó về ngoại hình hoặc tính cách.'},
+  {q:'The ____ of the festival is passed down from generation to generation. (Điền từ chỉ điều được giữ qua nhiều đời)', a:'tradition', alts:[], exp:'"tradition" là truyền thống được giữ qua nhiều thế hệ.'},
+  {q:'Volunteers at the shelter ____ a difference in the lives of many animals.', opts:['make','do','take'], a:0, exp:'Cụm cố định là "make a difference" (tạo ra thay đổi). Không dùng "do a difference".'},
+  {q:'After graduating, she decided to ____ on her own in the city.', opts:['live','stay','rent'], a:0, exp:'Cụm cố định là "live on your own" (sống một mình). "stay" và "rent" không đúng về nghĩa trong trường hợp này.'},
+  {q:'The island\'s ____ is only about two thousand people. (Điền danh từ chỉ số dân)', a:'population', alts:[], exp:'"population" là số dân của một khu vực. Đây là danh từ, nên đứng sau "The" và trước "is".'}
+ ]
+},
+{
+ id:'u11', tab:'Unit 11 · So sánh', c:'#f59e0b', c2:'#ef4444', icons:'📏 🏔️ 📈 🐘',
+ kind:'Ngữ pháp', title:'So sánh hơn, so sánh nhất & so, such, enough, too',
+ html:`
+<div class="card" style="--c:#f59e0b">
+  <h3>1. So sánh hơn và so sánh nhất</h3>
+  <table>
+    <tr><th>Loại</th><th>Cấu trúc</th><th>Ví dụ</th></tr>
+    <tr><td>Tính từ ngắn</td><td>adj-er / the adj-est</td><td>taller · the tallest</td></tr>
+    <tr><td>Tính từ dài</td><td>more / most + adj</td><td>more beautiful · the most beautiful</td></tr>
+    <tr><td>Bất quy tắc</td><td>good → better → best; bad → worse → worst; far → further → furthest</td><td>This soup is better than yesterday's.</td></tr>
+  </table>
+  <ul>
+    <li>This road is wider than the old one. ${sp("This road is wider than the old one.")}</li>
+    <li>She is the tallest student in the class. ${sp("She is the tallest student in the class.")}</li>
+    <li>The more you practise, the better you become. (Bạn luyện tập càng nhiều, bạn càng giỏi.) ${sp("The more you practise, the better you become.")}</li>
+  </ul>
+  <div class="tip">💡 Với "much" hoặc "far" đứng trước so sánh hơn để nhấn mạnh: <i>much better</i>, <i>far more expensive</i>.</div>
+</div>
+<div class="card" style="--c:#ef4444">
+  <h3>2. So sánh ngang bằng</h3>
+  <ul>
+    <li>He is as tall as his father. (Anh ấy cao bằng bố mình.) ${sp("He is as tall as his father.")}</li>
+    <li>My new phone is not as heavy as my old one. (Điện thoại mới của tôi không nặng bằng cái cũ.) ${sp("My new phone is not as heavy as my old one.")}</li>
+  </ul>
+</div>
+<div class="card" style="--c:#f59e0b">
+  <h3>3. So, such, enough, too</h3>
+  <ul>
+    <li><b>so + adj / adv</b> và <b>such + (adj) + danh từ</b>: It was such a long day! ${sp("It was such a long day!")} · It was so hot that we stayed inside. ${sp("It was so hot that we stayed inside.")}</li>
+    <li><b>adj + enough</b> (đủ): He is not old enough to vote. ${sp("He is not old enough to vote.")}</li>
+    <li><b>too + adj</b> (quá): This coffee is too hot to drink. ${sp("This coffee is too hot to drink.")}</li>
+  </ul>
+  <div class="warn">⚠️ <b>enough</b> đứng <b>sau</b> tính từ nhưng <b>trước</b> danh từ: <i>enough money</i> (đủ tiền), <i>old enough</i> (đủ tuổi).</div>
+</div>
+`,
+ quiz:[
+  {q:'This road is ____ than the old one.', opts:['wider','more wide','widest'], a:0, exp:'Tính từ ngắn "wide" ở so sánh hơn: wider than.'},
+  {q:'She is ____ student in the class.', opts:['the tallest','the most tall','taller'], a:0, exp:'"tall" là tính từ ngắn nên dùng "the -est" để so sánh nhất: the tallest.'},
+  {q:'The ____ you practise, the better you become.', opts:['more','most','much'], a:0, exp:'Cấu trúc "The more..., the more..." nghĩa là càng... càng... Đúng là "The more you practise".'},
+  {q:'He is ____ his father in height.', opts:['as tall as','so tall as','such tall as'], a:0, exp:'So sánh ngang bằng dùng "as + adj + as": as tall as.'},
+  {q:'It was ____ long day that we all fell asleep early.', opts:['such a','so a','too a'], a:0, exp:'"such" đứng trước "a + tính từ + danh từ": such a long day. Dùng "so" thì phải là "so long a day", ít dùng.'},
+  {q:'This soup is ____ hot to eat right now.', opts:['too','enough','such'], a:0, exp:'"too + adj + to + V" nghĩa là quá... để làm gì. Đúng là too hot to eat.'},
+  {q:'He is not old ____ to vote yet.', opts:['enough','too','so'], a:0, exp:'"enough" đứng sau tính từ: old enough to vote (đủ tuổi để bỏ phiếu).'},
+  {q:'Which is correct? (Chọn câu đúng)', opts:['This book is better than that one.','This book is more good than that one.','This book is gooder than that one.'], a:0, exp:'"good" có dạng so sánh bất quy tắc là "better". Không dùng "more good" hay "gooder".'},
+  {q:'Her essay is ____ better than mine. (Điền cụm từ nhấn mạnh mức độ hơn rõ rệt)', a:'much', alts:[], exp:'"much" đứng trước so sánh hơn để nhấn mạnh: much better. Câu đầy đủ là "Her essay is much better than mine."'}
+ ],
+ groups:[]
+},
+{
+ id:'u12', tab:'Unit 12 · Pháp luật', c:'#be123c', c2:'#7c2d12', icons:'⚖️ 🚓 🏛️ 🔒',
+ kind:'Từ vựng', title:'Pháp luật & tội phạm',
+ html:`<div class="card" style="--c:#be123c"><h3>Cách học bài này</h3>
+ <p>Chủ đề pháp luật có nhiều từ dễ nhầm như <i>steal / rob / burgle</i> hay <i>prison / jail</i>. Hãy chú ý từng cặp và nghe giọng Anh–Mỹ bằng nút 🔊.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#be123c', rows:[
+   ['steal / rob / burgle','steal: lấy trộm đồ vật; rob: cướp (người, ngân hàng, cửa hàng); burgle: đột nhập nhà để trộm (Anh)','Someone stole my bicycle from the gate. Two men robbed the bank at noon. Thieves burgled the house while the family was away.','🚲'],
+   ['crime / criminal / offender','crime: tội phạm (hành vi); criminal: tội phạm (người); offender: người phạm tội (thường là lần đầu hoặc nói chung)','Violent crime is rare in this town. The criminal was caught after a long chase.','🕵️'],
+   ['witness / victim / suspect','witness: nhân chứng; victim: nạn nhân; suspect: nghi phạm','The witness saw the car leave the scene. The victim was not hurt badly.','👁️'],
+   ['judge / jury / court / trial','judge: thẩm phán; jury: bồi thẩm đoàn; court: toà án; trial: phiên xét xử','The judge read the verdict. The trial in the district court lasted three weeks.','🏛️'],
+   ['prison / jail','prison: nhà tù (hình phạt dài hạn); jail (Mỹ): nhà tạm giam, nhà tù nhỏ hơn','He was sent to prison for five years. The man spent a night in jail before the hearing.','🔒'],
+   ['lawyer / attorney','lawyer: luật sư; attorney (Mỹ): luật sư, thường dùng trong toà án','My lawyer explained the contract. An attorney represented her in the court.','👩‍⚖️'],
+   ['punishment / sentence','punishment: hình phạt nói chung; sentence: bản án (quyết định của toà)','The punishment must fit the crime. The judge gave him a two-year sentence.','📜']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#7c2d12', rows:[
+   ['break into','đột nhập vào','Thieves broke into the shop during the night.','🔨'],
+   ['get away with','thoát khỏi sự trừng phạt','He thought he could get away with cheating.','🏃'],
+   ['give up','đầu hàng, bỏ cuộc','The suspect finally gave up and came out.','🏳️'],
+   ['hand in','nộp (cho cảnh sát, cho thầy cô)','She handed in the stolen wallet at the police station.','📥'],
+   ['look into','điều tra, xem xét kỹ','The police are looking into the case.','🔎'],
+   ['come forward','đứng ra cung cấp thông tin','A witness came forward with new evidence.','🙋']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#0f766e', rows:[
+   ['commit a crime','phạm tội','No one believed he could commit a crime.','⚠️'],
+   ['break the law','vi phạm pháp luật','Driving after drinking breaks the law.','🚫'],
+   ['face charges','đối mặt với cáo buộc','The company will face charges for polluting the river.','📑'],
+   ['serve a sentence','chấp hành án','He served a sentence of six months.','⛓️'],
+   ['report a crime','trình báo tội phạm','Please report a crime to the nearest police station.','📞'],
+   ['go to court','ra toà, đưa ra toà','They decided to go to court to solve the dispute.','⚖️']
+  ]}
+ ],
+ quiz:[
+  {q:'Someone ____ my bike from outside the library yesterday.', opts:['stole','robbed','burgled'], a:0, exp:'"steal" dùng cho việc lấy trộm đồ vật, như xe đạp. "rob" dùng cho người hoặc địa điểm bị cướp.'},
+  {q:'Two men ____ the bank at lunchtime.', opts:['stole','robbed','broke'], a:1, exp:'"rob" + địa điểm hoặc người: robbed the bank. "steal" không dùng với bank như đối tượng.'},
+  {q:'The ____ saw the car leave the scene and told the police.', opts:['witness','suspect','judge'], a:0, exp:'"witness" là nhân chứng, người đã nhìn thấy sự việc.'},
+  {q:'The ____ read the verdict and gave the sentence.', opts:['jury','judge','lawyer'], a:1, exp:'Thẩm phán (judge) là người đọc phán quyết và tuyên án.'},
+  {q:'He was sent to ____ for five years.', opts:['prison','court','trial'], a:0, exp:'"prison" là nhà tù, dùng cho án dài hạn. "court" là toà án, "trial" là phiên xét xử.'},
+  {q:'The thieves ____ into the shop during the night.', a:'broke', alts:['broke into'], exp:'"break into" nghĩa là đột nhập bằng cách phá, cạy. Dạng quá khứ là broke into.'},
+  {q:'The police are ____ the case of the missing painting.', opts:['looking into','getting over','giving up'], a:0, exp:'"look into" nghĩa là điều tra, xem xét kỹ một vụ việc.'},
+  {q:'Driving with no licence ____ the law.', opts:['breaks','takes','makes'], a:0, exp:'Cụm cố định là "break the law" (vi phạm luật).'},
+  {q:'The company will ____ charges for polluting the river. (Điền cụm chỉ việc đối mặt với cáo buộc)', a:'face', alts:[], exp:'Cụm "face charges" nghĩa là đối mặt với cáo buộc. Động từ cần điền là "face".'}
+ ]
+},
+{
+ id:'u13', tab:'Unit 13 · Động từ khuyết thiếu', c:'#4f46e5', c2:'#0891b2', icons:'🛠️ 🚪 💡 🤔',
+ kind:'Ngữ pháp', title:'Động từ khuyết thiếu: khả năng, xin phép, lời khuyên, nghĩa vụ, độ chắc chắn',
+ html:`
+<div class="pills">
+  <span class="pill" style="background:#4f46e5">Khả năng</span>
+  <span class="pill" style="background:#0891b2">Xin phép</span>
+  <span class="pill" style="background:#10b981">Lời khuyên</span>
+  <span class="pill" style="background:#f97316">Nghĩa vụ</span>
+  <span class="pill" style="background:#ec4899">Độ chắc chắn</span>
+</div>
+<div class="card" style="--c:#4f46e5">
+  <h3>1. Khả năng (can, could, be able to)</h3>
+  <ul>
+    <li><b>can</b> (hiện tại), <b>could</b> (quá khứ, khả năng chung): She can speak three languages. ${sp("She can speak three languages.")} · When I was young, I could swim across the lake. ${sp("When I was young, I could swim across the lake.")}</li>
+    <li><b>be able to</b> dùng ở mọi thì và sau các động từ khuyết thiếu khác: I will be able to help you tomorrow. ${sp("I will be able to help you tomorrow.")}</li>
+  </ul>
+  <div class="tip">💡 Với một việc đã làm được trong một lần cụ thể ở quá khứ, dùng <b>was / were able to</b> hoặc <b>managed to</b>, không dùng could: <i>We managed to find the house.</i></div>
+</div>
+<div class="card" style="--c:#0891b2">
+  <h3>2. Xin phép và cho phép</h3>
+  <ul>
+    <li>Can I borrow your pen? (Mình mượn bút của bạn được không?) ${sp("Can I borrow your pen?")}</li>
+    <li>Could I sit here, please? (Cho mình ngồi đây được không ạ?) — lịch sự hơn can. ${sp("Could I sit here, please?")}</li>
+    <li>You may leave the room now. (Bây giờ em có thể ra khỏi lớp.) — trang trọng, thường dùng với người có thẩm quyền. ${sp("You may leave the room now.")}</li>
+  </ul>
+</div>
+<div class="card" style="--c:#10b981">
+  <h3>3. Lời khuyên (should, ought to, had better)</h3>
+  <ul>
+    <li><b>should / ought to</b> = nên: You should get more sleep before the exam. ${sp("You should get more sleep before the exam.")}</li>
+    <li><b>had better</b> = tốt hơn là nên (có thể có hậu quả nếu không làm): You had better leave now, or you'll be late. ${sp("You had better leave now, or you'll be late.")}</li>
+  </ul>
+  <div class="warn">⚠️ Sau động từ khuyết thiếu luôn là <b>động từ nguyên mẫu không "to"</b>. Sai: <s>You should to rest.</s> → Đúng: <b>You should rest.</b></div>
+</div>
+<div class="card" style="--c:#f97316">
+  <h3>4. Nghĩa vụ và sự cần thiết (must, have to, mustn't, don't have to)</h3>
+  <ul>
+    <li><b>must / have to</b> = phải: All students must wear a uniform. ${sp("All students must wear a uniform.")} · I have to finish this report today. ${sp("I have to finish this report today.")}</li>
+    <li><b>mustn't</b> = không được (cấm): You mustn't use your phone during the test. ${sp("You mustn't use your phone during the test.")}</li>
+    <li><b>don't have to</b> = không cần phải: You don't have to pay for the entrance. ${sp("You don't have to pay for the entrance.")}</li>
+  </ul>
+  <div class="tip">💡 Phân biệt: <i>mustn't</i> = bị cấm (không được làm), còn <i>don't have to</i> = không bắt buộc (làm hay không tuỳ bạn).</div>
+</div>
+<div class="card" style="--c:#ec4899">
+  <h3>5. Độ chắc chắn (must, may, might, could, can't)</h3>
+  <ul>
+    <li><b>must be</b> = chắc chắn là (rất có khả năng): He has been running all morning. He must be tired. ${sp("He must be tired.")}</li>
+    <li><b>may / might / could</b> = có thể: It may rain later. ${sp("It may rain later.")}</li>
+    <li><b>can't be</b> = không thể nào là: That can't be true! ${sp("That can't be true!")}</li>
+  </ul>
+  <div class="warn">⚠️ Về quá khứ, dùng <b>must have + V3</b> (chắc đã), <b>might have + V3</b> (có lẽ đã), <b>can't have + V3</b> (không thể đã): She must have forgotten the meeting.</div>
+</div>
+`,
+ quiz:[
+  {q:'She ____ speak three languages fluently.', opts:['can','must','should'], a:0, exp:'Khả năng hiện tại dùng "can": She can speak... Hai đáp án còn lại chỉ nghĩa bắt buộc hoặc khuyên nhủ.'},
+  {q:'I ____ finish the race yesterday, even though I was exhausted. (Dùng cụm chỉ việc đã làm được trong một lần cụ thể)', a:'managed to', alts:['was able to'], exp:'Với một việc đã làm được trong một lần cụ thể ở quá khứ, dùng "managed to" hoặc "was able to", không dùng "could".'},
+  {q:'You ____ get more sleep before the exam. It will help you concentrate.', opts:['should','must not','don\'t have to'], a:0, exp:'"should" đưa ra lời khuyên nhẹ nhàng: nên ngủ nhiều hơn. "must not" là cấm, "don\'t have to" là không cần.'},
+  {q:'You ____ use your phone during the test. It is not allowed.', opts:['mustn\'t','don\'t have to','might not'], a:0, exp:'"mustn\'t" nghĩa là không được (bị cấm). "don\'t have to" nghĩa là không cần thiết, không hợp về nghĩa ở đây.'},
+  {q:'You ____ pay for the entrance because the museum is free today.', opts:['don\'t have to','mustn\'t','can\'t'], a:0, exp:'"don\'t have to" nghĩa là không cần phải. Vì bảo tàng miễn phí, bạn không bắt buộc phải trả tiền.'},
+  {q:'He has been running all morning. He ____ be tired.', opts:['must','mustn\'t','should'], a:0, exp:'"must be" dùng để suy đoán chắc chắn dựa trên dấu hiệu: He must be tired.'},
+  {q:'That ____ be true! I just saw him at school this morning.', opts:['can\'t','mustn\'t','shouldn\'t'], a:0, exp:'"can\'t be" dùng để phủ định một suy đoán với độ chắc chắn cao: That can\'t be true!'},
+  {q:'She ____ forgotten the meeting. Nobody has seen her at the office. (Điền dạng suy đoán về quá khứ)', a:'must have', alts:['might have'], exp:'Suy đoán chắc chắn về quá khứ dùng "must have + V3". "might have" là suy đoán ít chắc chắn hơn.'},
+  {q:'You ____ leave now, or you will miss the last bus.', opts:['had better','must to','ought to be'], a:0, exp:'"had better" nhấn mạnh nên làm vì có hậu quả nếu không làm, sau đó là động từ nguyên mẫu không "to".'}
+ ],
+ groups:[]
+},
+{
+ id:'u14', tab:'Unit 14 · Sức khoẻ', c:'#16a34a', c2:'#0d9488', icons:'🏃 🥗 💊 🧘',
+ kind:'Từ vựng', title:'Sức khoẻ & thể lực',
+ html:`<div class="card" style="--c:#16a34a"><h3>Cách học bài này</h3>
+ <p>Chủ đề sức khoẻ có nhiều từ dễ nhầm và cụm từ thông dụng. Bấm 🔊 để nghe cách đọc giọng Anh–Mỹ, và 🐢 để nghe chậm từng từ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#16a34a', rows:[
+   ['ill / sick / unwell','ill: ốm (thường trang trọng hơn, và dùng sau động từ be); sick: ốm, buồn nôn (Mỹ dùng sick nhiều hơn); unwell: không khoẻ (cách nói lịch sự)','She was ill for a week. He felt sick after the boat ride. My grandmother has been unwell lately.','🤒'],
+   ['cure / heal','cure: chữa khỏi bệnh; heal: làm lành vết thương','The new drug may cure the infection. The cut will heal in a few days.','🩹'],
+   ['injury / wound / damage','injury: chấn thương (cho người); wound: vết thương (do vũ khí, dao, vật sắc); damage: thiệt hại (cho đồ vật)','He returned from injury quickly. The soldier had a deep wound. The storm caused serious damage to the roof.','🦵'],
+   ['diet / habit','diet: chế độ ăn uống; habit: thói quen','She is on a healthy diet. Drinking water every morning is a good habit.','🥗'],
+   ['fit / healthy','fit: khoẻ mạnh về thể lực (thường do tập luyện); healthy: khoẻ mạnh nói chung','He is very fit because he runs every day. Fresh vegetables help you stay healthy.','💪'],
+   ['pain / ache','pain: đau (cảm giác đau nói chung, thường đột ngột); ache: đau nhức kéo dài','I have a sharp pain in my knee. My back aches after sitting for hours.','😣'],
+   ['relax / rest','relax: thư giãn, không căng thẳng; rest: nghỉ ngơi, ngừng hoạt động','Try to relax before bed. You need to rest after the operation.','🛌'],
+   ['medicine / drug','medicine: thuốc chữa bệnh (nói chung); drug: thuốc (cũng có nghĩa là ma tuý khi nói về chất gây nghiện)','Take the medicine twice a day. Drugs can be dangerous if not used correctly.','💊']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#0d9488', rows:[
+   ['get over','hồi phục sau bệnh, vượt qua một cú sốc','It took him weeks to get over the flu.','🌤️'],
+   ['come down with','bị mắc (một bệnh thường nhẹ)','I think I am coming down with a cold.','🤧'],
+   ['cut down on','giảm bớt','She cut down on sugar to lose weight.','🍬'],
+   ['take up','bắt đầu một thói quen, sở thích mới','He took up yoga to reduce stress.','🧘'],
+   ['give up','từ bỏ (thói quen xấu)','You should give up smoking for your health.','🚭'],
+   ['warm up','khởi động (trước khi tập luyện)','Always warm up for five minutes before you run.','🔥']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#f59e0b', rows:[
+   ['keep fit','giữ gìn sức khoẻ, tập thể dục đều','Swimming is a great way to keep fit.','🏊'],
+   ['have a check-up','đi khám sức khoẻ định kỳ','Everyone should have a check-up once a year.','🩺'],
+   ['take a deep breath','hít một hơi thật sâu','Take a deep breath and count to ten.','🌬️'],
+   ['catch a cold','bị cảm lạnh','Wear a warm jacket so you don\'t catch a cold.','🥶'],
+   ['get enough sleep','ngủ đủ giấc','Teenagers need to get enough sleep every night.','😴'],
+   ['be in good shape','có thể lực, hình thể tốt','My coach says I am in good shape for the race.','🏋️']
+  ]}
+ ],
+ quiz:[
+  {q:'My grandmother has been ____ lately, so she is staying home. (Dùng từ lịch sự chỉ việc không khoẻ)', opts:['unwell','injured','sickly'], a:0, exp:'"unwell" là cách nói lịch sự chỉ việc không khoẻ. "injured" nghĩa là bị thương, "sickly" nghĩa là hay ốm yếu.'},
+  {q:'The cut on his finger will ____ in a few days.', opts:['heal','cure','damage'], a:0, exp:'"heal" dùng cho vết thương làm lành. "cure" dùng cho bệnh được chữa khỏi.'},
+  {q:'She has a sharp ____ in her knee after the fall.', opts:['pain','ache','wound'], a:0, exp:'"pain" là cảm giác đau đột ngột, rõ rệt. "ache" là đau nhức kéo dài hơn.'},
+  {q:'He is very ____ because he runs five kilometres every morning.', opts:['fit','healthy','ill'], a:0, exp:'"fit" nhấn mạnh thể lực tốt nhờ tập luyện. "healthy" là khoẻ mạnh nói chung.'},
+  {q:'I think I am ____ a cold. My throat hurts.', opts:['coming down with','getting over','cutting down on'], a:0, exp:'"come down with" nghĩa là bắt đầu bị mắc bệnh (thường nhẹ). "get over" là hồi phục.'},
+  {q:'You should ____ smoking if you want to be healthier.', opts:['give up','take up','warm up'], a:0, exp:'"give up" nghĩa là từ bỏ thói quen xấu. "take up" là bắt đầu thói quen mới.'},
+  {q:'Always ____ for ten minutes before you start running.', a:'warm up', alts:['warm-up'], exp:'"warm up" là khởi động cơ thể trước khi tập luyện.'},
+  {q:'Teenagers should try to ____ enough sleep every night.', opts:['get','take','make'], a:0, exp:'Cụm cố định là "get enough sleep" (ngủ đủ giấc).'},
+  {q:'Please ____ a deep breath and try to relax.', opts:['take','make','do'], a:0, exp:'Cụm cố định là "take a deep breath" (hít một hơi thật sâu).'}
+ ]
+},
+{
+ id:'u15', tab:'Unit 15 · Bị động', c:'#9333ea', c2:'#e11d48', icons:'📦 🎁 ✉️ 🔧',
+ kind:'Ngữ pháp', title:'Câu bị động, câu nhờ bảo, tân ngữ trực tiếp & gián tiếp',
+ html:`
+<div class="card" style="--c:#9333ea">
+  <h3>1. Câu bị động (The passive)</h3>
+  <div class="formula">S + be (đúng thì) + V3 (+ by + tác nhân)</div>
+  <table>
+    <tr><th>Thì</th><th>Chủ động</th><th>Bị động</th></tr>
+    <tr><td>Hiện tại đơn</td><td>They sell fresh bread here.</td><td>Fresh bread is sold here.</td></tr>
+    <tr><td>Quá khứ đơn</td><td>Someone stole my bag.</td><td>My bag was stolen.</td></tr>
+    <tr><td>Hiện tại hoàn thành</td><td>She has written three books.</td><td>Three books have been written by her.</td></tr>
+    <tr><td>Tương lai (will)</td><td>They will announce the winner tomorrow.</td><td>The winner will be announced tomorrow.</td></tr>
+  </table>
+  <div class="tip">💡 Dùng bị động khi người nói muốn nhấn mạnh <b>hành động hoặc đối tượng bị tác động</b>, hoặc khi không biết / không cần nói ai làm.</div>
+</div>
+<div class="card" style="--c:#e11d48">
+  <h3>2. Cấu trúc nhờ bảo (have / get something done)</h3>
+  <ul>
+    <li>I had my hair cut yesterday. (Hôm qua tôi đi cắt tóc.) ${sp("I had my hair cut yesterday.")}</li>
+    <li>We need to get the car repaired before the trip. (Chúng tôi cần đưa xe đi sửa trước chuyến đi.) ${sp("We need to get the car repaired before the trip.")}</li>
+  </ul>
+  <div class="formula">have / get + tân ngữ + V3 (việc được người khác làm)</div>
+</div>
+<div class="card" style="--c:#7c3aed">
+  <h3>3. Tân ngữ trực tiếp và gián tiếp</h3>
+  <ul>
+    <li>My aunt gave me a book. (cấu trúc 1: gave + người nhận + vật) ${sp("My aunt gave me a book.")}</li>
+    <li>My aunt gave a book to me. (cấu trúc 2: gave + vật + to + người) ${sp("My aunt gave a book to me.")}</li>
+    <li>Bị động: A book was given to me by my aunt. ${sp("A book was given to me by my aunt.")}</li>
+  </ul>
+  <div class="warn">⚠️ Với <b>explain, suggest, describe</b> không dùng <i>to</i> + người. Sai: <s>She explained to me the rules</s> → Đúng: <b>She explained the rules to me.</b></div>
+</div>
+`,
+ quiz:[
+  {q:'Fresh bread ____ in this bakery every morning.', opts:['is sold','sells','is selling'], a:0, exp:'Đây là bị động hiện tại đơn: is sold (bánh mì được bán). Chủ động "sells" không đúng vì bánh mì là đối tượng bị bán.'},
+  {q:'My bag ____ on the bus yesterday.', opts:['was stolen','stole','has stolen'], a:0, exp:'Bị động quá khứ đơn: was + V3 (stolen). Chủ thể là túi xách bị lấy trộm.'},
+  {q:'The winner ____ tomorrow at the ceremony.', opts:['will be announced','will announce','is announcing'], a:0, exp:'Bị động tương lai: will be + V3 (announced). Người nhận thông báo là kết quả.'},
+  {q:'She has written three books. → Three books ____ by her.', a:'have been written', alts:['have been written'], exp:'Bị động hiện tại hoàn thành: have/has been + V3. Với "books" số nhiều dùng "have been written".'},
+  {q:'I ____ my bike repaired last week.', opts:['had','did','made'], a:0, exp:'Cấu trúc nhờ bảo: had + tân ngữ + V3, nghĩa là đưa đi làm việc gì. Đúng là "had my bike repaired".'},
+  {q:'My uncle gave ____ a new camera for my birthday.', opts:['me','to me','I'], a:0, exp:'Sau động từ "gave" với tân ngữ gián tiếp (me) đứng ngay sau động từ: gave me a new camera.'},
+  {q:'Which sentence is correct?', opts:['She explained the rules to me.','She explained to me the rules.','She explained me the rules.'], a:0, exp:'"explain" đi với "explain something to someone". Không nói "explain someone something".'},
+  {q:'A new bridge ____ across the river next year.', opts:['will be built','will build','is building'], a:0, exp:'Bị động tương lai: will be built. Cây cầu là đối tượng được xây, không phải người xây.'}
+ ],
+ groups:[]
+},
+{
+ id:'u16', tab:'Unit 16 · Ẩm thực', c:'#ea580c', c2:'#facc15', icons:'🍜 🥖 🍓 🥤',
+ kind:'Từ vựng', title:'Đồ ăn & thức uống',
+ html:`<div class="card" style="--c:#ea580c"><h3>Cách học bài này</h3>
+ <p>Chủ đề ẩm thực có nhiều từ mô tả vị và cách chế biến. Đây là nhóm từ rất hay gặp trong giao tiếp hàng ngày. Bấm 🔊 để nghe từng từ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#ea580c', rows:[
+   ['taste / flavour','taste: vị (cảm nhận bằng lưỡi); flavour: hương vị (vị đậm, có thêm mùi thơm)','The taste of the soup was salty. This ice cream has a lovely vanilla flavour.','👅'],
+   ['dish / plate / course','dish: món ăn; plate: cái đĩa, hoặc một phần ăn; course: món trong bữa ăn (món chính, tráng miệng)','The chef cooked a delicious dish. Put the leftovers on a plate. We had three courses at dinner.','🍽️'],
+   ['cook / cooker / chef','cook: nấu ăn (động từ), người nấu ăn; cooker: bếp, lò (thiết bị); chef: đầu bếp chuyên nghiệp','My sister is a good cook. The gas cooker is broken. The chef trained in Paris.','👩‍🍳'],
+   ['fresh / raw / fried','fresh: tươi; raw: sống, chưa nấu chín; fried: chiên','The fish was fresh from the sea. Sushi is made with raw fish. The fried chicken was crispy.','🐟'],
+   ['starter / main course / dessert','starter (Anh) / appetizer (Mỹ): món khai vị; main course: món chính; dessert: món tráng miệng','We ordered a starter and a main course. The dessert was a chocolate cake.','🍰'],
+   ['bill / check / receipt','bill (Anh) / check (Mỹ): hoá đơn thanh toán ở nhà hàng; receipt: biên lai đã thanh toán','Could we have the check, please? Keep the receipt for your records.','🧾'],
+   ['sweet / sugary / sour','sweet: ngọt (vị tự nhiên hoặc đường); sugary: có nhiều đường; sour: chua','The mango is sweet. The drink is too sugary for me. The lemon is very sour.','🍋'],
+   ['snack / meal','snack: đồ ăn vặt, ăn nhẹ giữa bữa; meal: bữa ăn chính','I had a snack before the match. Breakfast is my favourite meal.','🥨']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#facc15', rows:[
+   ['eat out','ăn ở ngoài nhà hàng','We eat out every Friday night.','🥡'],
+   ['cut up','cắt nhỏ, cắt thành miếng','Cut up the vegetables before you cook.','🔪'],
+   ['order in','gọi đồ ăn về nhà','Let\'s order in pizza tonight.','🛵'],
+   ['pass on','bỏ qua, không ăn; chuyển cho người khác','I\'ll pass on dessert, thank you.','🙅'],
+   ['put away','cất đi, cất vào tủ lạnh','Put away the leftovers before they go bad.','🧊'],
+   ['heat up','hâm nóng','Heat up the soup for five minutes.','🔥']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#dc2626', rows:[
+   ['a balanced diet','chế độ ăn cân bằng','A balanced diet includes fruit and vegetables.','🥦'],
+   ['a glass of water','một ly nước','Please bring me a glass of water.','🥛'],
+   ['a slice of bread','một lát bánh mì','I had a slice of bread with jam.','🍞'],
+   ['a bar of chocolate','một thanh sô-cô-la','She ate a bar of chocolate after school.','🍫'],
+   ['cook dinner','nấu bữa tối','Dad will cook dinner tonight.','🍲'],
+   ['be allergic to','bị dị ứng với','I am allergic to peanuts.','🥜']
+  ]}
+ ],
+ quiz:[
+  {q:'The soup had a strong ____. It was full of spices. (Chọn từ chỉ hương vị đậm)', opts:['flavour','plate','course'], a:0, exp:'"flavour" là hương vị có cả mùi thơm và vị. "plate" là cái đĩa, "course" là món ăn trong bữa.'},
+  {q:'Could we have the ____, please? We are ready to pay.', opts:['check','cooker','starter'], a:0, exp:'"check" là hoá đơn ở nhà hàng theo tiếng Anh–Mỹ. Người Anh dùng "bill".'},
+  {q:'The fish is ____, so please cook it well before eating.', opts:['raw','fresh','sweet'], a:0, exp:'"raw" là chưa nấu chín. Cá sống nên cần nấu kỹ trước khi ăn.'},
+  {q:'Let\'s ____ pizza tonight instead of cooking.', opts:['order in','cut up','put away'], a:0, exp:'"order in" nghĩa là gọi đồ ăn về nhà.'},
+  {q:'I will ____ dessert because I am full.', opts:['pass on','put away','heat up'], a:0, exp:'"pass on" nghĩa là bỏ qua, không nhận. Ở đây là từ chối món tráng miệng.'},
+  {q:'The lemon is very ____. Add some sugar.', opts:['sour','sugary','fried'], a:0, exp:'"sour" là chua. "sugary" là có nhiều đường, không phù hợp với ý muốn thêm đường vào vị chua.'},
+  {q:'Please ____ a glass of water for the guest.', a:'bring', alts:['get','pour'], exp:'Cụm "a glass of water" đi với động từ như bring, get, pour. "bring" là phổ biến nhất khi nói chuyện lịch sự.'},
+  {q:'I am ____ peanuts, so I never eat them.', opts:['allergic to','fond of','tired of'], a:0, exp:'Cụm cố định là "be allergic to" (bị dị ứng với). "fond of" nghĩa là thích.'},
+  {q:'Breakfast is a light ____ compared to lunch. (Chọn từ chỉ bữa ăn chính trong ngày)', opts:['meal','snack','bill'], a:0, exp:'"meal" là bữa ăn chính. "snack" là đồ ăn nhẹ giữa bữa.'}
+ ]
+},
+{
+ id:'u17', tab:'Unit 17 · V-ing & to V', c:'#0284c7', c2:'#7c3aed', icons:'🏊 🎯 🙏 📝',
+ kind:'Ngữ pháp', title:'V-ing hay động từ nguyên mẫu có "to", prefer, would rather, had better',
+ html:`
+<div class="card" style="--c:#0284c7">
+  <h3>1. Sau động từ: V-ing hay to + V?</h3>
+  <ul>
+    <li><b>+ V-ing</b> (thường sau enjoy, finish, avoid, suggest, mind, consider): I enjoy cycling along the river. ${sp("I enjoy cycling along the river.")}</li>
+    <li><b>+ to V</b> (thường sau want, decide, hope, plan, agree, afford): We decided to move to a bigger flat. ${sp("We decided to move to a bigger flat.")}</li>
+    <li><b>Một số động từ đi được với cả hai</b> nhưng đổi nghĩa: <i>remember / forget / stop / try</i>. <i>I remember locking the door.</i> (nhớ là đã khoá cửa) · <i>Remember to lock the door.</i> (nhớ phải khoá cửa)</li>
+  </ul>
+  <div class="warn">⚠️ <i>stop + V-ing</i> = ngừng làm việc đang làm. <i>stop + to V</i> = dừng lại để làm việc khác. <i>He stopped to buy water.</i> (Anh ấy dừng lại để mua nước.)</div>
+</div>
+<div class="card" style="--c:#7c3aed">
+  <h3>2. Prefer, would rather, had better</h3>
+  <ul>
+    <li><b>prefer + V-ing / prefer + to V</b>: I prefer walking to driving. ${sp("I prefer walking to driving.")}</li>
+    <li><b>would rather + V</b> (muốn làm gì hơn): I would rather stay home tonight. ${sp("I would rather stay home tonight.")}</li>
+    <li><b>would rather + S + V quá khứ</b> (ước muốn về người khác, hiện tại): I would rather you didn't smoke here. ${sp("I would rather you didn't smoke here.")}</li>
+    <li><b>had better + V</b> (nên, tốt hơn là): We had better leave now. ${sp("We had better leave now.")}</li>
+  </ul>
+</div>
+<div class="card" style="--c:#0ea5e9">
+  <h3>3. To V chỉ mục đích</h3>
+  <ul>
+    <li>She went to the library to borrow some books. (Cô ấy đến thư viện để mượn sách.) ${sp("She went to the library to borrow some books.")}</li>
+    <li>Use this tool in order to cut the wood evenly. (Dùng công cụ này để cắt gỗ đều.) ${sp("Use this tool in order to cut the wood evenly.")}</li>
+  </ul>
+</div>
+`,
+ quiz:[
+  {q:'I enjoy ____ along the river in the early morning.', opts:['cycling','to cycle','cycle'], a:0, exp:'Sau "enjoy" dùng V-ing: enjoy cycling.'},
+  {q:'We decided ____ to a bigger flat next year.', opts:['to move','moving','move'], a:0, exp:'Sau "decide" dùng to + V: decided to move.'},
+  {q:'Remember ____ the door before you leave. (nhớ phải khoá cửa)', a:'to lock', alts:['to lock the'], exp:'"Remember to + V" nghĩa là nhớ phải làm việc gì (chưa làm). Đúng là Remember to lock the door.'},
+  {q:'He stopped ____ water because he was thirsty.', opts:['to buy','buying','buy'], a:0, exp:'"stop to V" nghĩa là dừng lại để làm việc khác. Ở đây anh ấy dừng lại để mua nước.'},
+  {q:'I prefer ____ by train ____ by plane for short trips.', opts:['travelling / to','to travel / than','travelling / than'], a:0, exp:'"prefer V-ing to V-ing" là cấu trúc đúng. Với "prefer" dùng "to" để so sánh, không dùng "than".'},
+  {q:'I would ____ stay at home tonight than go out in the rain.', opts:['rather','better','prefer'], a:0, exp:'Cấu trúc "would rather + V" nghĩa là muốn làm gì hơn.'},
+  {q:'We ____ leave now, or we will miss the last ferry.', opts:['had better','would rather','prefer'], a:0, exp:'"had better" nghĩa là nên làm, nếu không sẽ có hậu quả. Sau đó là động từ nguyên mẫu không "to".'},
+  {q:'She went to the market ____ fresh vegetables for dinner.', opts:['to buy','buying','for buy'], a:0, exp:'To + V chỉ mục đích: to buy. "buying" không dùng để chỉ mục đích sau động từ đi lại.'}
+ ],
+ groups:[]
+},
+{
+ id:'u18', tab:'Unit 18 · Giáo dục', c:'#2563eb', c2:'#06b6d4', icons:'🎓 📚 🖊️ 🏫',
+ kind:'Từ vựng', title:'Giáo dục & học tập',
+ html:`<div class="card" style="--c:#2563eb"><h3>Cách học bài này</h3>
+ <p>Chủ đề giáo dục có nhiều từ dễ nhầm về cấp học, bằng cấp và hoạt động học tập. Bấm 🔊 để nghe cách đọc giọng Anh–Mỹ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#2563eb', rows:[
+   ['school / college / university','school: trường phổ thông; college: trường cao đẳng, hoặc khoa trong đại học (Mỹ); university: trường đại học','My little brother is in primary school. She studies at a college in Da Nang. He entered university last year.','🏫'],
+   ['study / learn','study: học, nghiên cứu (chú trọng quá trình học tập); learn: tiếp thu, biết được điều gì mới','I study English every night. I learned three new words today.','📖'],
+   ['teach / train','teach: dạy kiến thức; train: huấn luyện kỹ năng, đào tạo nghề','My aunt teaches history. The company will train new staff next week.','👩‍🏫'],
+   ['lesson / class / course','lesson: một buổi học; class: lớp học, hoặc giờ học; course: khoá học dài hơn, có kế hoạch','Today\'s lesson is about verbs. Our class meets on Monday. I signed up for a summer course.','📝'],
+   ['exam / test / quiz','exam: kỳ thi lớn, chính thức; test: bài kiểm tra; quiz: bài kiểm tra nhanh, ngắn','The final exam is in June. We have a vocabulary test on Friday. The quiz has ten questions.','📋'],
+   ['degree / diploma / certificate','degree: bằng đại học; diploma: bằng tốt nghiệp của một chương trình; certificate: chứng chỉ ngắn hạn, hoặc giấy chứng nhận','She got a degree in engineering. He earned a diploma in cooking. I have a certificate in first aid.','🎓'],
+   ['pupil / student','pupil: học sinh tiểu học hoặc trung học (Anh); student: sinh viên, hoặc học sinh ở bậc cao hơn','The pupils cleaned the classroom. The students listened to the lecture.','🧑‍🎓'],
+   ['mark / grade / score','mark: điểm (Anh); grade: điểm, hoặc mức đánh giá (Mỹ); score: số điểm đạt được trong một trò chơi hoặc bài thi','She got a high mark in maths. The grade on my essay was B. My score on the test was 90.','💯']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#06b6d4', rows:[
+   ['look up','tra cứu (từ điển, thông tin)','Look up the new words in a dictionary.','🔍'],
+   ['hand in','nộp bài','Please hand in your essays by Friday.','📥'],
+   ['cram for','học nhồi nhét trước kỳ thi','She crammed for the exam all night.','🌙'],
+   ['drop out','bỏ học giữa chừng','He dropped out of university after one year.','🚪'],
+   ['sign up for','đăng ký tham gia','We signed up for the coding club.','✍️'],
+   ['take up','bắt đầu học một môn mới','She took up Spanish last summer.','🇪🇸']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#f59e0b', rows:[
+   ['take an exam','tham gia kỳ thi','Students take an exam at the end of the term.','📄'],
+   ['pass an exam','thi đỗ','I hope to pass the exam on my first try.','✅'],
+   ['do homework','làm bài tập về nhà','Do your homework before dinner.','🏠'],
+   ['attend a lecture','dự một bài giảng','We attended a lecture on climate change.','🎤'],
+   ['earn a degree','lấy bằng đại học','She plans to earn a degree in medicine.','🩺'],
+   ['revise for a test','ôn bài cho bài kiểm tra','Revise for the test using flashcards.','🃏']
+  ]}
+ ],
+ quiz:[
+  {q:'My little brother is still in ____ school, so he is only nine years old.', opts:['primary','university','college'], a:0, exp:'"primary school" là trường tiểu học. "university" và "college" là bậc học cao hơn.'},
+  {q:'I ____ three new words in today\'s lesson.', opts:['learned','taught','studied'], a:0, exp:'"learn" là tiếp thu kiến thức mới. "teach" là dạy, "study" là học nói chung (nhấn mạnh quá trình).'},
+  {q:'The company will ____ new staff next month.', opts:['train','teach','lesson'], a:0, exp:'"train" là đào tạo kỹ năng, phù hợp với công ty đào tạo nhân viên. "teach" thường dùng cho kiến thức ở trường.'},
+  {q:'Please ____ your essays on Monday morning.', opts:['hand in','look up','drop out'], a:0, exp:'"hand in" nghĩa là nộp bài cho giáo viên.'},
+  {q:'He ____ university after only one year because he wanted to start a business.', opts:['dropped out of','signed up for','cramped for'], a:0, exp:'"drop out of" nghĩa là bỏ học giữa chừng.'},
+  {q:'She got a ____ in engineering after four years of study.', opts:['degree','mark','quiz'], a:0, exp:'"degree" là bằng đại học. Đây là bằng đầy đủ sau khi học chương trình cử nhân.'},
+  {q:'Students must ____ the exam before they can enter the next level.', opts:['pass','take','attend'], a:0, exp:'"pass an exam" nghĩa là thi đỗ. "take an exam" là tham gia thi, đúng nhưng không hợp với ý đạt yêu cầu ở đây.'},
+  {q:'I need to ____ for my history test tonight.', opts:['revise','hand','drop'], a:0, exp:'"revise for a test" là ôn bài cho bài kiểm tra.'}
+ ],
+ groups:[]
+},
+{
+ id:'u19', tab:'Unit 19 · Câu hỏi', c:'#be185d', c2:'#9333ea', icons:'❓ 🤔 💬 🗣️',
+ kind:'Ngữ pháp', title:'Câu hỏi, câu hỏi đuôi & câu hỏi gián tiếp',
+ html:`
+<div class="card" style="--c:#be185d">
+  <h3>1. Câu hỏi và câu hỏi đuôi</h3>
+  <ul>
+    <li>Câu hỏi Yes/No: Are you coming with us? ${sp("Are you coming with us?")}</li>
+    <li>Câu hỏi Wh-: Where did you buy this jacket? ${sp("Where did you buy this jacket?")}</li>
+    <li>Câu hỏi đuôi: It's cold today, isn't it? (Hôm nay trời lạnh, phải không?) ${sp("It's cold today, isn't it?")}</li>
+  </ul>
+  <div class="tip">💡 Quy tắc: câu khẳng định thì đuôi phủ định, và ngược lại. <i>You like music, don't you?</i> · <i>She isn't coming, is she?</i> Với <i>I am</i> thì đuôi là <i>aren't I</i>.</div>
+  <div class="warn">⚠️ Khi người nói <b>mong đợi câu trả lời là có</b> thì câu hỏi đuôi thường là phủ định với câu khẳng định: <i>You've finished, haven't you?</i> Khi <b>không chắc</b> thì đuôi có thể đổi chiều.</div>
+</div>
+<div class="card" style="--c:#9333ea">
+  <h3>2. Câu hỏi gián tiếp</h3>
+  <p>Trong câu hỏi gián tiếp, <b>trật tự là khẳng định</b> (không đảo trợ động từ) và không dùng dấu hỏi nếu câu mở đầu là một câu hỏi lịch sự.</p>
+  <ul>
+    <li>Direct: Where is the station? → Indirect: Could you tell me where the station is? ${sp("Could you tell me where the station is?")}</li>
+    <li>Direct: Did she call? → Indirect: I wonder whether she called. ${sp("I wonder whether she called.")}</li>
+  </ul>
+  <div class="warn">⚠️ Sai: <s>Do you know where is the bank?</s> → Đúng: <b>Do you know where the bank is?</b></div>
+</div>
+`,
+ quiz:[
+  {q:'You like coffee, ____?', opts:['don\'t you','do you','aren\'t you'], a:0, exp:'Câu khẳng định dùng đuôi phủ định: You like coffee, don\'t you?'},
+  {q:'She isn\'t coming to the party, ____?', opts:['is she','isn\'t she','does she'], a:0, exp:'Câu phủ định dùng đuôi khẳng định: She isn\'t coming, is she?'},
+  {q:'I am late again, ____?', opts:['aren\'t I','am I','amn\'t I'], a:0, exp:'Với "I am", câu hỏi đuôi là "aren\'t I".'},
+  {q:'Could you tell me ____ the station is?', opts:['where','where is','where was'], a:0, exp:'Trong câu hỏi gián tiếp dùng trật tự khẳng định: where the station is. Không đảo trợ động từ.'},
+  {q:'Do you know ____ the bank is? (Điền cụm đúng)', opts:['where the bank is','where is the bank','the bank where is'], a:0, exp:'Câu hỏi gián tiếp dùng trật tự khẳng định: where the bank is.'},
+  {q:'I wonder ____ she called me yesterday.', opts:['whether','if she did','what'], a:0, exp:'"whether" (hoặc "if") dùng cho câu hỏi Yes/No trong câu gián tiếp. "what" không phù hợp vì đây là câu hỏi có/không.'},
+  {q:'It\'s a beautiful day, ____?', a:'isn\'t it', alts:['isn\'t it?'], exp:'Câu khẳng định với "It\'s" thì đuôi phủ định với "it": isn\'t it.'},
+  {q:'You\'ve finished the report, ____?', opts:['haven\'t you','have you','didn\'t you'], a:0, exp:'Trợ động từ là "have" nên đuôi là "haven\'t you".'}
+ ],
+ groups:[]
+},
+{
+ id:'u20', tab:'Unit 20 · Thời tiết & môi trường', c:'#0f766e', c2:'#65a30d', icons:'⛈️ 🌿 ♻️ 🌊',
+ kind:'Từ vựng', title:'Thời tiết & môi trường',
+ html:`<div class="card" style="--c:#0f766e"><h3>Cách học bài này</h3>
+ <p>Chủ đề thời tiết và môi trường có nhiều từ dễ nhầm về hiện tượng và nguyên nhân. Bấm 🔊 để nghe giọng Anh–Mỹ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#0f766e', rows:[
+   ['weather / climate','weather: thời tiết hàng ngày; climate: khí hậu, thời tiết trung bình trong nhiều năm','The weather changes quickly in spring. The climate in Sapa is cooler than in Hanoi.','🌤️'],
+   ['storm / thunder / lightning','storm: bão, giông; thunder: tiếng sấm; lightning: tia chớp','A storm is coming tonight. We heard thunder in the distance. Lightning hit a tree.','⛈️'],
+   ['pollution / waste','pollution: ô nhiễm (không khí, nước); waste: rác thải, chất thải','Air pollution is a serious problem in big cities. Plastic waste fills the oceans.','🏭'],
+   ['protect / preserve','protect: bảo vệ khỏi nguy hiểm; preserve: giữ gìn, bảo tồn (cho tương lai)','We must protect wildlife from hunters. The government wants to preserve the old forest.','🦋'],
+   ['damage / harm','damage: thiệt hại (đồ vật, môi trường); harm: gây hại (cho người, sinh vật)','The flood damaged many houses. Smoke can harm your lungs.','💥'],
+   ['degree / temperature','degree: độ (đơn vị đo); temperature: nhiệt độ','It is 32 degrees today. The temperature will drop tonight.','🌡️'],
+   ['drought / flood','drought: hạn hán; flood: lũ lụt','The drought dried up the rice fields. The flood reached the second floor.','🌾'],
+   ['recycle / reuse','recycle: tái chế (xử lý rác để làm thành vật liệu mới); reuse: dùng lại (nguyên dạng)','Please recycle bottles and cans. You can reuse this bag many times.','♻️']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#65a30d', rows:[
+   ['cut down on','giảm bớt','We should cut down on plastic bags.','✂️'],
+   ['clear up','tạnh, trời quang; dọn sạch','The sky cleared up in the afternoon. Let\'s clear up the litter.','🌤️'],
+   ['die out','tuyệt chủng, biến mất dần','Some species have died out because of hunting.','🦖'],
+   ['blow over','dần qua đi (bão, cơn giận)','The storm blew over quickly.','🌬️'],
+   ['wash away','bị cuốn trôi bởi nước','The heavy rain washed away the road.','🌊']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#16a34a', rows:[
+   ['the weather forecast','dự báo thời tiết','Check the weather forecast before the trip.','📡'],
+   ['heavy rain','mưa to','Heavy rain is expected in the north.','🌧️'],
+   ['strong wind','gió mạnh','A strong wind knocked down the sign.','💨'],
+   ['global warming','sự nóng lên toàn cầu','Global warming affects sea levels.','🌍'],
+   ['save energy','tiết kiệm năng lượng','Turn off the lights to save energy.','💡'],
+   ['a natural disaster','thảm hoạ thiên nhiên','The town recovered slowly after a natural disaster.','🏚️']
+  ]}
+ ],
+ quiz:[
+  {q:'The ____ in this region is hot and dry all year round. (Chọn từ chỉ khí hậu)', opts:['climate','weather','temperature'], a:0, exp:'"climate" là khí hậu, là đặc điểm thời tiết trung bình trong nhiều năm. "weather" là thời tiết trong một ngày.'},
+  {q:'We heard ____ in the distance before the rain started.', opts:['thunder','lightning','flood'], a:0, exp:'"thunder" là tiếng sấm, còn "lightning" là tia chớp mà ta nhìn thấy.'},
+  {q:'The factory caused serious air ____ in the city.', opts:['pollution','waste','drought'], a:0, exp:'"pollution" là ô nhiễm không khí. "waste" là rác thải, "drought" là hạn hán.'},
+  {q:'We must ____ wildlife from hunters.', opts:['protect','preserve','recycle'], a:0, exp:'"protect" là bảo vệ khỏi nguy hiểm trực tiếp. "preserve" nhấn mạnh việc giữ gìn cho tương lai.'},
+  {q:'The heavy rain ____ the bridge, and it was closed for repair.', opts:['washed away','blew over','died out'], a:0, exp:'"wash away" nghĩa là bị nước cuốn trôi.'},
+  {q:'Please ____ plastic bottles instead of throwing them away.', opts:['recycle','harm','damage'], a:0, exp:'"recycle" là tái chế rác thải để làm thành vật liệu mới.'},
+  {q:'We need to ____ on plastic bags to help the environment.', a:'cut down', alts:['cut down on'], exp:'"cut down on" nghĩa là giảm bớt. Ở đây là giảm việc dùng túi nhựa.'},
+  {q:'Check the ____ before you go hiking tomorrow.', opts:['weather forecast','weather pollution','climate waste'], a:0, exp:'Cụm cố định là "weather forecast" (dự báo thời tiết).'}
+ ],
+ groups:[]
+},
+{
+ id:'u21', tab:'Unit 21 · Câu gián tiếp', c:'#4338ca', c2:'#db2777', icons:'💬 🗣️ 📨 🔁',
+ kind:'Ngữ pháp', title:'Câu tường thuật (reported speech)',
+ html:`
+<div class="card" style="--c:#4338ca">
+  <h3>1. Lùi thì (backshift)</h3>
+  <p>Khi chuyển lời nói trực tiếp sang gián tiếp, thường <b>lùi một thì về quá khứ</b>:</p>
+  <table>
+    <tr><th>Trực tiếp</th><th>Gián tiếp</th></tr>
+    <tr><td>"I am tired." (hiện tại đơn)</td><td>She said she was tired. (quá khứ đơn)</td></tr>
+    <tr><td>"I am cooking." (hiện tại tiếp diễn)</td><td>He said he was cooking. (quá khứ tiếp diễn)</td></tr>
+    <tr><td>"I have finished." (hiện tại hoàn thành)</td><td>They said they had finished. (quá khứ hoàn thành)</td></tr>
+    <tr><td>"I will call you." (will)</td><td>He told me he would call me. (would)</td></tr>
+  </table>
+  <div class="tip">💡 Nếu lời nói vẫn đúng ở thời điểm kể lại, có thể không lùi thì: <i>She says she is tired.</i> Và với <b>quá khứ đơn</b> hay <b>should / could / would</b>, thường không đổi.</div>
+</div>
+<div class="card" style="--c:#db2777">
+  <h3>2. Đổi từ chỉ thời gian và nơi chốn</h3>
+  <ul>
+    <li>now → then · today → that day · tomorrow → the next day · yesterday → the day before</li>
+    <li>here → there · this → that · these → those</li>
+    <li>Direct: "I'm going to Hue tomorrow." → Reported: He said he was going to Hue the next day. ${sp("He said he was going to Hue the next day.")}</li>
+  </ul>
+</div>
+<div class="card" style="--c:#0ea5e9">
+  <h3>3. Câu hỏi tường thuật</h3>
+  <ul>
+    <li><b>Câu hỏi có từ để hỏi (wh-):</b> giữ nguyên từ để hỏi, dùng trật tự khẳng định. She asked where the station was. ${sp("She asked where the station was.")}</li>
+    <li><b>Câu hỏi Yes/No:</b> dùng <b>if</b> hoặc <b>whether</b>. I asked if she had finished. ${sp("I asked if she had finished.")}</li>
+  </ul>
+  <div class="warn">⚠️ Không đảo trợ động từ trong câu tường thuật. Sai: <s>He asked where was the bus.</s> → Đúng: <b>He asked where the bus was.</b></div>
+</div>
+<div class="card" style="--c:#10b981">
+  <h3>4. Động từ tường thuật</h3>
+  <ul>
+    <li><b>said / told</b>: He said that he was busy. · He told me that he was busy. (told luôn cần có người nghe)</li>
+    <li><b>advise + sb + to V</b>: The teacher advised us to revise every day. ${sp("The teacher advised us to revise every day.")}</li>
+    <li><b>promise + to V</b>: She promised to help me. ${sp("She promised to help me.")}</li>
+    <li><b>offer + to V / deny + V-ing</b>: He offered to drive us. · He denied breaking the window.</li>
+  </ul>
+</div>
+`,
+ quiz:[
+  {q:'She said she ____ tired. (Direct: "I am tired.")', opts:['was','is','has been'], a:0, exp:'Lời nói trực tiếp ở hiện tại đơn ("am") được lùi về quá khứ đơn khi tường thuật: was.'},
+  {q:'He told me he ____ call me later. (Direct: "I will call you later.")', opts:['would','will','is going to'], a:0, exp:'"will" khi tường thuật sẽ lùi thành "would".'},
+  {q:'They said they ____ the report the day before. (Direct: "We have finished the report.")', opts:['had finished','have finished','finished'], a:0, exp:'Hiện tại hoàn thành lùi thành quá khứ hoàn thành: had finished.'},
+  {q:'"I\'m going to Hue tomorrow." → He said he was going to Hue ____.', opts:['the next day','tomorrow','the day after'], a:0, exp:'"tomorrow" khi tường thuật đổi thành "the next day" (hoặc "the following day").'},
+  {q:'She asked me ____ the station was. (Điền từ để hỏi đúng)', opts:['where','where was','where is'], a:0, exp:'Câu hỏi tường thuật có từ để hỏi dùng trật tự khẳng định: where the station was.'},
+  {q:'I asked him ____ he had finished his homework.', opts:['if','what','that'], a:0, exp:'Câu hỏi Yes/No khi tường thuật dùng "if" hoặc "whether". "what" và "that" không đúng vì đây là câu hỏi có/không.'},
+  {q:'The doctor advised me ____ more water.', opts:['to drink','drinking','drink'], a:0, exp:'Cấu trúc "advise sb to V" nghĩa là khuyên ai làm việc gì: advised me to drink.'},
+  {q:'He ____ breaking the window. (Chọn động từ tường thuật đúng cho việc phủ nhận)', opts:['denied','promised','offered'], a:0, exp:'"deny + V-ing" nghĩa là phủ nhận đã làm việc gì. "promise" là hứa, "offer" là đề nghị.'}
+ ],
+ groups:[]
+},
+{
+ id:'u22', tab:'Unit 22 · Tiền bạc & mua sắm', c:'#d97706', c2:'#16a34a', icons:'💰 🛍️ 💳 🧾',
+ kind:'Từ vựng', title:'Tiền bạc & mua sắm',
+ html:`<div class="card" style="--c:#d97706"><h3>Cách học bài này</h3>
+ <p>Chủ đề tiền bạc và mua sắm có nhiều từ dễ nhầm như <i>cost / price / value</i> hay <i>pay / spend / waste</i>. Bấm 🔊 để nghe giọng Anh–Mỹ, 🐢 để nghe chậm.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#d97706', rows:[
+   ['cost / price / value','cost: chi phí, giá phải trả để có được thứ gì; price: giá niêm yết; value: giá trị (thường là giá trị đáng đồng tiền)','The cost of the trip was high. The price of rice went up. This watch has great value for the money.','🏷️'],
+   ['pay / spend / waste','pay: trả tiền; spend: tiêu tiền; waste: lãng phí','I paid in cash. She spent all her savings on clothes. Don\'t waste your money on things you don\'t need.','💸'],
+   ['earn / win / gain','earn: kiếm được (bằng lao động); win: thắng được (giải, tiền cược); gain: có thêm, đạt được (lợi ích, kinh nghiệm)','He earns a good salary. She won a prize in the lottery. I gained useful experience abroad.','🏆'],
+   ['bill / receipt / invoice','bill: hoá đơn phải trả (điện, nước); receipt: biên lai đã thanh toán; invoice: hoá đơn gửi yêu cầu thanh toán (thường trong công việc)','The electricity bill arrived today. Keep the receipt if you want to return the item. The company sent an invoice for the order.','🧾'],
+   ['cheap / inexpensive / reasonable','cheap: rẻ (đôi khi mang nghĩa kém chất lượng); inexpensive: không đắt (cách nói lịch sự hơn); reasonable: hợp lý về giá','These shoes are cheap but very strong. This restaurant is inexpensive. The hotel prices are reasonable.','🪙'],
+   ['afford / owe','afford: có đủ tiền để mua hoặc làm gì; owe: nợ ai tiền','We cannot afford a new car. He still owes me twenty dollars.','🤲'],
+   ['shop / store / market','shop: cửa hàng (nhỏ, chung); store: cửa hàng lớn hoặc kiểu Mỹ; market: chợ, nơi bán nhiều người bán','I shop at the corner shop. The department store is open late. We bought fruit at the morning market.','🏬'],
+   ['discount / sale / offer','discount: mức giảm giá; sale: đợt bán hạ giá; offer: ưu đãi, đề nghị','Students get a ten percent discount. The summer sale starts on Monday. The phone is on special offer this week.','🎉']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#16a34a', rows:[
+   ['pay back','trả lại tiền đã vay','I will pay you back on Friday.','🔁'],
+   ['put aside / save up','để dành tiền','She is saving up for a bicycle.','🐖'],
+   ['sell out','bán hết','The tickets sold out in an hour.','📦'],
+   ['try on','thử (quần áo)','Can I try on this jacket?','👕'],
+   ['run out of','hết (cái gì)','We have run out of milk.','🥛'],
+   ['shop around','so sánh giá ở nhiều nơi trước khi mua','It is wise to shop around for the best deal.','🔍']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#0ea5e9', rows:[
+   ['make a payment','thanh toán','Please make the payment by Friday.','💳'],
+   ['pay in cash','trả bằng tiền mặt','Do you want to pay in cash or by card?','💵'],
+   ['get a refund','được hoàn tiền','You can get a refund within seven days.','↩️'],
+   ['good value for money','đáng đồng tiền','This hotel is good value for money.','⭐'],
+   ['a bargain','món hời','We found a bargain at the flea market.','🎯'],
+   ['a credit card','thẻ tín dụng','She paid with her credit card.','💳']
+  ]}
+ ],
+ quiz:[
+  {q:'The ____ of living in this city has risen sharply this year. (Chọn từ chỉ chi phí sinh hoạt)', opts:['cost','value','discount'], a:0, exp:'"cost" là chi phí phải bỏ ra. "value" là giá trị, "discount" là mức giảm giá.'},
+  {q:'She ____ all her savings on a new laptop last month.', opts:['spent','paid','wasted'], a:0, exp:'"spend + money + on + something" nghĩa là tiêu tiền vào việc gì: spent all her savings on.'},
+  {q:'He ____ a good salary as an engineer.', opts:['earns','wins','gains'], a:0, exp:'"earn" là kiếm được tiền nhờ lao động. "win" dùng cho giải thưởng, cuộc thi.'},
+  {q:'Keep the ____ in case you want to return the shirt.', opts:['receipt','bill','invoice'], a:0, exp:'"receipt" là biên lai đã thanh toán, dùng để đổi trả hàng.'},
+  {q:'We cannot ____ a holiday abroad this year.', opts:['afford','owe','shop'], a:0, exp:'"afford" nghĩa là có đủ tiền để làm việc gì. "owe" là nợ.'},
+  {q:'Can I ____ these trousers before I buy them?', opts:['try on','run out of','pay back'], a:0, exp:'"try on" nghĩa là thử quần áo xem có vừa không.'},
+  {q:'The concert tickets ____ in only an hour.', opts:['sold out','ran out','paid back'], a:0, exp:'"sell out" nghĩa là bán hết. "run out" dùng cho hết vật phẩm đang có sẵn, không dùng cho vé đã bán.'},
+  {q:'We found a ____ at the flea market: a leather bag for only five dollars.', a:'bargain', alts:[], exp:'"a bargain" là món hời, mua được giá rất rẻ so với giá trị.'}
+ ],
+ groups:[]
+},
+{
+ id:'u23', tab:'Unit 23 · Mệnh đề quan hệ', c:'#0891b2', c2:'#4f46e5', icons:'🔗 🧩 📖 🗂️',
+ kind:'Ngữ pháp', title:'Mệnh đề quan hệ & phân từ',
+ html:`
+<div class="card" style="--c:#0891b2">
+  <h3>1. Đại từ quan hệ: who, which, that, whose, where, when</h3>
+  <table>
+    <tr><th>Từ</th><th>Dùng cho</th><th>Ví dụ</th></tr>
+    <tr><td>who / that</td><td>người</td><td>The girl who sits next to me is from Hue. ${sp("The girl who sits next to me is from Hue.")}</td></tr>
+    <tr><td>which / that</td><td>vật, việc</td><td>The book which I borrowed was fascinating. ${sp("The book which I borrowed was fascinating.")}</td></tr>
+    <tr><td>whose</td><td>sở hữu</td><td>That is the student whose essay won a prize. ${sp("That is the student whose essay won a prize.")}</td></tr>
+    <tr><td>where / when</td><td>nơi chốn / thời gian</td><td>This is the café where we met. ${sp("This is the café where we met.")}</td></tr>
+  </table>
+  <div class="tip">💡 <b>Mệnh đề xác định</b> (không có dấu phẩy) cần thiết cho nghĩa câu. <b>Mệnh đề không xác định</b> (có dấu phẩy) bổ sung thông tin thêm, và không dùng <i>that</i>: My brother, who lives in Hanoi, is a pilot.</div>
+</div>
+<div class="card" style="--c:#4f46e5">
+  <h3>2. Rút gọn mệnh đề quan hệ</h3>
+  <ul>
+    <li>Mệnh đề chủ động → V-ing: The man who is standing by the door is my uncle. → The man standing by the door is my uncle. ${sp("The man standing by the door is my uncle.")}</li>
+    <li>Mệnh đề bị động → V3: The letter that was written last week is here. → The letter written last week is here. ${sp("The letter written last week is here.")}</li>
+  </ul>
+  <div class="warn">⚠️ Không rút gọn được khi mệnh đề không mang nghĩa chủ động hay bị động rõ ràng, hoặc khi cần nhấn mạnh thì. Hãy giữ nguyên đại từ quan hệ trong những trường hợp này.</div>
+</div>
+<div class="card" style="--c:#0891b2">
+  <h3>3. Phân từ: V-ing và V3 làm tính từ</h3>
+  <ul>
+    <li><b>V-ing</b> (gây ra cảm xúc): The film was boring. ↔ The boring film made me sleepy. ${sp("The boring film made me sleepy.")}</li>
+    <li><b>V3</b> (chịu tác động, cảm thấy): I was bored by the film. ${sp("I was bored by the film.")}</li>
+  </ul>
+</div>
+`,
+ quiz:[
+  {q:'The girl ____ sits next to me is from Hue.', opts:['who','which','whose'], a:0, exp:'Người nên dùng "who" (hoặc "that"). "which" chỉ vật, "whose" chỉ sự sở hữu.'},
+  {q:'This is the café ____ we first met.', opts:['where','which','who'], a:0, exp:'Nơi chốn dùng "where". Câu nghĩa là "đây là quán cà phê nơi chúng tôi gặp nhau lần đầu".'},
+  {q:'That is the student ____ essay won the national prize.', opts:['whose','who','which'], a:0, exp:'"whose" thể hiện sở hữu: bài luận của học sinh đó. Không dùng "who" vì không có sở hữu.'},
+  {q:'My brother, ____ lives in Hanoi, is a pilot.', opts:['who','that','which'], a:0, exp:'Mệnh đề không xác định (có dấu phẩy) không dùng "that". Đúng là "who" cho người.'},
+  {q:'The man ____ by the door is my uncle.', opts:['standing','stood','to stand'], a:0, exp:'Mệnh đề chủ động "who is standing" được rút gọn thành V-ing: standing.'},
+  {q:'The letter ____ last week is still on the table.', opts:['written','writing','to write'], a:0, exp:'Mệnh đề bị động "that was written" được rút gọn thành V3: written.'},
+  {q:'I was ____ by the long film. It was too long for me.', opts:['bored','boring','bore'], a:0, exp:'Người cảm thấy chán thì dùng tính từ V3: bored. "boring" dùng cho thứ gây chán.'},
+  {q:'The results ____ on Friday were very surprising.', opts:['announced','announcing','to announce'], a:0, exp:'Đây là bị động: kết quả được công bố, nên dùng V3 rút gọn: announced.'}
+ ],
+ groups:[]
+},
+{
+ id:'u24', tab:'Unit 24 · Giải trí', c:'#db2777', c2:'#f59e0b', icons:'🎬 🎭 🎵 🍿',
+ kind:'Từ vựng', title:'Giải trí & nghệ thuật',
+ html:`<div class="card" style="--c:#db2777"><h3>Cách học bài này</h3>
+ <p>Chủ đề giải trí có nhiều từ gần nghĩa về phim, nhạc và sân khấu. Hãy chú ý các cặp như <i>audience / crowd</i> hay <i>cast / character</i>. Bấm 🔊 để nghe giọng Anh–Mỹ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#db2777', rows:[
+   ['audience / crowd','audience: khán giả (đang theo dõi một buổi biểu diễn, trình chiếu); crowd: đám đông (nói chung, không nhất thiết đang xem)','The audience clapped after the song. A huge crowd gathered outside the stadium.','👏'],
+   ['cast / character','cast: dàn diễn viên; character: nhân vật trong phim hoặc truyện','The cast of the musical is very talented. The main character is a clever detective.','🎭'],
+   ['scene / stage / set','scene: một cảnh trong phim hoặc vở kịch; stage: sân khấu; set: bối cảnh dựng cho cảnh quay','The final scene made everyone cry. The actors walked onto the stage. The set looked like a forest.','🎬'],
+   ['album / record / single','album: tuyển tập nhiều bài hát; record: đĩa hát, hoặc kỷ lục; single: một bài hát được phát hành riêng','Her new album has twelve songs. He broke the school record. The single reached the top of the charts.','💿'],
+   ['gallery / museum / exhibition','gallery: phòng trưng bày tranh nghệ thuật; museum: bảo tàng lưu giữ hiện vật lịch sử; exhibition: cuộc triển lãm','We visited an art gallery downtown. The history museum has ancient coins. The photo exhibition opens tomorrow.','🖼️'],
+   ['review / critic / performance','review: bài đánh giá; critic: nhà phê bình; performance: buổi biểu diễn','The review praised the acting. The critic loved the performance.','⭐'],
+   ['show / programme / channel','show: chương trình giải trí hoặc buổi biểu diễn; programme: chương trình (phát sóng, Anh); channel: kênh truyền hình','The talk show is very funny. My favourite programme starts at nine. Switch to channel five.','📺']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#f59e0b', rows:[
+   ['turn up','xuất hiện, đến','Only ten people turned up for the concert.','🎟️'],
+   ['put on','trình diễn, tổ chức (buổi diễn)','The school put on a play about history.','🎪'],
+   ['sit through','ngồi xem đến hết','We had to sit through a very long film.','🪑'],
+   ['tune in','bật (kênh, chương trình) để xem hoặc nghe','Tune in to the radio at seven.','📻'],
+   ['wind up','kết thúc ở một nơi, hoặc cuối cùng thành','We wound up at a jazz bar after the show.','🎷']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#0ea5e9', rows:[
+   ['go to the cinema','đi xem phim','Let\'s go to the cinema on Saturday.','🎟️'],
+   ['watch a film','xem phim','We watched a funny film last night.','🍿'],
+   ['play a role','đóng vai','She played a role in the school play.','🎭'],
+   ['a box office hit','phim ăn khách','The movie became a box office hit.','💰'],
+   ['listen to music','nghe nhạc','I listen to music while I study.','🎧'],
+   ['a live performance','buổi biểu diễn trực tiếp','The live performance was unforgettable.','🎤']
+  ]}
+ ],
+ quiz:[
+  {q:'The ____ clapped loudly after the final song.', opts:['audience','crowd','cast'], a:0, exp:'"audience" là khán giả đang theo dõi buổi biểu diễn, đúng với ngữ cảnh vỗ tay sau bài hát.'},
+  {q:'The ____ of the musical is very talented.', opts:['cast','character','scene'], a:0, exp:'"cast" là dàn diễn viên. "character" là một nhân vật riêng lẻ.'},
+  {q:'Her new ____ has twelve songs on it.', opts:['album','single','gallery'], a:0, exp:'"album" là tuyển tập nhiều bài hát. "single" là một bài riêng lẻ.'},
+  {q:'Only a few people ____ for the first show.', opts:['turned up','put on','tuned in'], a:0, exp:'"turn up" nghĩa là xuất hiện, đến nơi. Đúng ngữ cảnh chỉ ít người có mặt.'},
+  {q:'The school ____ a play about the history of our town.', opts:['put on','sat through','wound up'], a:0, exp:'"put on" nghĩa là trình diễn, tổ chức buổi diễn.'},
+  {q:'I like to ____ to music while I do my homework.', opts:['listen','hear','look'], a:0, exp:'"listen to music" là nghe nhạc có chủ đích. "hear" chỉ đơn giản là nghe thấy.'},
+  {q:'The film became a ____ hit, earning millions in its first week.', a:'box office', alts:['box-office'], exp:'Cụm "box office hit" nghĩa là phim ăn khách, có doanh thu cao.'},
+  {q:'The ____ praised the actor for his powerful performance. (Chọn người viết bài phê bình)', opts:['critic','audience','cast'], a:0, exp:'"critic" là nhà phê bình, người viết đánh giá nghệ thuật.'}
+ ],
+ groups:[]
+},
+{
+ id:'u25', tab:'Unit 25 · Ước & tương phản', c:'#9333ea', c2:'#ec4899', icons:'🌠 💭 ⚖️ 🔮',
+ kind:'Ngữ pháp', title:'Điều không có thật ở quá khứ, ước muốn & cấu trúc tương phản',
+ html:`
+<div class="pills">
+  <span class="pill" style="background:#9333ea">wish + quá khứ đơn</span>
+  <span class="pill" style="background:#ec4899">wish + quá khứ hoàn thành</span>
+  <span class="pill" style="background:#f59e0b">as if / as though</span>
+  <span class="pill" style="background:#0ea5e9">although / despite</span>
+</div>
+<div class="card" style="--c:#9333ea">
+  <h3>1. Ước muốn với wish</h3>
+  <ul>
+    <li><b>wish + quá khứ đơn</b> (ước điều không đúng ở hiện tại): I wish I had more free time. (Ước gì tôi có nhiều thời gian rảnh hơn.) ${sp("I wish I had more free time.")}</li>
+    <li><b>wish + quá khứ hoàn thành</b> (tiếc điều đã xảy ra hoặc không xảy ra trong quá khứ): I wish I had listened to my mum. (Ước gì tôi đã nghe lời mẹ.) ${sp("I wish I had listened to my mum.")}</li>
+    <li><b>wish + would</b> (mong người khác thay đổi hoặc một việc nào đó xảy ra): I wish it would stop raining. ${sp("I wish it would stop raining.")}</li>
+  </ul>
+  <div class="tip">💡 Với <b>wish</b> và <b>if only</b>, dùng <b>were</b> cho mọi chủ ngữ: <i>I wish I were taller.</i> Ngoài ra, <i>If only</i> nhấn mạnh cảm xúc hơn: <i>If only I had more time!</i> ${sp("If only I had more time!")}</div>
+</div>
+<div class="card" style="--c:#f59e0b">
+  <h3>2. As if, as though</h3>
+  <ul>
+    <li>She talks as if she knew everything. (Cô ấy nói như thể biết hết mọi thứ.) ${sp("She talks as if she knew everything.")}</li>
+    <li>He looked as though he had seen a ghost. (Anh ấy trông như thể vừa thấy ma.) ${sp("He looked as though he had seen a ghost.")}</li>
+  </ul>
+  <div class="tip">💡 Sau <i>as if / as though</i> dùng quá khứ đơn để nói điều không có thật ở hiện tại, và quá khứ hoàn thành để nói điều không có thật trong quá khứ.</div>
+</div>
+<div class="card" style="--c:#0ea5e9">
+  <h3>3. Tương phản: although, though, despite, in spite of, however</h3>
+  <table>
+    <tr><th>Cấu trúc</th><th>Cách dùng</th><th>Ví dụ</th></tr>
+    <tr><td>although / though / even though + S + V</td><td>mệnh đề đầy đủ</td><td>Although it was raining, we went out. ${sp("Although it was raining, we went out.")}</td></tr>
+    <tr><td>despite / in spite of + V-ing / danh từ</td><td>cụm danh từ hoặc V-ing</td><td>Despite being tired, she finished the race. ${sp("Despite being tired, she finished the race.")}</td></tr>
+    <tr><td>despite / in spite of + the fact that + S + V</td><td>mệnh đề đầy đủ</td><td>In spite of the fact that he studied hard, he failed. ${sp("In spite of the fact that he studied hard, he failed.")}</td></tr>
+    <tr><td>However, + S + V</td><td>đứng đầu câu, ngăn cách bằng dấu phẩy</td><td>The road was closed. However, we found another way. ${sp("The road was closed. However, we found another way.")}</td></tr>
+  </table>
+  <div class="warn">⚠️ Không dùng <b>although</b> và <b>but</b> trong cùng một câu. Sai: <s>Although it was late, but we kept talking.</s> → Đúng: <b>Although it was late, we kept talking.</b></div>
+</div>
+`,
+ quiz:[
+  {q:'I wish I ____ more free time. (Điều không có thật ở hiện tại)', opts:['had','have','would have'], a:0, exp:'Ước muốn về hiện tại dùng quá khứ đơn: wish I had. Đây là điều chưa xảy ra, không phải việc đã xảy ra.'},
+  {q:'I wish I ____ to my mum. I made a big mistake. (Tiếc việc đã xảy ra trong quá khứ)', opts:['had listened','listened','would listen'], a:0, exp:'Tiếc điều đã xảy ra trong quá khứ dùng quá khứ hoàn thành: had listened.'},
+  {q:'If only it ____ stop raining. (Mong một việc thay đổi)', opts:['would','will','did'], a:0, exp:'Sau "wish" hoặc "if only" để mong một việc thay đổi, dùng would + V.'},
+  {q:'She talks as if she ____ everything about the world.', opts:['knew','knows','will know'], a:0, exp:'"as if" + quá khứ đơn để nói về điều không có thật ở hiện tại: as if she knew.'},
+  {q:'____ it was raining heavily, we went for a walk.', opts:['Although','Despite','However'], a:0, exp:'"although" đi với mệnh đề đầy đủ (S + V). "despite" đi với V-ing hoặc danh từ, không đi với mệnh đề.'},
+  {q:'Despite ____ very tired, she finished the marathon.', opts:['being','was','to be'], a:0, exp:'"despite" đi với V-ing: despite being tired.'},
+  {q:'The road was closed. ____, we found another way to the city.', opts:['However','Although','Despite'], a:0, exp:'"However" đứng đầu câu để nối ý đối lập, có dấu phẩy sau. Đây là trạng từ, không phải liên từ.'},
+  {q:'Which sentence is correct?', opts:['Although he studied hard, he failed the exam.','Although he studied hard, but he failed the exam.','Despite he studied hard, he failed the exam.'], a:0, exp:'"Although" đi với mệnh đề đầy đủ và không đi kèm "but" trong cùng câu. Cũng không dùng "despite" trước một mệnh đề có chủ ngữ và động từ.'}
+ ],
+ groups:[]
+},
+{
+ id:'u26', tab:'Unit 26 · Thời trang & thiết kế', c:'#be185d', c2:'#7c3aed', icons:'👗 👠 🧵 🎨',
+ kind:'Từ vựng', title:'Thời trang & thiết kế',
+ html:`<div class="card" style="--c:#be185d"><h3>Cách học bài này</h3>
+ <p>Chủ đề thời trang có nhiều từ mô tả chất liệu, kiểu dáng và màu sắc. Hãy chú ý các cặp như <i>fit / suit</i> và <i>cotton / wool</i>. Bấm 🔊 để nghe giọng Anh–Mỹ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#be185d', rows:[
+   ['fit / suit','fit: vừa, khớp kích cỡ; suit: hợp với ai đó (về kiểu dáng, màu sắc)','These trousers fit me perfectly. That blue colour suits you.','📏'],
+   ['wear / dress / put on','wear: mặc (đang mặc, đã mặc); dress: mặc đồ (thường là hành động mặc, hoặc ăn mặc); put on: mặc vào (hành động)','She always wears black. He dressed quickly for the party. Put on your coat, it is cold outside.','👚'],
+   ['cotton / wool / silk','cotton: vải bông; wool: len; silk: lụa','This shirt is made of soft cotton. The winter scarf is pure wool. Silk is very smooth.','🧶'],
+   ['pattern / design / style','pattern: hoạ tiết (lặp lại); design: thiết kế (ý tưởng và cách làm); style: phong cách','The dress has a floral pattern. The designer created a new design for the jacket. Her style is simple and elegant.','🎨'],
+   ['fashionable / trendy / stylish','fashionable: đang thịnh hành; trendy: hợp mốt, theo xu hướng (thân mật); stylish: có gu, sang trọng','Long coats are fashionable this winter. Her trendy sneakers are very popular. He always looks stylish.','✨'],
+   ['tight / loose / baggy','tight: bó sát; loose: rộng, lỏng; baggy: rộng thùng thình','These jeans are too tight for me. The loose shirt is very comfortable. He likes baggy trousers.','👖'],
+   ['jewellery / jewelry','jewellery: đồ trang sức (Anh); jewelry: đồ trang sức (Mỹ)','She wears gold jewelry to every party.','💍'],
+   ['second-hand / vintage','second-hand: đồ đã qua sử dụng; vintage: đồ cổ điển, có giá trị về thời gian','I bought a second-hand bag at the market. This vintage dress is from the 1960s.','👜']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#7c3aed', rows:[
+   ['try on','thử quần áo','I tried on three dresses before I chose one.','👗'],
+   ['take off','cởi (quần áo, giày)','Please take off your shoes at the door.','👟'],
+   ['dress up','ăn mặc đẹp, diện đồ đẹp','We dressed up for the wedding.','🎀'],
+   ['go with','hợp với (màu, kiểu dáng)','This tie goes with your suit.','🤍'],
+   ['wear out','mòn, dùng đến rách','The shoes wore out after one year.','🥾']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#f59e0b', rows:[
+   ['follow a trend','theo một xu hướng','Young people often follow the latest trend.','📈'],
+   ['go out of fashion','không còn thịnh hành','Flared jeans went out of fashion years ago.','📉'],
+   ['a designer label','nhãn hiệu thiết kế','She only buys clothes with a designer label.','🏷️'],
+   ['a matching set','bộ đồ đồng bộ','He wore a matching set of hat and scarf.','🧣'],
+   ['keep up with the latest fashion','theo kịp thời trang mới nhất','It is hard to keep up with the latest fashion.','🕶️']
+  ]}
+ ],
+ quiz:[
+  {q:'These shoes don\'t ____ me. They are too big.', opts:['fit','suit','wear'], a:0, exp:'"fit" nghĩa là vừa kích cỡ. Giày quá to thì không vừa.'},
+  {q:'That bright green jacket really ____ you.', opts:['suits','fits','dresses'], a:0, exp:'"suit" nghĩa là hợp với ai đó về màu sắc, kiểu dáng.'},
+  {q:'This scarf is made of pure ____, so it is very warm.', opts:['wool','cotton','silk'], a:0, exp:'Len (wool) giữ ấm tốt, phù hợp với khăn quàng mùa đông.'},
+  {q:'The dress has a beautiful flower ____ on the front.', opts:['pattern','design','style'], a:0, exp:'"pattern" là hoạ tiết lặp lại trên vải. "design" là thiết kế nói chung.'},
+  {q:'Your jacket is too ____. It is hard to move in it.', opts:['tight','baggy','vintage'], a:0, exp:'"tight" nghĩa là bó sát, gây khó chịu khi cử động.'},
+  {q:'I found a ____ coat at the market for only ten dollars.', opts:['second-hand','fashionable','designer'], a:0, exp:'"second-hand" là đồ đã có người dùng. Giá rẻ phù hợp với đồ đã qua sử dụng.'},
+  {q:'The tie ____ your shirt very well. Wear it to the meeting.', opts:['goes with','takes off','dresses up'], a:0, exp:'"go with" nghĩa là hợp với (màu, kiểu dáng) đồ khác.'},
+  {q:'Please ____ your shoes before you enter the house.', opts:['take off','try on','wear out'], a:0, exp:'"take off" là cởi quần áo, giày. Đây là hành động cởi giày khi vào nhà.'}
+ ],
+ groups:[]
+},
+{
+ id:'u27', tab:'Unit 27 · Đảo ngữ & sở hữu', c:'#0d9488', c2:'#2563eb', icons:'🔄 🔑 🏷️ 📐',
+ kind:'Ngữ pháp', title:'Đảo ngữ với trạng từ phủ định & đại từ sở hữu',
+ html:`
+<div class="card" style="--c:#0d9488">
+  <h3>1. Đảo ngữ với trạng từ phủ định</h3>
+  <p>Khi một trạng từ mang nghĩa phủ định đứng đầu câu để nhấn mạnh, ta đảo trợ động từ lên trước chủ ngữ.</p>
+  <ul>
+    <li><b>Never</b>: Never have I seen such a beautiful sunset. (Chưa bao giờ tôi thấy hoàng hôn đẹp như vậy.) ${sp("Never have I seen such a beautiful sunset.")}</li>
+    <li><b>Rarely / seldom</b>: Rarely does he complain about the weather. ${sp("Rarely does he complain about the weather.")}</li>
+    <li><b>Not only ... but also</b>: Not only did she sing, but she also danced. ${sp("Not only did she sing, but she also danced.")}</li>
+    <li><b>No sooner ... than</b>: No sooner had we arrived than it started to rain. ${sp("No sooner had we arrived than it started to rain.")}</li>
+    <li><b>Hardly / scarcely ... when</b>: Hardly had I sat down when the phone rang. ${sp("Hardly had I sat down when the phone rang.")}</li>
+  </ul>
+  <div class="tip">💡 Với thì hiện tại đơn và quá khứ đơn, dùng <b>do / does / did</b> để đảo: <i>Seldom does she visit us.</i> Với thì hoàn thành, đảo <b>have / had</b>.</div>
+  <div class="warn">⚠️ Không đảo ngữ khi trạng từ không đứng đầu câu. Sai: <s>I have never seen such a sunset.</s> → Đây là câu bình thường, không cần đảo.</div>
+</div>
+<div class="card" style="--c:#2563eb">
+  <h3>2. Đại từ sở hữu và sở hữu kép</h3>
+  <table>
+    <tr><th>Tính từ sở hữu</th><th>Đại từ sở hữu</th></tr>
+    <tr><td>my / your / his / her / its / our / their</td><td>mine / yours / his / hers / its / ours / theirs</td></tr>
+  </table>
+  <ul>
+    <li>This bag is mine, not yours. ${sp("This bag is mine, not yours.")}</li>
+    <li>Sở hữu kép (a / an / some / this ... + danh từ + of + đại từ sở hữu): He is a friend of mine. (Anh ấy là một người bạn của tôi.) ${sp("He is a friend of mine.")}</li>
+  </ul>
+  <div class="warn">⚠️ Không dùng "of" với sở hữu kép khi nói về một thứ duy nhất, hoặc khi chỉ có một người là bạn. Sai: <s>a friend of my</s> → Đúng: <b>a friend of mine</b>.</div>
+</div>
+`,
+ quiz:[
+  {q:'____ have I seen such a beautiful sunset.', opts:['Never','Ever','Always'], a:0, exp:'"Never" đứng đầu câu cần đảo trợ động từ: Never have I seen. "Ever" và "always" không mang nghĩa phủ định nên không đảo ngữ.'},
+  {q:'Rarely ____ he complain about the weather.', opts:['does','is','has'], a:0, exp:'Với hiện tại đơn, đảo ngữ dùng do/does: Rarely does he complain.'},
+  {q:'Not only ____ she sing, but she also danced.', opts:['did','does','was'], a:0, exp:'Quá khứ đơn đảo ngữ dùng "did": Not only did she sing.'},
+  {q:'No sooner ____ we arrived ____ it started to rain.', opts:['had / than','did / than','had / when'], a:0, exp:'Cấu trúc "No sooner had + S + V3 + than + S + V" dùng "than", không dùng "when".'},
+  {q:'Hardly ____ I sat down when the phone rang.', opts:['had','did','was'], a:0, exp:'"Hardly" đứng đầu câu với quá khứ hoàn thành: Hardly had I sat down.'},
+  {q:'This book is ____, not yours. I bought it last week.', opts:['mine','my','me'], a:0, exp:'"mine" là đại từ sở hữu, đứng một mình thay cho "my book".'},
+  {q:'He is a friend of ____. We met at university.', opts:['mine','my','me'], a:0, exp:'Sở hữu kép dùng đại từ sở hữu sau "of": a friend of mine.'},
+  {q:'Is this bag ____? I think it belongs to my sister.', opts:['hers','her','she'], a:0, exp:'"hers" là đại từ sở hữu, thay cho "her bag". "her" là tính từ sở hữu, cần danh từ đi sau.'}
+ ],
+ groups:[]
+},
+{
+ id:'u28', tab:'Unit 28 · Công việc & kinh doanh', c:'#1d4ed8', c2:'#047857', icons:'💼 📊 🤝 🏢',
+ kind:'Từ vựng', title:'Công việc & kinh doanh',
+ html:`<div class="card" style="--c:#1d4ed8"><h3>Cách học bài này</h3>
+ <p>Chủ đề công việc có nhiều từ về nghề nghiệp, công ty và việc tuyển dụng. Chú ý các cặp như <i>job / work / career</i> và <i>employer / employee</i>. Bấm 🔊 để nghe giọng Anh–Mỹ.</p></div>`,
+ groups:[
+  {title:'A. Từ dễ nhầm', c:'#1d4ed8', rows:[
+   ['job / work / career','job: công việc cụ thể (một vị trí); work: công việc nói chung, hoặc nơi làm việc; career: sự nghiệp, con đường phát triển lâu dài','She got a job at a bank. I finished my work early. He plans a career in medicine.','💼'],
+   ['employer / employee','employer: người sử dụng lao động, chủ; employee: nhân viên, người làm thuê','My employer gave me a bonus. Every employee must wear a badge.','🧑‍💼'],
+   ['salary / wage / pay','salary: lương tháng (thường cố định, nhân viên văn phòng); wage: tiền công (thường tính theo giờ hoặc ngày); pay: tiền lương nói chung','She earns a monthly salary. He is paid an hourly wage. The pay was delayed this month.','💵'],
+   ['company / business / firm','company: công ty; business: hoạt động kinh doanh nói chung; firm: công ty (thường là dịch vụ, luật, tài chính)','The company hires many engineers. Small business is growing fast. The law firm has twenty lawyers.','🏢'],
+   ['apply / apply for','apply: nộp hồ sơ (không cần giới từ với nơi nộp); apply for: nộp đơn xin một vị trí cụ thể','I applied to three universities. She applied for the marketing job.','📝'],
+   ['meeting / appointment','meeting: cuộc họp (nhiều người, thường trong công việc); appointment: cuộc hẹn đã sắp xếp với một người hay một nơi','The team meeting starts at ten. I have a dentist appointment on Monday.','📅'],
+   ['manager / director / boss','manager: quản lý (cấp trung, phụ trách bộ phận); director: giám đốc (cấp cao, phụ trách công ty hoặc cả khối); boss: sếp (cách gọi thân mật)','The manager approves all leave requests. The director announced the new plan. My boss is very supportive.','👔'],
+   ['profit / income','profit: lợi nhuận (thu về trừ đi chi phí); income: thu nhập (tiền nhận được)','The company made a large profit this year. Her monthly income is stable.','📈']
+  ]},
+  {title:'B. Cụm động từ (phrasal verbs)', c:'#047857', rows:[
+   ['take on','tuyển, nhận thêm (nhân viên); nhận làm việc','The shop is taking on five new staff.','🧑‍🤝‍🧑'],
+   ['lay off','sa thải (vì lý do kinh tế)','The factory laid off fifty workers last year.','📉'],
+   ['set up','thành lập (công ty, tổ chức)','She set up her own design company.','🚀'],
+   ['work out','tính toán, tìm ra kết quả','We worked out the budget for the project.','🧮'],
+   ['deal with','giải quyết, xử lý','The manager dealt with the complaint quickly.','🛎️'],
+   ['take over','tiếp quản, nắm quyền điều hành','A larger firm took over the company.','🤝']
+  ]},
+  {title:'C. Cụm kết hợp từ (collocations)', c:'#0ea5e9', rows:[
+   ['make a profit','có lãi','The shop made a profit after the first month.','💰'],
+   ['run a business','điều hành một doanh nghiệp','He runs a small business selling coffee.','☕'],
+   ['meet a deadline','kịp hạn chót','We must meet the deadline for the report.','⏰'],
+   ['attend an interview','tham gia buổi phỏng vấn','She attended an interview for the job on Friday.','🎤'],
+   ['work overtime','làm thêm giờ','He often works overtime during busy seasons.','🌙'],
+   ['get promoted','được thăng chức','After two years, she got promoted to team leader.','🏅']
+  ]},
+  {title:'D. Cấu tạo từ', c:'#7c3aed', rows:[
+   ['employ → employer / employee / employment','thuê → chủ / nhân viên / việc làm','The employment rate rose this year.','📊'],
+   ['manage → manager / management','quản lý → người quản lý / ban quản lý','The management team agreed to the plan.','🗂️'],
+   ['succeed → success / successful','thành công → sự thành công / thành công','Her success came after years of effort.','🏆'],
+   ['produce → product / production / productive','sản xuất → sản phẩm / sản xuất / năng suất','The production line makes new products every day.','🏭']
+  ]}
+ ],
+ quiz:[
+  {q:'She has been working hard to build a long-term ____ in medicine. (Chọn từ chỉ sự nghiệp lâu dài)', opts:['career','job','work'], a:0, exp:'"career" là sự nghiệp lâu dài. "job" là một vị trí cụ thể, "work" là công việc nói chung.'},
+  {q:'My ____ gives all employees a bonus at the end of the year.', opts:['employer','employee','employment'], a:0, exp:'"employer" là người thuê lao động. "employee" là người làm thuê.'},
+  {q:'He is paid an hourly ____, so his money depends on the hours he works.', opts:['wage','salary','profit'], a:0, exp:'"wage" là tiền công tính theo giờ hoặc ngày. "salary" thường là lương cố định theo tháng.'},
+  {q:'I ____ for a job as a marketing assistant last week.', opts:['applied for','applied','applied to for'], a:0, exp:'"apply for" nghĩa là nộp đơn xin một vị trí cụ thể.'},
+  {q:'The ____ starts at ten o\'clock, so please be on time.', opts:['meeting','appointment','profit'], a:0, exp:'"meeting" là cuộc họp nhóm trong công việc.'},
+  {q:'The factory had to ____ fifty workers because it lost money.', opts:['lay off','take on','set up'], a:0, exp:'"lay off" là sa thải vì lý do kinh tế. "take on" là tuyển thêm người.'},
+  {q:'We must ____ the deadline, so we will work late tonight.', opts:['meet','make','attend'], a:0, exp:'Cụm cố định là "meet a deadline" (kịp hạn chót).'},
+  {q:'After two years in the company, she got ____ to team leader.', a:'promoted', alts:[], exp:'"get promoted" là được thăng chức. Dạng đúng trong câu là "promoted".'}
+ ],
+ groups:[]
+},
+{
+ id:'pt1', tab:'Kiểm tra 1 · Unit 1–14', c:'#7c2d12', c2:'#f59e0b', icons:'📝 🏅 ✅ 🎯',
+ kind:'Ôn tập', title:'Bài kiểm tra tổng hợp 1 (Unit 1–14)',
+ html:`<div class="card" style="--c:#7c2d12"><h3>Hướng dẫn</h3>
+ <p>Bài kiểm tra gồm 14 câu, bao phủ ngữ pháp và từ vựng từ Unit 1 đến Unit 14. Em làm lần lượt, không xem lại phần lý thuyết, rồi bấm <b>Kiểm tra</b>. Đạt từ 80% trở lên sẽ nhận 🏅 cho bài kiểm tra này.</p></div>`,
+ groups:[],
+ quiz:[
+  {q:'Look! The baby ____ (sleep) in the cot.', a:'is sleeping', alts:['sleeping'], exp:'Hành động đang diễn ra ngay lúc nói → hiện tại tiếp diễn: is sleeping.'},
+  {q:'We ____ our grandparents every Sunday.', opts:['visit','are visiting','have visited'], a:0, exp:'Thói quen lặp lại mỗi Chủ nhật → hiện tại đơn: visit.'},
+  {q:'I ____ the answer yet. Can you help me?', opts:['haven\'t found','don\'t find','am not finding'], a:0, exp:'"yet" đi với hiện tại hoàn thành phủ định: haven\'t found.'},
+  {q:'While I ____ the dishes, the phone rang.', opts:['was washing','washed','had washed'], a:0, exp:'Hành động đang diễn ra (was washing) bị hành động ngắn (rang) xen vào → quá khứ tiếp diễn.'},
+  {q:'By the time we arrived, the film ____.', opts:['had already started','already started','was starting'], a:0, exp:'Hành động xảy ra trước một mốc quá khứ (By the time we arrived) → quá khứ hoàn thành: had already started.'},
+  {q:'I\'m used to ____ early on weekdays.', opts:['wake up','waking up','to wake up'], a:1, exp:'"be used to" + V-ing: used to waking up. Không dùng động từ nguyên mẫu sau "used to" trong nghĩa "đã quen".'},
+  {q:'If I ____ you, I would take the job.', opts:['were','was','am'], a:0, exp:'Điều kiện loại 2, dùng "were" với "I" trong câu giả định: If I were you.'},
+  {q:'The more you read, ____ you learn.', opts:['the more','the most','more'], a:0, exp:'Cấu trúc "The more..., the more..." là càng... càng...'},
+  {q:'He is ____ than his brother, but they are the same age.', a:'taller', alts:['more tall'], exp:'Tính từ ngắn "tall" dạng so sánh hơn là "taller". Đây là so sánh hơn của tính từ ngắn.'},
+  {q:'Cars ____ in this factory every day.', opts:['are made','make','are making'], a:0, exp:'Bị động hiện tại đơn: are made. Đối tượng được làm là xe hơi, nên dùng bị động.'},
+  {q:'The ____ of the flight was delayed by two hours.', opts:['departure','arrival','journey'], a:0, exp:'"departure" là giờ khởi hành. "arrival" là giờ đến nơi.'},
+  {q:'She ____ a lot of money on new clothes last month.', opts:['spent','paid','earned'], a:0, exp:'"spend money on something" là tiêu tiền vào việc gì.'},
+  {q:'You ____ wear a seatbelt. It is the law.', opts:['must','might','could'], a:0, exp:'"must" diễn tả nghĩa vụ bắt buộc, phù hợp với quy định pháp luật.'},
+  {q:'I ____ (never / see) snow before.', a:'have never seen', alts:['never have seen'], exp:'"never" đi với hiện tại hoàn thành để nói chưa từng trải nghiệm: have never seen.'}
+ ]
+},
+{
+ id:'pt2', tab:'Kiểm tra 2 · Unit 15–28', c:'#1e3a8a', c2:'#0ea5e9', icons:'📝 🏆 🎓 🧠',
+ kind:'Ôn tập', title:'Bài kiểm tra tổng hợp 2 (Unit 15–28)',
+ html:`<div class="card" style="--c:#1e3a8a"><h3>Hướng dẫn</h3>
+ <p>Bài kiểm tra gồm 14 câu, bao phủ ngữ pháp và từ vựng từ Unit 15 đến Unit 28. Em làm lần lượt, rồi bấm <b>Kiểm tra</b>. Đạt từ 80% trở lên sẽ nhận 🏅 cho bài kiểm tra này.</p></div>`,
+ groups:[],
+ quiz:[
+  {q:'The new bridge ____ next year.', opts:['will be opened','will open','is opening'], a:0, exp:'Bị động tương lai: will be + V3 (opened). Cây cầu là đối tượng được mở, nên dùng bị động.'},
+  {q:'I need to ____ my hair cut before the wedding.', opts:['get','make','do'], a:0, exp:'Cấu trúc nhờ bảo: get + tân ngữ + V3 (get my hair cut).'},
+  {q:'She gave ____ a beautiful present on my birthday.', opts:['me','to I','I'], a:0, exp:'Tân ngữ gián tiếp "me" đứng ngay sau động từ "gave": gave me a present.'},
+  {q:'I enjoy ____ in the sea on hot afternoons.', opts:['swimming','to swim','swim'], a:0, exp:'Sau "enjoy" dùng V-ing: enjoy swimming.'},
+  {q:'We had better ____ now, or we will miss the bus.', opts:['leave','to leave','leaving'], a:0, exp:'"had better" đi với động từ nguyên mẫu không "to": had better leave.'},
+  {q:'You have finished the report, ____?', opts:['haven\'t you','have you','didn\'t you'], a:0, exp:'Câu khẳng định với trợ động từ "have" dùng đuôi phủ định "haven\'t you".'},
+  {q:'The man ____ lives next door is a doctor.', opts:['who','which','whose'], a:0, exp:'Đại từ quan hệ chỉ người: who. "which" chỉ vật, "whose" chỉ sở hữu.'},
+  {q:'Never ____ such a good film in my life.', opts:['have I seen','I have seen','did I see'], a:0, exp:'Đảo ngữ với "Never" ở đầu câu: Never have I seen. Đảo trợ động từ "have" lên trước chủ ngữ.'},
+  {q:'He asked me ____ the station was.', opts:['where','what','which'], a:0, exp:'Câu hỏi tường thuật về nơi chốn dùng "where" với trật tự khẳng định: where the station was.'},
+  {q:'Please ____ the password safe. Don\'t share it with anyone.', opts:['keep','save','hold'], a:0, exp:'"keep" nghĩa là giữ kín, giữ an toàn. Đây là cách dùng phổ biến khi nói về mật khẩu.'},
+  {q:'This restaurant serves an excellent seafood ____. (Chọn món ăn)', opts:['dish','plate','course'], a:0, exp:'"dish" là món ăn. "plate" là cái đĩa, "course" là món trong bữa ăn có nhiều món.'},
+  {q:'The company had to ____ fifty workers last month because of the crisis.', opts:['lay off','take on','set up'], a:0, exp:'"lay off" nghĩa là sa thải vì lý do kinh tế.'},
+  {q:'I wish I ____ the answer yesterday. (Tiếc điều trong quá khứ)', a:'had known', alts:['had know'], exp:'Ước về điều không có thật trong quá khứ dùng quá khứ hoàn thành: had known.'},
+  {q:'If it ____ tomorrow, we will stay at home.', a:'rains', alts:['rain'], exp:'Điều kiện loại 1 (có thể xảy ra ở tương lai): if + hiện tại đơn, will + V. Đáp án là "rains".'}
+ ]
+},
+{
+ id:'ref', tab:'Phụ lục · Tra cứu', c:'#334155', c2:'#7c3aed', icons:'📖 🔤 🧭 🗂️',
+ kind:'Phụ lục', title:'Phụ lục tra cứu',
+ html:`
+<div class="card" style="--c:#334155">
+  <h3>1. Động từ bất quy tắc</h3>
+  <p>Các động từ này không thêm -ed ở quá khứ và quá khứ phân từ. Bấm 🔊 để nghe cách đọc từng dạng.</p>
+</div>`,
+ groups:[
+  {title:'Bảng động từ bất quy tắc thường gặp', c:'#334155', rows:[
+   ['be','was / were · been','I was tired after the match.','🧍'],
+   ['begin','began · begun','The class began at eight.','🎬'],
+   ['break','broke · broken','He broke his phone yesterday.','📱'],
+   ['bring','brought · brought','Please bring your notebook tomorrow.','🎒'],
+   ['build','built · built','They built a new school in the village.','🏫'],
+   ['buy','bought · bought','She bought a new bag last week.','👜'],
+   ['catch','caught · caught','We caught the last bus home.','🚌'],
+   ['choose','chose · chosen','I chose the blue dress.','👗'],
+   ['come','came · come','The guests came early.','🚪'],
+   ['do','did · done','What did you do last night?','🧹'],
+   ['draw','drew · drawn','The child drew a house and a tree.','🖍️'],
+   ['drink','drank · drunk','We drank fresh orange juice.','🥤'],
+   ['drive','drove · driven','My aunt drove us to the airport.','🚗'],
+   ['eat','ate · eaten','I have eaten three bananas today.','🍌'],
+   ['fall','fell · fallen','The leaves fell from the tree.','🍂'],
+   ['feel','felt · felt','I felt sick after the long ride.','🤢'],
+   ['find','found · found','I found my keys under the bed.','🔑'],
+   ['forget','forgot · forgotten','I forgot my umbrella at school.','☔'],
+   ['get','got · got / gotten','He got a letter this morning.','📬'],
+   ['give','gave · given','She gave me a book for my birthday.','🎁'],
+   ['go','went · gone','We went to the beach last summer.','🏖️'],
+   ['grow','grew · grown','The plants grew quickly in the sun.','🌱'],
+   ['have','had · had','We had a great time at the party.','🎉'],
+   ['hear','heard · heard','Did you hear the news?','👂'],
+   ['keep','kept · kept','Keep the receipt for the refund.','🧾'],
+   ['know','knew · known','I knew the answer all along.','🧠'],
+   ['leave','left · left','The train left the station on time.','🚆'],
+   ['lose','lost · lost','I lost my wallet on the bus.','👛'],
+   ['make','made · made','We made a cake for Mum.','🎂'],
+   ['meet','met · met','I met my best friend at school.','🤝'],
+   ['pay','paid · paid','They paid the bill in cash.','💵'],
+   ['put','put · put','Put the book on the shelf, please.','📚'],
+   ['read','read · read','She read the whole novel in two days.','📖'],
+   ['ride','rode · ridden','We rode our bikes to the lake.','🚴'],
+   ['run','ran · run','He ran five kilometres this morning.','🏃'],
+   ['say','said · said','He said that he was busy.','💬'],
+   ['see','saw · seen','Have you seen my glasses?','👓'],
+   ['sell','sold · sold','The shop sold all its bread by noon.','🥖'],
+   ['send','sent · sent','I sent the email an hour ago.','📧'],
+   ['sing','sang · sung','The children sang a song at the festival.','🎤'],
+   ['sit','sat · sat','We sat under the big tree.','🌳'],
+   ['sleep','slept · slept','The baby slept for three hours.','😴'],
+   ['speak','spoke · spoken','She spoke three languages at the meeting.','🗣️'],
+   ['spend','spent · spent','I spent two weeks in Da Nang.','🏨'],
+   ['swim','swam · swum','We swam in the lake all afternoon.','🏊'],
+   ['take','took · taken','She took a photo of the sunset.','📷'],
+   ['teach','taught · taught','My mother taught me to cook.','👩‍🍳'],
+   ['tell','told · told','He told me the good news.','📣'],
+   ['think','thought · thought','I thought the film was excellent.','💭'],
+   ['understand','understood · understood','Do you understand the rule now?','✅'],
+   ['wear','wore · worn','She wore a red dress to the party.','👚'],
+   ['win','won · won','Our team won the match by two goals.','🥇'],
+   ['write','wrote · written','He wrote a letter to his grandmother.','✍️']
+  ]}
+ ],
+ quiz:[
+  {q:'Yesterday, I ____ my favourite book in one evening. (read, quá khứ đơn)', a:'read', alts:[], exp:'"read" có dạng V1 và V2 giống nhau nhưng cách phát âm khác. Quá khứ là "read" đọc như /red/.'},
+  {q:'She has ____ three countries this year. (go, quá khứ phân từ)', opts:['gone','went','goed'], a:0, exp:'Quá khứ phân từ của "go" là "gone". "went" là quá khứ đơn, không dùng sau "has".'},
+  {q:'The children ____ a beautiful song at the concert. (sing, quá khứ đơn)', opts:['sang','sung','singed'], a:0, exp:'Quá khứ đơn của "sing" là "sang". "sung" là quá khứ phân từ, dùng sau "have/has".'},
+  {q:'He had ____ the window before the storm came. (break, quá khứ phân từ)', opts:['broken','broke','breaked'], a:0, exp:'Quá khứ phân từ của "break" là "broken". Dạng đúng sau "had" là V3.'}
+ ]
+},
+{
+ id:'ref2', tab:'Phụ lục · Giới từ & cụm từ', c:'#475569', c2:'#0f766e', icons:'🧭 🔗 🇺🇸 🇬🇧',
+ kind:'Phụ lục', title:'Phụ lục: giới từ, cụm động từ và Anh–Mỹ',
+ html:`
+<div class="card" style="--c:#475569">
+  <h3>1. Động từ + giới từ thường gặp</h3>
+  <table>
+    <tr><th>Cấu trúc</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+    <tr><td>depend on</td><td>phụ thuộc vào</td><td>The trip depends on the weather. ${sp("The trip depends on the weather.")}</td></tr>
+    <tr><td>apologise for</td><td>xin lỗi vì</td><td>She apologised for being late. ${sp("She apologised for being late.")}</td></tr>
+    <tr><td>complain about</td><td>phàn nàn về</td><td>They complained about the noise. ${sp("They complained about the noise.")}</td></tr>
+    <tr><td>listen to</td><td>nghe (có chú ý)</td><td>Listen to the teacher carefully. ${sp("Listen to the teacher carefully.")}</td></tr>
+    <tr><td>belong to</td><td>thuộc về</td><td>This pen belongs to me. ${sp("This pen belongs to me.")}</td></tr>
+    <tr><td>object to</td><td>phản đối</td><td>Do you object to this plan? ${sp("Do you object to this plan?")}</td></tr>
+  </table>
+</div>
+<div class="card" style="--c:#0f766e">
+  <h3>2. Tính từ + giới từ thường gặp</h3>
+  <table>
+    <tr><th>Cấu trúc</th><th>Nghĩa</th><th>Ví dụ</th></tr>
+    <tr><td>good at</td><td>giỏi về</td><td>He is good at drawing. ${sp("He is good at drawing.")}</td></tr>
+    <tr><td>afraid of</td><td>sợ</td><td>I am afraid of heights. ${sp("I am afraid of heights.")}</td></tr>
+    <tr><td>interested in</td><td>quan tâm đến</td><td>She is interested in history. ${sp("She is interested in history.")}</td></tr>
+    <tr><td>responsible for</td><td>chịu trách nhiệm về</td><td>He is responsible for the budget. ${sp("He is responsible for the budget.")}</td></tr>
+    <tr><td>proud of</td><td>tự hào về</td><td>We are proud of our team. ${sp("We are proud of our team.")}</td></tr>
+  </table>
+</div>
+<div class="card" style="--c:#2563eb">
+  <h3>3. Cụm động từ thông dụng</h3>
+  <ul>
+    <li><b>look forward to</b> + V-ing: mong chờ việc gì. I look forward to meeting you. ${sp("I look forward to meeting you.")}</li>
+    <li><b>put up with</b>: chịu đựng. I can't put up with this noise. ${sp("I can't put up with this noise.")}</li>
+    <li><b>get along with</b>: hoà thuận với ai. She gets along with everyone. ${sp("She gets along with everyone.")}</li>
+    <li><b>come up with</b>: nảy ra (ý tưởng). They came up with a clever plan. ${sp("They came up with a clever plan.")}</li>
+  </ul>
+</div>
+<div class="card" style="--c:#f97316">
+  <h3>4. Anh–Mỹ: một số khác biệt thường gặp</h3>
+  <table>
+    <tr><th>Anh (UK)</th><th>Mỹ (US)</th></tr>
+    <tr><td>flat</td><td>apartment</td></tr>
+    <tr><td>lift</td><td>elevator</td></tr>
+    <tr><td>petrol</td><td>gas / gasoline</td></tr>
+    <tr><td>holiday</td><td>vacation</td></tr>
+    <tr><td>autumn</td><td>fall</td></tr>
+    <tr><td>queue</td><td>line</td></tr>
+    <tr><td>colour / favourite</td><td>color / favorite</td></tr>
+    <tr><td>programme (TV)</td><td>program</td></tr>
+  </table>
+  <div class="tip">💡 Cả hai cách đều đúng. Điều quan trọng là giữ nhất quán trong một bài viết.</div>
+</div>
+`,
+ groups:[],
+ quiz:[
+  {q:'The trip ____ the weather. (Chọn giới từ đúng)', opts:['depends on','depends at','depends for'], a:0, exp:'"depend on" nghĩa là phụ thuộc vào.'},
+  {q:'He is ____ at drawing portraits.', opts:['good','well','nice'], a:0, exp:'Cấu trúc "good at" nghĩa là giỏi về việc gì.'},
+  {q:'I look forward ____ hearing from you.', opts:['to','for','at'], a:0, exp:'"look forward to" đi với V-ing: to hearing.'},
+  {q:'Our flat is on the third floor. In American English, we would say it is in an ____.', a:'apartment', alts:[], exp:'"flat" (Anh) tương đương với "apartment" (Mỹ).'}
+ ]
+},
+{
+ id:'mock1', tab:'📋 Bài thi B2 #1', c:'#1e3a8a', c2:'#0ea5e9', icons:'📋 ⏱️ 🧠 🏆',
+ kind:'Bài thi', title:'Bài thi thử B2 #1 (tự luyện)',
+ html:`
+<div class="card" style="--c:#1e3a8a"><h3>Hướng dẫn làm bài</h3>
+ <ul>
+  <li>Thời gian gợi ý: <b>30 phút</b>. Làm lần lượt, không xem lại bài trước khi làm xong.</li>
+  <li>Bài gồm 4 phần: <b>Ngữ pháp & từ vựng</b> (câu 1–6), <b>Đọc hiểu</b> (câu 7–10), <b>Cấu tạo từ</b> (câu 11–14), và <b>Từ vựng</b> (câu 15).</li>
+  <li>Đọc đoạn văn dưới đây để trả lời câu 7–10. Sau khi làm xong, bấm <b>Kiểm tra bài làm</b> ở tab ✏️ Bài tập.</li>
+ </ul>
+</div>
+<div class="card" style="--c:#0ea5e9"><h3>📖 Đoạn văn (câu 7–10)</h3>
+ <div class="formula" style="font-family:inherit;font-size:1rem;line-height:1.8">Last Saturday, Minh and his cousins visited the night market in Da Nang. They arrived early because they had heard that the best seafood sold out quickly. Although the market was crowded, the staff were friendly and patient. Minh bought a small wooden boat as a gift for his little sister, and his cousin tried on a traditional shirt. Before they left, they agreed to come back next month to try the desserts.</div>
+ ${sp("Last Saturday, Minh and his cousins visited the night market in Da Nang.")}
+</div>`,
+ groups:[],
+ quiz:[
+  {q:'[Phần 1 · Ngữ pháp] The museum ____ at nine every morning. (open, hiện tại đơn)', a:'opens', alts:[], exp:'Lịch mở cửa hằng ngày là thói quen, dùng hiện tại đơn. Chủ ngữ "the museum" số ít nên thêm -s: opens.'},
+  {q:'[Phần 1 · Ngữ pháp] The report ____ by the manager next week.', opts:['will be checked','will check','is checking'], a:0, exp:'Việc được kiểm tra vào tuần sau là bị động tương lai: will be + V3 (checked).'},
+  {q:'[Phần 1 · Ngữ pháp] She ____ in London since 2010.', opts:['has lived','lived','was living'], a:0, exp:'"since 2010" và việc vẫn tiếp tục đến nay → hiện tại hoàn thành: has lived.'},
+  {q:'[Phần 1 · Ngữ pháp] ____ the rain, we enjoyed the trip.', opts:['Despite','Although','However'], a:0, exp:'"Despite" đi với danh từ hoặc V-ing (the rain), không đi với mệnh đề. "Although" phải đi với S + V.'},
+  {q:'[Phần 1 · Ngữ pháp] If I ____ more time, I would learn Spanish.', opts:['had','have','would have'], a:0, exp:'Điều kiện loại 2 (không có thật ở hiện tại): If + quá khứ đơn, would + V. Đúng là "had".'},
+  {q:'[Phần 1 · Ngữ pháp] The report is long. ____ it is well written.', opts:['However','Although','Despite'], a:0, exp:'"However" đứng đầu câu sau dấu chấm để nối ý đối lập, có dấu phẩy sau.'},
+  {q:'[Phần 2 · Đọc hiểu] Why did Minh and his cousins arrive early?', opts:['The best seafood sold out quickly.','The market opened late.','Their cousin was late.'], a:0, exp:'Đoạn văn nói họ đã nghe rằng hải sản ngon bán hết nhanh, nên họ đến sớm.'},
+  {q:'[Phần 2 · Đọc hiểu] What did Minh buy?', opts:['a small wooden boat','a traditional shirt','a dessert'], a:0, exp:'Minh mua một chiếc thuyền gỗ nhỏ làm quà cho em gái. Chiếc áo là của người anh họ thử.'},
+  {q:'[Phần 2 · Đọc hiểu] How were the staff?', opts:['friendly and patient','rude and slow','tired and busy'], a:0, exp:'Đoạn văn nói nhân viên thân thiện và kiên nhẫn ("friendly and patient").'},
+  {q:'[Phần 2 · Đọc hiểu] What did they agree to do before they left?', opts:['come back next month','stay until midnight','buy a new bag'], a:0, exp:'Trước khi về, họ đồng ý sẽ quay lại vào tháng sau để thử các món tráng miệng.'},
+  {q:'[Phần 3 · Cấu tạo từ] The ____ to close the shop was surprising. (decide → danh từ)', a:'decision', alts:[], exp:'Sau "The" và trước "to close" cần một danh từ: decision (quyết định) là danh từ của "decide".'},
+  {q:'[Phần 3 · Cấu tạo từ] She is very ____ with her homework. (help → tính từ)', a:'helpful', alts:[], exp:'Sau "very" cần tính từ: helpful (hay giúp đỡ) là tính từ của "help".'},
+  {q:'[Phần 3 · Cấu tạo từ] The ____ of the new park took two years. (create → danh từ)', a:'creation', alts:[], exp:'Sau "The" cần danh từ chỉ việc tạo ra: creation, danh từ của "create".'},
+  {q:'[Phần 3 · Cấu tạo từ] This road is ____, so drive carefully. (danger → tính từ)', a:'dangerous', alts:[], exp:'Sau "is" cần tính từ: dangerous (nguy hiểm). "danger" là danh từ.'},
+  {q:'[Phần 4 · Từ vựng] The company decided to ____ its new product in June.', opts:['launch','discover','charge'], a:0, exp:'"launch" là ra mắt sản phẩm. "discover" là khám phá, "charge" là sạc hoặc tính phí.'}
+ ]
+}
+];
+
+/* ============ TRẠNG THÁI ============ */
+const DONE_KEY = 'destB2_done_v2';
+let doneSet = new Set();
+try{ doneSet = new Set(JSON.parse(localStorage.getItem(DONE_KEY)||'[]')); }catch(e){}
+function saveDone(){ try{ localStorage.setItem(DONE_KEY, JSON.stringify([...doneSet])); }catch(e){} }
+function updateProgress(){
+  const n = UNITS.length, k = doneSet.size;
+  document.getElementById('pbar').style.width = (k/n*100)+'%';
+  document.getElementById('plabel').textContent = `Tiến độ: ${k}/${n} unit hoàn thành`;
+  UNITS.forEach(u => {
+    const b = document.querySelector(`nav button[data-unit="${u.id}"] .badge`);
+    if(b) b.textContent = doneSet.has(u.id) ? '🏅' : '';
+    const d = document.getElementById('done-'+u.id);
+    if(d) d.classList.toggle('show', doneSet.has(u.id));
+  });
+}
+
+/* ============ RENDER ============ */
+function vocabHTML(group){
+  return `<div class="vgroup" style="--c:${group.c};--c2:${group.c}">
+    <h3>${group.title}</h3>
+    <div class="tbl-wrap"><table>
+      <tr><th>Từ / cụm từ</th><th>Nghĩa & phân biệt</th><th>Ví dụ</th><th>🔊</th></tr>
+      ${group.rows.map(r => `
+        <tr>
+          <td class="w">${r[0]}</td>
+          <td>${r[1]}</td>
+          <td><i>${r[2]}</i></td>
+          <td class="ic">${r[3]}<br>${spw(cleanForSpeech(r[0]))}<br>${sp(r[2])}</td>
+        </tr>`).join('')}
+    </table></div>
+  </div>`;
+}
+
+function qHTML(uid, q, i){
+  const head = `<p><span class="qn">Câu ${i+1}</span> ${q.q}</p>`;
+  if(q.opts){
+    return `<div class="q" id="q-${uid}-${i}">${head}
+      ${q.opts.map((o,j)=>`<label class="opt"><input type="radio" name="${uid}-${i}" value="${j}"> ${o}</label>`).join('')}
+      <div class="fb"></div></div>`;
+  }
+  return `<div class="q" id="q-${uid}-${i}">${head}
+    <input type="text" class="txt" id="t-${uid}-${i}" placeholder="Viết đáp án của em...">
+    <div class="fb"></div></div>`;
+}
+
+function norm(s){ return (s||'').toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').trim(); }
+
+function renderUnits(){
+  const main = document.getElementById('main');
+  const nav = document.getElementById('nav');
+  main.innerHTML = UNITS.map((u,k) => `
+    <section class="unit" id="${u.id}" style="--c:${u.c}">
+      <div class="hero" style="--c1:${u.c};--c2:${u.c2}">
+        <span class="done" id="done-${u.id}">🏅 Đã hoàn thành</span>
+        <div class="k">Unit ${k+1} · ${u.kind}</div>
+        <h2>${u.title}</h2>
+        <div class="icons">${u.icons}</div>
+      </div>
+      <div class="stabs">
+        <button class="stab on" data-tab="vocab" data-u="${u.id}">📚 Từ vựng</button>
+        <button class="stab" data-tab="gram" data-u="${u.id}">📐 Ngữ pháp</button>
+        <button class="stab" data-tab="ex" data-u="${u.id}">✏️ Bài tập</button>
+      </div>
+      <div class="spanel on" data-p="vocab" data-u="${u.id}">
+        ${vg(u).length ? vg(u).map(vocabHTML).join('') : '<div class="empty">Unit này chủ yếu là ngữ pháp. Em xem phần 📐 Ngữ pháp nhé!</div>'}
+      </div>
+      <div class="spanel" data-p="gram" data-u="${u.id}">${u.html}</div>
+      <div class="spanel" data-p="ex" data-u="${u.id}">
+      <h3 class="quiz-head">🎯 Luyện tập (${u.quiz.length} câu)</h3>
+      <p>Làm hết các câu rồi bấm <b>Kiểm tra</b>. Câu sai sẽ có giải thích chi tiết. Đạt từ 80% trở lên để nhận 🏅 huy hiệu!</p>
+      <div class="quiz">${u.quiz.map((q,i)=>qHTML(u.id,q,i)).join('')}</div>
+      <div class="result" id="res-${u.id}"></div>
+      <button class="btn" onclick="checkUnit('${u.id}')">✅ Kiểm tra bài làm</button>
+      <button class="btn ghost" onclick="resetUnit('${u.id}')">🔄 Làm lại</button>
+      </div>
+    </section>`).join('');
+  nav.innerHTML = UNITS.map((u,k) => `<button data-unit="${u.id}" class="${k===0?'active':''}">${u.tab} <span class="badge"></span></button>`).join('');
+  nav.addEventListener('click', e => {
+    const b = e.target.closest('button[data-unit]'); if(b) showUnit(b.dataset.unit);
+  });
+  buildVocabHub();
+  buildExtraPages();
+  showUnit(UNITS[0].id);
+  updateProgress();
+}
+
+/* Mục riêng: tổng hợp toàn bộ từ vựng theo unit, có ô tìm kiếm */
+function buildVocabHub(){
+  const main = document.getElementById('main');
+  const nav = document.getElementById('nav');
+  nav.insertAdjacentHTML('beforeend', `<button data-unit="vocab">📚 Từ vựng riêng</button>`);
+  main.insertAdjacentHTML('beforeend', `
+    <section class="unit" id="vocab" style="--c:#0f766e">
+      <div class="hero" style="--c1:#0f766e;--c2:#65a30d">
+        <div class="k">Tổng hợp</div>
+        <h2>📚 Từ vựng riêng</h2>
+        <div class="icons">📚 🔤 🗂️</div>
+      </div>
+      <div class="card" style="--c:#0f766e">
+        <h3>Tìm nhanh</h3>
+        <p>Gõ một từ tiếng Anh hoặc nghĩa tiếng Việt để lọc. Bấm 🔊 để nghe giọng Anh–Mỹ.</p>
+        <input id="vsearch" class="txt" style="max-width:100%" placeholder="Ví dụ: journey, du lịch, check in...">
+        <p id="vcount" style="margin:8px 0 0;font-weight:700;color:#0f766e"></p>
+      </div>
+      <div id="vlist"></div>
+    </section>`);
+  const list = document.getElementById('vlist');
+  list.innerHTML = UNITS.filter(u => vg(u).length).map(u =>
+    `<div class="card" style="--c:${u.c}">
+       <h2 style="margin:0 0 10px 6px;color:${u.c}">${u.tab}</h2>
+       ${vg(u).map(vocabHTML).join('')}
+     </div>`).join('');
+  const input = document.getElementById('vsearch');
+  const count = document.getElementById('vcount');
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let shown = 0;
+    document.querySelectorAll('#vlist tr').forEach(tr => {
+      const w = tr.querySelector('td.w');
+      if(!w) return;                       // bỏ qua dòng tiêu đề
+      const hit = !q || tr.textContent.toLowerCase().includes(q);
+      tr.style.display = hit ? '' : 'none';
+      if(hit) shown++;
+    });
+    count.textContent = q ? `Tìm thấy ${shown} mục` : '';
+  });
+}
+
+function showUnit(id){
+  document.querySelectorAll('.unit').forEach(s => s.classList.toggle('show', s.id===id));
+  document.querySelectorAll('nav button').forEach(b => b.classList.toggle('active', b.dataset.unit===id));
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+function checkUnit(uid){
+  const u = UNITS.find(x => x.id===uid);
+  let correct = 0, unanswered = 0;
+  u.quiz.forEach((q,i) => {
+    const box = document.getElementById(`q-${uid}-${i}`);
+    const fb = box.querySelector('.fb');
+    let ok = false, msg = '';
+    if(q.opts){
+      const sel = document.querySelector(`input[name="${uid}-${i}"]:checked`);
+      if(!sel){ unanswered++; box.className='q'; fb.className='fb warn2'; fb.innerHTML='⚠️ Em chưa chọn đáp án cho câu này nhé!'; return; }
+      ok = (+sel.value === q.a);
+      msg = ok ? `✅ Đúng rồi! Giỏi quá! 🎉<br>${q.exp}`
+               : `❌ Chưa đúng. Đáp án đúng là: <b>${q.opts[q.a]}</b>.<br>💡 <b>Giải thích:</b> ${q.exp}`;
+    } else {
+      const val = norm(document.getElementById(`t-${uid}-${i}`).value);
+      if(!val){ unanswered++; box.className='q'; fb.className='fb warn2'; fb.innerHTML='⚠️ Em chưa viết đáp án cho câu này nhé!'; return; }
+      ok = [q.a, ...(q.alts||[])].map(norm).includes(val);
+      msg = ok ? `✅ Chính xác! Em làm tốt lắm! 👏<br>${q.exp}`
+               : `❌ Chưa đúng. Đáp án đúng là: <b>${q.a}</b>.<br>💡 <b>Giải thích:</b> ${q.exp}`;
+    }
+    if(ok) correct++;
+    box.className = 'q ' + (ok ? 'good' : 'badq');
+    fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+    fb.innerHTML = msg;
+  });
+
+  const n = u.quiz.length;
+  const pct = correct / n;
+  const r = document.getElementById(`res-${uid}`);
+  const stars = pct===1 ? '⭐⭐⭐' : pct>=0.6 ? '⭐⭐' : '⭐';
+  const comment = pct===1 ? 'Xuất sắc! Em làm đúng tất cả! 🏆'
+                : pct>=0.8 ? 'Rất tốt! Xem lại những câu sai nhé 💪'
+                : pct>=0.6 ? 'Khá lắm! Đọc lại phần giải thích rồi làm lại nhé 📚'
+                : 'Đừng nản nhé! Đọc lại phần lý thuyết và thử lại 🌱';
+  r.innerHTML = `<div>Em làm đúng <span class="big">${correct}/${n}</span> câu</div><div class="stars">${stars}</div>${comment}`
+              + (unanswered ? `<br><small>(Còn ${unanswered} câu chưa làm)</small>` : '');
+  r.classList.add('show');
+  if(pct >= 0.8 && !doneSet.has(uid)){
+    doneSet.add(uid); saveDone(); updateProgress();
+    r.innerHTML += `<div style="margin-top:8px">🎉 Em nhận được huy hiệu 🏅 cho unit này!</div>`;
+  }
+  r.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetUnit(uid){
+  const u = UNITS.find(x => x.id===uid);
+  u.quiz.forEach((q,i) => {
+    const box = document.getElementById(`q-${uid}-${i}`);
+    box.className = 'q';
+    const fb = box.querySelector('.fb'); fb.className='fb'; fb.innerHTML='';
+    if(q.opts){ document.querySelectorAll(`input[name="${uid}-${i}"]`).forEach(x => x.checked=false); }
+    else { document.getElementById(`t-${uid}-${i}`).value=''; }
+  });
+  const r = document.getElementById(`res-${uid}`); r.classList.remove('show'); r.innerHTML='';
+}
+
+/* Chuyển ba thanh: Từ vựng · Ngữ pháp · Bài tập */
+document.addEventListener('click', e => {
+  const t = e.target.closest('.stab');
+  if(!t) return;
+  const uid = t.dataset.u, key = t.dataset.tab;
+  document.querySelectorAll(`.stab[data-u="${uid}"]`).forEach(b => b.classList.toggle('on', b === t));
+  document.querySelectorAll(`.spanel[data-u="${uid}"]`).forEach(p => p.classList.toggle('on', p.dataset.p === key));
+  const sb = t.closest('.stabs'); if(sb) window.scrollTo({top: sb.getBoundingClientRect().top + window.scrollY - 120, behavior:'smooth'});
+});
+
+/* Chế độ tối */
+document.getElementById('themeBtn').addEventListener('click', e => {
+  document.body.classList.toggle('dark');
+  e.target.textContent = document.body.classList.contains('dark') ? '☀️ Chế độ sáng' : '🌙 Chế độ tối';
+});
+
+/* ============ DÒ BÀI · TRÒ CHƠI ============ */
+const NO_VOCAB = ['ref','ref2','pt1','pt2','mock1'];
+const norm2 = s => (s||'').toLowerCase().replace(/[’`]/g,"'").replace(/\s+/g,' ').replace(/^(the|a|an) /,'').trim();
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+function dbItem(r){
+  const word=r[0], mean=r[1], ex=r[2];
+  let prompt, answers;
+  if(word.includes(' → ')){
+    prompt = mean;
+    answers = word.split(' → ')[1].split(' / ');
+  } else {
+    const first = mean.split('; ')[0];
+    const ci = first.indexOf(':');
+    if(ci>0 && !first.slice(0,ci).includes('.')){
+      prompt = first.slice(ci+1).trim();
+      answers = first.slice(0,ci).replace(/\([^)]*\)/g,'').split(' / ');
+    } else {
+      prompt = mean;
+      answers = word.split(' / ').map(s => s.replace(/\([^)]*\)/g,''));
+    }
+  }
+  answers = answers.map(s => s.trim()).filter(Boolean);
+  return {prompt, answers, ex, word};
+}
+function poolItems(){
+  const out=[], seen=new Set();
+  UNITS.filter(u => !NO_VOCAB.includes(u.id)).forEach(u => vg(u).forEach(g => g.rows.forEach(r => {
+    const it = dbItem(r), k = norm2(it.answers[0]);
+    if(!seen.has(k)){ seen.add(k); out.push(Object.assign({}, it, {uid:u.id})); }
+  })));
+  return out;
+}
+
+function buildExtraPages(){
+  const nav = document.getElementById('nav');
+  const main = document.getElementById('main');
+  nav.insertAdjacentHTML('beforeend',
+    `<button data-unit="dobai">📝 Dò bài</button><button data-unit="games">🎮 Trò chơi</button>`);
+  main.insertAdjacentHTML('beforeend', `
+    <section class="unit" id="dobai" style="--c:#0891b2">
+      <div class="hero" style="--c1:#0891b2;--c2:#7c3aed">
+        <div class="k">Tự kiểm tra</div><h2>📝 Dò bài từ vựng</h2><div class="icons">📝 ✍️ 🔤</div>
+      </div>
+      <div class="card" style="--c:#0891b2">
+        <h3>Cách làm</h3>
+        <p>Chọn unit, đọc nghĩa tiếng Việt, rồi viết từ hoặc cụm từ tiếng Anh vào ô. Bấm <b>Kiểm tra</b> để chấm điểm, hoặc <b>Xem đáp án</b> nếu em muốn xem trước.</p>
+        <select id="dbUnit" class="txt" style="max-width:100%">
+          ${UNITS.filter(u => !NO_VOCAB.includes(u.id) && vg(u).length).map(u => `<option value="${u.id}">${u.tab}</option>`).join('')}
+        </select>
+      </div>
+      <div id="dbBody"></div>
+    </section>
+    <section class="unit" id="games" style="--c:#db2777">
+      <div class="hero" style="--c1:#db2777;--c2:#f59e0b">
+        <div class="k">Vui học</div><h2>🎮 Trò chơi ôn tập</h2><div class="icons">🎮 🎯 🧩 🏆</div>
+      </div>
+      <div class="card" style="--c:#db2777">
+        <h3>⚡ Đua tốc độ</h3>
+        <p>10 câu, mỗi câu 10 giây. Chọn đúng từ tiếng Anh ứng với nghĩa tiếng Việt.</p>
+        <button class="btn" onclick="gameA_start()">▶ Bắt đầu</button>
+        <div id="gA"></div>
+      </div>
+      <div class="card" style="--c:#0ea5e9">
+        <h3>🔊 Nghe & gõ</h3>
+        <p>Nghe giọng Anh–Mỹ rồi viết lại từ em nghe được.</p>
+        <button class="btn" onclick="gameB_start()">▶ Bắt đầu</button>
+        <div id="gB"></div>
+      </div>
+      <div class="card" style="--c:#10b981">
+        <h3>🧩 Ghép cặp</h3>
+        <p>Bấm một nghĩa tiếng Việt bên trái, rồi bấm từ tiếng Anh tương ứng bên phải.</p>
+        <button class="btn" onclick="gameC_start()">▶ Bắt đầu</button>
+        <div id="gC"></div>
+      </div>
+      <div class="card" style="--c:#7c3aed">
+        <h3>🏆 Quizizz</h3>
+        <p>Quizizz là nền tảng trò chơi ôn tập theo lớp. Em tải file câu hỏi đã soạn sẵn (quizizz_b2_thcs.csv) rồi nhập vào Quizizz để tạo bài trò chơi cho cả lớp.</p>
+        <a class="btn" href="https://quizizz.com" target="_blank" rel="noopener">🌐 Mở Quizizz</a>
+      </div>
+    </section>`);
+  document.getElementById('dbUnit').addEventListener('change', e => dbRender(e.target.value));
+  dbRender(document.getElementById('dbUnit').value);
+}
+
+/* Dò bài */
+let DB = [];
+function dbRender(uid){
+  const u = UNITS.find(x => x.id === uid);
+  DB = [];
+  vg(u).forEach(g => g.rows.forEach(r => DB.push(dbItem(r))));
+  document.getElementById('dbBody').innerHTML = `
+    <div class="tbl-wrap"><table>
+      <tr><th>#</th><th>Nghĩa tiếng Việt</th><th>Em viết tiếng Anh</th><th>Kết quả</th></tr>
+      ${DB.map((it,i) => `<tr><td>${i+1}</td><td>${it.prompt}</td>
+        <td><input class="txt db-in" data-i="${i}" placeholder="Viết ở đây..."></td>
+        <td id="dbr-${i}"></td></tr>`).join('')}
+    </table></div>
+    <div style="margin-top:12px">
+      <button class="btn" onclick="dbCheck()">✅ Kiểm tra</button>
+      <button class="btn ghost" onclick="dbReveal()">👁 Xem đáp án</button>
+    </div>
+    <div class="result" id="dbsum"></div>`;
+}
+function dbCheck(){
+  let ok = 0;
+  DB.forEach((it,i) => {
+    const v = norm2(document.querySelector(`.db-in[data-i="${i}"]`).value);
+    const hit = !!v && it.answers.map(norm2).includes(v);
+    if(hit) ok++;
+    document.getElementById('dbr-'+i).innerHTML = hit ? '✅' : `❌ <b>${it.answers[0]}</b>`;
+  });
+  const pct = ok / DB.length;
+  const s = document.getElementById('dbsum');
+  s.classList.add('show');
+  s.innerHTML = `Em đúng <span class="big">${ok}/${DB.length}</span><br>` +
+    (pct >= 0.8 ? 'Tuyệt vời! Em nhớ từ rất tốt 🌟' : pct >= 0.5 ? 'Khá lắm! Ôn lại các từ sai nhé 💪' : 'Cố lên! Nghe lại bằng 🔊 rồi viết lại nhé 📚');
+}
+function dbReveal(){
+  DB.forEach((it,i) => {
+    document.getElementById('dbr-'+i).innerHTML = `💡 <b>${it.answers[0]}</b> ${sp(it.answers[0])}`;
+  });
+}
+
+/* Trò chơi A: Đua tốc độ */
+let GA = {qs:[], i:0, score:0, t:null, opts:[], locked:false};
+function gameA_start(){
+  GA = {qs: shuffle(poolItems()).slice(0,10), i:0, score:0, t:null, opts:[], locked:false};
+  gameA_next();
+}
+function gameA_next(){
+  clearInterval(GA.t);
+  GA.locked = false;
+  const box = document.getElementById('gA');
+  if(GA.i >= GA.qs.length){
+    box.innerHTML = `<div class="result show">🏁 Em đạt <span class="big">${GA.score}/${GA.qs.length}</span> điểm!</div>`;
+    return;
+  }
+  const it = GA.qs[GA.i];
+  const pool = poolItems().filter(x => x !== it);
+  GA.opts = shuffle([it.answers[0], ...shuffle(pool).slice(0,3).map(x => x.answers[0])]);
+  let sec = 10;
+  box.innerHTML = `<p><b>Câu ${GA.i+1}/${GA.qs.length}</b> · ⏱ <span id="gAt">${sec}</span>s</p>
+    <div class="q"><p style="font-size:1.15rem"><b>${it.prompt}</b></p>
+    ${GA.opts.map((o,k) => `<button class="opt" style="width:100%;text-align:left;cursor:pointer" onclick="gameA_pick(${k})">${esc(o)}</button>`).join('')}
+    </div>`;
+  GA.t = setInterval(() => {
+    sec--;
+    const el = document.getElementById('gAt');
+    if(el) el.textContent = sec;
+    if(sec <= 0){ clearInterval(GA.t); GA.i++; gameA_next(); }
+  }, 1000);
+}
+function gameA_pick(k){
+  if(GA.locked) return;
+  GA.locked = true;
+  clearInterval(GA.t);
+  const it = GA.qs[GA.i];
+  const ok = GA.opts[k] === it.answers[0];
+  if(ok) GA.score++;
+  document.getElementById('gA').insertAdjacentHTML('beforeend',
+    `<div class="fb ${ok?'ok':'bad'}" style="display:block">${ok ? '✅ Đúng rồi!' : '❌ Đáp án đúng là: <b>'+esc(it.answers[0])+'</b>'} ${sp(it.answers[0])}</div>`);
+  GA.i++;
+  setTimeout(gameA_next, 1400);
+}
+
+/* Trò chơi B: Nghe & gõ */
+let GB = {qs:[], i:0, score:0, locked:false};
+function gameB_start(){
+  GB = {qs: shuffle(poolItems()).slice(0,8), i:0, score:0, locked:false};
+  gameB_next();
+}
+function gameB_next(){
+  const box = document.getElementById('gB');
+  GB.locked = false;
+  if(GB.i >= GB.qs.length){
+    box.innerHTML = `<div class="result show">🏁 Em viết đúng <span class="big">${GB.score}/${GB.qs.length}</span> từ!</div>`;
+    return;
+  }
+  const it = GB.qs[GB.i];
+  box.innerHTML = `<div class="q"><p><b>Câu ${GB.i+1}/${GB.qs.length}</b> · Nghe rồi viết lại:</p>
+    <p>${spw(it.answers[0])}</p>
+    <input class="txt" id="gBin" placeholder="Viết từ em nghe được...">
+    <div style="margin-top:8px"><button class="btn" onclick="gameB_check()">Kiểm tra</button></div>
+    <div class="fb" id="gBfb"></div></div>`;
+  setTimeout(() => speak(it.answers[0]), 300);
+}
+function gameB_check(){
+  if(GB.locked) return;
+  GB.locked = true;
+  const it = GB.qs[GB.i];
+  const v = norm2(document.getElementById('gBin').value);
+  const ok = !!v && it.answers.map(norm2).includes(v);
+  if(ok) GB.score++;
+  const fb = document.getElementById('gBfb');
+  fb.className = 'fb ' + (ok ? 'ok' : 'bad');
+  fb.innerHTML = (ok ? '✅ Đúng rồi! ' : '❌ Đáp án đúng là: <b>' + esc(it.answers[0]) + '</b>. ') + 'Nghĩa: ' + it.prompt;
+  GB.i++;
+  setTimeout(gameB_next, 1600);
+}
+
+/* Trò chơi C: Ghép cặp */
+let GC = {items:[], sel:null, done:0};
+function gameC_start(){
+  GC = {items: shuffle(poolItems()).slice(0,6), sel:null, done:0};
+  const lefts = shuffle(GC.items.map((it,i) => ({it, i})));
+  const rights = shuffle(GC.items.map((it,i) => ({it, i})));
+  document.getElementById('gC').innerHTML = `
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px">
+      <div>${lefts.map(x => `<button class="opt gc-l" data-i="${x.i}" style="width:100%;text-align:left;cursor:pointer" onclick="gameC_pickL(${x.i}, this)">${x.it.prompt}</button>`).join('')}</div>
+      <div>${rights.map(x => `<button class="opt gc-r" data-i="${x.i}" style="width:100%;text-align:left;cursor:pointer" onclick="gameC_pickR(${x.i}, this)">${esc(x.it.answers[0])}</button>`).join('')}</div>
+    </div>
+    <div class="fb" id="gCfb"></div>`;
+}
+function gameC_pickL(i, el){
+  if(el.disabled) return;
+  document.querySelectorAll('.gc-l').forEach(b => b.style.outline = '');
+  el.style.outline = '3px solid #7c3aed';
+  GC.sel = i;
+}
+function gameC_pickR(i, el){
+  if(GC.sel === null || el.disabled) return;
+  const fb = document.getElementById('gCfb');
+  const l = document.querySelector(`.gc-l[data-i="${GC.sel}"]`);
+  if(GC.sel === i){
+    l.disabled = true; el.disabled = true;
+    l.style.background = '#dcfce7'; el.style.background = '#dcfce7';
+    GC.done++;
+    fb.className = 'fb ok';
+    fb.innerHTML = '✅ Ghép đúng!';
+  } else {
+    fb.className = 'fb bad';
+    fb.innerHTML = '❌ Chưa đúng, em thử lại nhé!';
+  }
+  GC.sel = null;
+  document.querySelectorAll('.gc-l').forEach(b => b.style.outline = '');
+  if(GC.done === GC.items.length) fb.innerHTML = '🏆 Em ghép đúng hết rồi! Giỏi quá!';
+}
+
+renderUnits();
+</script>
+</body>
+</html>
